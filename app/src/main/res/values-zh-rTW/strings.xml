@@ -1,0 +1,772 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="aerial_library">線上影片</string>
+    <string name="aerial_library_hint">選擇影片預覽後，可将其設爲桌面動態桌布。播放需要網路連接。</string>
+    <string name="aerial_library_choose">請選擇影片預覽</string>
+    <string name="aerial_library_rotate">航拍影片自動輪播</string>
+    <string name="st_device_capacity">記憶體和存儲資訊</string>
+    <string name="st_device_capacity_hint">在桌面時鍾下方顯示可用記憶體和內部存儲空間。</string>
+    <string name="home_device_capacity">記憶體剩餘 %1$s · 存儲剩餘 %2$s</string>
+
+    <string name="guard_name">Luna TV 桌面守護</string>
+    <string name="remote_ime_name">Luna TV 手機輸入</string>
+    <string name="guard_description">在不允許更換桌面的電視上，讓 Luna TV 保持爲主螢幕。不會讀取任何螢幕內容。</string>
+    <string name="greeting_morning">早上好</string>
+    <string name="greeting_afternoon">下午好</string>
+    <string name="greeting_evening">晚上好</string>
+    <string name="cc_title">控制中心</string>
+    <string name="cc_inputs">信號源</string>
+    <string name="cc_network">網路</string>
+    <string name="cc_settings">設定</string>
+    <string name="cc_volume">音量</string>
+    <string name="cc_muted">已靜音</string>
+    <string name="cc_home_default">Luna TV 是預設桌面</string>
+    <string name="cc_home_guarded">桌面守護已開啓</string>
+    <string name="cc_home_not_default">尚未設爲預設桌面</string>
+    <string name="cc_setup_title">設爲主螢幕</string>
+    <string name="cc_setup_body">只裝了 APK 時，Luna TV 能打開，但按主頁鍵、開機和待機後還是原來的桌面。</string>
+    <string name="cc_volume_external">由音響控制</string>
+    <string name="cc_setup_guard">打開桌面守護</string>
+    <string name="cc_setup_guard_where">無障碍</string>
+    <string name="cc_setup_home">選擇預設桌面</string>
+    <string name="cc_setup_revival">待機後自動回來</string>
+    <string name="cc_setup_revival_where">通知使用權</string>
+    <string name="cc_setup_scan">Luna TV 安裝與設定指南</string>
+    <string name="cc_setup_scan_hint">手機掃碼查看 Luna TV 的安裝和桌面設定教程。</string>
+    <string name="cc_back">返回</string>
+    <string name="cc_no_inputs">這臺電視沒有可用的信號源</string>
+    <string name="cc_all_inputs_hidden">所有信號源都已隱藏，可在信號源設定中重新顯示。</string>
+    <string name="cc_native_inputs">打開電視的信號源菜單</string>
+    <string name="net_ethernet">有線網路</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_offline">未連接</string>
+    <string name="net_vpn">VPN</string>
+
+    <string name="input_connected">已連接</string>
+    <string name="input_live_tv">電視直播</string>
+    <string name="input_antenna">模拟電視</string>
+    <string name="input_digital">數字電視</string>
+    <string name="input_av">AV</string>
+    <string name="menu_move">移動</string>
+    <string name="menu_to_folder">移到檔案夾</string>
+    <string name="menu_new_folder">新建檔案夾</string>
+    <string name="menu_out_of_folder">移出檔案夾</string>
+    <string name="menu_rename_folder">重命名</string>
+    <string name="menu_ungroup">解散檔案夾</string>
+    <string name="menu_back">返回</string>
+    <string name="folder_default">檔案夾</string>
+    <string-array name="folder_names">
+        <item>系统应用</item>
+        <item>影视</item>
+        <item>音乐</item>
+        <item>游戏</item>
+        <item>儿童</item>
+        <item>工具</item>
+        <item>文件夹</item>
+    </string-array>
+    <string name="menu_hide">從主螢幕隱藏</string>
+    <string name="menu_info">應用資訊</string>
+    <string name="menu_reset_icon">恢復預設圖標</string>
+    <string name="menu_uninstall">卸載</string>
+    <string name="move_hint">用方向鍵移動 · 按確定鍵完成</string>
+    <string name="move_hint_touch">用方向鍵移動，或點一下要放的位置 · 按確定鍵或點這個 App 完成</string>
+    <string name="hidden_title">隱藏的 App</string>
+    <string name="hidden_hint">選擇一個 App 放回主螢幕</string>
+    <string name="hidden_empty">沒有隱藏的 App</string>
+    <string name="launch_failed">無法打開%1$s</string>
+    <string name="unavailable">此電視不支援</string>
+    <string name="cc_brightness">亮度</string>
+    <string name="cc_brightness_in_settings">在圖像設定裏調</string>
+    <string name="cc_personalize">個性化</string>
+    <string name="wp_title">Luna TV 設定</string>
+    <string name="wp_wallpaper">桌布</string>
+    <string name="wp_weather">天氣</string>
+    <string name="wp_weather_none">還沒有天氣數据，联網後會自動獲取。</string>
+    <string name="wp_weather_guessed">按網路自動定位。不對的話，用手機掃右邊的二維碼設定城市。</string>
+    <string name="wp_weather_chosen">城市在手機上設定，掃右邊的二維碼可以更改。</string>
+    <string name="wx_clear">晴</string>
+    <string name="wx_partly_cloudy">多雲</string>
+    <string name="wx_cloudy">陰</string>
+    <string name="wx_fog">霧</string>
+    <string name="wx_rain">雨</string>
+    <string name="wx_snow">雪</string>
+    <string name="wx_thunder">雷雨</string>
+    <string name="wp_daily_latest">每日一圖</string>
+    <string name="wp_live">動態航拍。在主螢幕第一排（雙排時前兩排）一直播放，再往下進入其餘 App 時停在當前畫面並留作桌布，下次從這一幀接着播。</string>
+    <string name="wp_photos_rotate">我的照片 · 輪換</string>
+    <string name="wp_daily_note">必應每日一圖，每天自動換成當天的。</string>
+    <string name="wp_photos_rotate_note">從你的照片裏輪流換一張，預設每天一張，也可以在下面選得更勤。</string>
+    <string name="st_photo_every">換照片</string>
+    <string name="st_photo_every_day">每天</string>
+    <string name="st_photo_every_hint">主螢幕多久換成下一張照片。</string>
+    <string name="wp_photo_note">你的照片。用手機掃右邊的二維碼可以继續添加。</string>
+    <string name="wp_auto_note">取所選 App 圖片裏的顏色做背景。</string>
+    <string name="wp_screensaver">螢幕保護程式</string>
+    <string name="ss_follow_hint">還沒選過，跟隨桌布：航拍桌布配航拍，其他桌布配照片，並從這張桌布開始。選一個就固定下來。</string>
+    <string name="ss_aerial">航拍</string>
+    <string name="ss_photos">照片</string>
+    <string name="ss_clock">時鍾</string>
+    <string name="wp_phone_title">用手機或電腦設定</string>
+    <string name="wp_phone_body">掃碼，或在電腦瀏覽器打開下面的地址，可以發照片和影片、更換 App 圖標、設定天氣城市。需要和電視連接同一網路。</string>
+    <string name="wp_phone_offline">無法獲取局域網地址或啓動手機設定服务，請檢查網路，正在自動重試。</string>
+    <string name="ss_start">立即開始</string>
+    <string name="ss_delay">開始時間</string>
+    <string name="ss_minutes">%d 分鍾</string>
+    <string name="ss_never">從不</string>
+    <string name="ss_delay_system">跟隨系統</string>
+    <string name="ss_delay_system_off">跟隨系統 · 已關閉</string>
+    <string name="ss_delay_system_minutes">跟隨系統 · %d 分鍾</string>
+    <string name="ss_back_hint">提示：在主頁第一行按返回鍵，也可以立即開始螢幕保護。</string>
+    <string name="ss_back">返回鍵</string>
+    <string name="ss_back_on">開始螢幕保護</string>
+    <string name="ss_back_off">不響應</string>
+    <string name="ss_back_choice_hint">在主頁第一行按返回鍵時做什么。容易误按的話可以關掉，螢幕保護仍會按時自動開始。</string>
+    <string name="ss_quality">航拍畫質</string>
+    <string name="ss_quality_hint">「自動」播放這臺電視能顯示的最好版本：4K 杜比視界、4K 或 1080p。桌布是航拍時，螢幕保護沿用桌布的畫質接着播，不會黑屏；選了「4K 杜比視界」則螢幕保護切到杜比視界，切換時電視可能黑一下。4K 杜比視界需要約 25 Mbps 的網速，航拍經常跳過時可以選 1080p。</string>
+    <string name="ss_quality_auto">自動</string>
+    <string name="ss_quality_hd">1080p</string>
+    <string name="ss_quality_uhd">4K</string>
+    <string name="ss_quality_dv">4K 杜比視界</string>
+    <string name="st_focus_style">焦點樣式</string>
+    <string name="st_home_layout">主螢幕</string>
+    <string name="st_layout">布局</string>
+    <string name="st_clock">時鍾</string>
+    <string name="st_clock_left">左上</string>
+    <string name="st_clock_right">右上</string>
+    <string name="st_clock_hint">時鍾、日期和天氣顯示的位置。</string>
+    <string name="st_clock_size">時鍾大小</string>
+    <string name="st_clock_small">小</string>
+    <string name="st_clock_large">大</string>
+    <string name="st_clock_size_hint">小：時間和天氣在角上一行小字。大：螢幕上方一個大時鍾，上面是日期，下面是天氣。</string>
+    <string name="st_clock_hours">時間格式</string>
+    <string name="st_clock_hours_system">跟隨電視</string>
+    <string name="st_clock_hours_24">24 小時</string>
+    <string name="st_clock_hours_12">12 小時</string>
+    <string name="st_clock_hours_hint">跟隨電視：按電視設定裏的時間格式，沒有設定時用 24 小時。</string>
+    <string name="st_names">App 名稱</string>
+    <string name="st_names_focused">只顯示選中的</string>
+    <string name="st_names_all">全部顯示</string>
+    <string name="st_names_hint">只顯示選中：在選中的圖標下方顯示名稱。全部顯示：每個圖標下方都顯示名稱。大標題：在 Dock 上方左侧顯示選中應用的名稱。</string>
+    <string name="st_names_title">大標題</string>
+    <string name="ss_kind">類型</string>
+    <string name="wp_weather_city">位置</string>
+    <string name="st_home_standard">雙排</string>
+    <string name="st_home_one_row">單排</string>
+    <string name="st_home_layout_hint">單排：只顯示第一排，放在螢幕下方，露出更多桌布，比如家庭合照。雙排：下面露出第二排。按下鍵看其餘 App。</string>
+    <string name="st_plate">第一排底板</string>
+    <string name="st_plate_hint">第一排下面垫一塊磨砂玻璃，像 Apple TV 一樣；或者讓 App 直接放在桌布上。</string>
+    <string name="st_plate_glass">磨砂玻璃</string>
+    <string name="st_plate_none">不顯示</string>
+    <string name="st_sounds">按鍵聲音</string>
+    <string name="st_sounds_hint">移動焦點、確認、返回時發出聲音，像 Apple TV 一樣。</string>
+    <string name="st_sounds_tv_hint">用電視系統自帶的按鍵音，和電視菜單裏一樣。電視設定裏關了按鍵音時不會響，這時請選「Luna TV」。</string>
+    <string name="st_sounds_tv">電視</string>
+    <string name="st_sounds_aerial">Luna TV</string>
+    <string name="st_on">開</string>
+    <string name="st_off">關</string>
+    <string name="st_hidden_apps">隱藏的 App</string>
+    <string name="st_hidden_apps_hint">從主螢幕隱藏的 App 在這裏，可以放回主螢幕。設了家長密碼時要先輸入密碼。</string>
+    <string name="st_home_lock">鎖定主螢幕</string>
+    <string name="st_home_lock_hint">開啓後，長按 App 或按菜單鍵不再彈出整理菜單，App 不會被误移動、隱藏或卸載。設了家長密碼時，關閉要輸入密碼。</string>
+    <string name="home_locked_notice">主螢幕已鎖定。要整理 App，在個性化裏關閉「鎖定主螢幕」。</string>
+    <string name="st_hidden_none">沒有</string>
+    <string name="st_hidden_count">%d 個</string>
+    <string name="st_focus_high">高對比度</string>
+    <string name="st_focus_standard">標準</string>
+    <string name="st_focus_high_hint">選中的 App 外面加一圈白色描邊，離得遠也看得清。</string>
+    <string name="st_focus_standard_hint">與 Apple TV 預設一致：選中的 App 只放大浮起。</string>
+    <string name="st_effects">性能模式</string>
+    <string name="st_effects_auto">均衡</string>
+    <string name="st_effects_full">效果優先</string>
+    <string name="st_effects_lite">流暢優先</string>
+    <string name="st_effects_hint">流暢優先减少界面特效；均衡根据設備能力選擇；效果優先保留完整特效。刷新率由系統控制。</string>
+    <string name="st_effects_auto_lite_hint">這臺電視記憶體较小或系統较旧，「自動」用的是流暢。</string>
+    <string name="cc_inputs_settings">信號源設定</string>
+    <string name="cc_inputs_list">在列表裏顯示</string>
+    <string name="cc_inputs_list_hint">電視列出了實際沒有的接口，或者用不到的，可以去掉勾，它们就不再出現在信號源列表和主螢幕上。</string>
+    <string name="cc_inputs_cec">外接設備開機時切過去</string>
+    <string name="cc_inputs_cec_hint">游戏機、盒子通過 HDMI-CEC 開機（一鍵播放）時，電視切到它所在的信號源，和電視原來的桌面一樣。不是每臺電視都會通知，Amlogic 芯片的電視（很多小米機型）會。</string>
+    <string name="cc_inputs_pin">顯示在主螢幕（可多選）</string>
+    <string name="cc_inputs_boot">開機時打開（選一個）</string>
+    <string name="cc_inputs_boot_none">不打開，停在 Luna TV</string>
+    <string name="cc_inputs_boot_hint">電視開機或從待機唤醒時，直接切到這個信號源。按主頁鍵仍會回到 Luna TV。想開機直接打開某個 App（比如直播 App），在主螢幕上長按它，選「開機時打開」。</string>
+    <string name="cc_inputs_pin_hint">選中的信號源會作爲磁貼出現在主螢幕最前面，按一下直接切換過去。長按磁貼可以移動或移除。</string>
+    <string name="menu_unpin_source">從主螢幕移除</string>
+    <string name="menu_source_device">接入的設備</string>
+    <string name="menu_source_plain">預設</string>
+    <string name="device_apple_tv">Apple TV</string>
+    <string name="device_playstation">PlayStation</string>
+    <string name="device_switch">Nintendo Switch</string>
+    <string name="device_xbox">Xbox</string>
+    <string name="device_console">游戏機</string>
+    <string name="device_computer">電腦</string>
+    <string name="device_set_top_box">機顶盒</string>
+    <string name="device_speaker">回音壁</string>
+    <string name="cc_update_available">有新版本 %s</string>
+    <string name="cc_update_title">Luna TV %s</string>
+    <string name="cc_update_current">這臺電視上運行的是 Luna TV %s。</string>
+    <string name="cc_update_notes">%s 更新內容</string>
+    <string name="cc_update_keeps">App、排列順序、桌布和設定都會保留。</string>
+    <string name="cc_update_scan">用手機掃碼打開 Luna TV GitHub 發布頁，查看安裝包和升级說明。</string>
+    <string name="cc_update_scan_else">裝不上？用手機掃碼，看別的升级方法。</string>
+    <string name="cc_update_install">下載並安裝</string>
+    <string name="cc_update_downloading">正在下載… %d%%</string>
+    <string name="cc_update_opened">已打開安裝程式，按提示確認更新（小米上是「继續更新」）。裝好後按「完成」，會回到 Luna TV，設定都保留。</string>
+    <string name="cc_update_permission">請在刚打開的設定裏允許 Luna TV 安裝應用，然後回來再點一次「下載並安裝」。</string>
+    <string name="cc_update_storage_permission">這臺電視需要存儲權限才能儲存更新。請允許彈出的檔案權限請求，再點一次「下載並安裝」。</string>
+    <string name="cc_update_failed_download">更新下載或校驗失敗。請檢查網路後重試，也可以掃描二維碼手動下載安裝。</string>
+    <string name="cc_update_failed_blocked">這臺電視不讓 App 安裝別的 App，請用下面的命令升级。</string>
+    <string name="cc_update_failed_signature">這臺電視上的 Aerial 和官方版本籤名不同，不能直接覆蓋。</string>
+    <string name="cc_update_failed_older">官網上的版本還不比這臺電視上的新，過一會兒再試。</string>
+    <string name="st_pin">家長密碼</string>
+    <string name="st_pin_off">關閉</string>
+    <string name="st_pin_on">開啓</string>
+    <string name="st_pin_hint">打開電視設定、把隱藏的 App 加回來之前，要先輸入密碼。</string>
+    <string name="pin_enter">輸入密碼</string>
+    <string name="pin_enter_hint">用遙控器的數字鍵，或下面的鍵盘。</string>
+    <string name="pin_create">設定密碼</string>
+    <string name="pin_create_hint">4 位數字。請记好：忘了只能用電腦通過 ADB 清除。</string>
+    <string name="pin_confirm">再輸入一次</string>
+    <string name="pin_wrong">密碼不對，請重試。</string>
+    <string name="pin_mismatch">兩次輸入的不一樣，請重新設定。</string>
+    <string name="pin_kind_hint">數字密碼用遙控器的數字鍵或螢幕鍵盘輸入；方向鍵密碼按 4 下方向鍵，當着孩子輸入也看不出來。</string>
+    <string name="pin_kind_digits">4 位數字</string>
+    <string name="pin_kind_arrows">4 個方向鍵</string>
+    <string name="pin_arrows_hint">依次按 4 下方向鍵（上、下、左、右都可以）。</string>
+    <string name="pin_arrows_create_hint">依次按 4 下方向鍵。請记好順序：忘了只能用電腦通過 ADB 清除。</string>
+    <string name="weather_clear">晴</string>
+    <string name="weather_partly_cloudy">多雲</string>
+    <string name="weather_cloudy">陰</string>
+    <string name="weather_fog">霧</string>
+    <string name="weather_rain">雨</string>
+    <string name="weather_snow">雪</string>
+    <string name="weather_thunder">雷雨</string>
+    <string name="weather_temperature">%1$d℃</string>
+    <string name="weather_high_low">最高 %1$d℃  最低 %2$d℃</string>
+    <string name="st_columns">每排 App</string>
+    <string name="st_columns_hint">主螢幕和檔案夾裏每排放几個 App。6 個一眼看到更多；4 個圖標更大，離得遠也看得清。</string>
+    <string name="st_peek">第二排</string>
+    <string name="st_peek_show">露出一點</string>
+    <string name="st_peek_hide">不露出</string>
+    <string name="st_peek_hint">單排時，第一排下面露出第二排的上沿，提示下面還有 App。選「不露出」時，按下鍵才出現。</string>
+    <string name="menu_boot_on">開機時打開</string>
+    <string name="menu_boot_off">開機時不再打開</string>
+    <string name="cc_boot">開機時打開</string>
+    <string name="notice_boot_on">開機時會打開「%1$s」</string>
+    <string name="notice_boot_switch">開機時改爲打開「%1$s」，不再打開「%2$s」</string>
+    <string name="notice_boot_off">開機時不再打開「%1$s」</string>
+    <string name="tile_stock_home">原桌面</string>
+    <string name="tile_xiaowei_call">小微暢聊</string>
+    <string name="tile_kids">兒童</string>
+    <string name="ss_videos">影片</string>
+    <string name="ss_videos_hint">掃碼從手機添加 MP4 或 MOV 影片，離線輪播；沒有可播放的影片時顯示照片。</string>
+    <string name="ss_system">系統內置</string>
+    <string name="ss_system_hint">用電視自帶的螢幕保護（比如小米的那些畫面），Luna TV 不再顯示自己的螢幕保護。</string>
+    <string name="wp_videos_note">你從手機發來的影片，靜音、一個接一個播放。和航拍一樣會動，按鍵時停在當前畫面。</string>
+    <string name="wp_videos_rotate">我的影片 · 輪播</string>
+    <string name="wp_video_note">你從手機發來的這個影片，靜音、循环播放。和航拍一樣會動，按鍵時停在當前畫面。</string>
+    <string name="wp_source_note">這個信號源的實時畫面，沒有聲音，打開這個信號源才有聲音。往下選 App 時換成磨砂背景；沒有畫面時顯示深色背景。</string>
+    <string name="st_play">播放</string>
+    <string name="st_play_still">靜止時</string>
+    <string name="st_play_always">一直</string>
+    <string name="st_play_hint">靜止時：在第一排（雙排時前兩排）停 10 秒後播放，按鍵停下。一直：按鍵不停，背景壓暗一點；再往下進入其餘 App 時停下。</string>
+    <string name="ss_show_time">時間</string>
+    <string name="ss_show_time_hint">航拍和照片螢幕保護上的時間。時間和地名會不時挪一點位置，避免燒屏。</string>
+    <string name="ss_flip_clock">翻頁時鍾</string>
+    <string name="ss_standby_after">螢幕保護後進入待機</string>
+    <string name="ss_standby_hint">螢幕保護開始後等待所選時長，再結束 Luna TV 系統螢幕保護，讓 Android 将電視置於待機。選擇“從不”則不自動待機。</string>
+    <string name="home_good_morning">早上好</string>
+    <string name="home_good_afternoon">下午好</string>
+    <string name="home_good_evening">晚上好</string>
+    <string name="home_good_night">晚安</string>
+    <string name="wp_wallpaper_title">桌布設定</string>
+    <string name="wp_dynamic">動態影片桌布</string>
+    <string name="wp_dynamic_hint">掃描右侧二維碼，在手機上傳影片；上傳完成後即可在這裏選擇。</string>
+    <string name="st_refresh_rate">刷新率</string>
+    <string name="st_refresh_rate_hint">只影響 Luna TV 桌面，影片應用仍按系統設定運行。不支援的刷新率會置灰；自動模式僅在 Android 12 及以上選擇系統標记爲無黑屏切換的最高刷新率，其他情况跟隨系統。手動切換可能短暫黑屏。</string>
+    <string name="st_refresh_auto">自動</string>
+    <string name="st_refresh_30">30Hz</string>
+    <string name="st_refresh_60">60Hz</string>
+    <string name="st_refresh_120">120Hz</string>
+    <string name="cc_about_attribution">Luna TV 基於 Aerial 開源項目二次開發，非 Aerial 官方版本。</string>
+    <string name="donate_thanks">感谢您的打赏</string>
+    <string name="donate_body">感谢您的打赏，讓我做得更好。微信或支付宝掃碼支援。</string>
+    <string name="donate_title">打赏/联系作者</string>
+    <string name="donate_open">查看</string>
+    <string name="donate_subtitle">請維護者喝杯咖啡</string>
+    <string name="donate_description">感谢你喜歡 Luna TV。你的支援将帮助我持續優化和維護。</string>
+    <string name="donate_hint">自愿支援，金額隨心，不影響任何功能使用。</string>
+    <string name="donate_wechat">微信</string>
+    <string name="donate_alipay">支付宝</string>
+    <string name="donate_close">關閉</string>
+    <string name="guard_consent_description">桌面守護會使用無障碍服务處理 Home 鍵，並在原桌面出現時切回 Luna TV；授予恢復權限後，重啓可能自動恢復守護。你可以隨時在此關閉。關閉後預設桌面仍需在系統設定中更改。</string>
+    <string name="guard_agree_enable">同意並設定桌面守護</string>
+    <string name="guard_turn_off">關閉桌面守護</string>
+    <string name="guard_turn_off_hint">關閉後停止守護及自動恢復；如需更換預設桌面，請在系統設定中選擇。</string>
+    <string name="cc_system_settings">系統設定</string>
+    <string name="cc_halo_settings">Luna TV 設定</string>
+    <string name="cc_phone_control">用手機控制</string>
+    <string name="cc_phone_control_hint">用手機掃描二維碼，在同一 Wi-Fi 下打開手機控制頁。</string>
+    <string name="cc_phone_control_offline">手機控制頁暫時不可用，請檢查電視網路。</string>
+    <string name="halo_notice_title">關於 Luna TV</string>
+    <string name="halo_notice_body">Luna TV 並非 Aerial 原作者作品，也不是官方發行版。
+
+本項目基於 pengchujin/aerial-tv（https://github.com/pengchujin/aerial-tv）開源項目進行二次開發，由 Gio(gio0515@hotmail.com) 整理和發布。
+
+Aerial 原項目及其名稱、代碼和許可歸原作者及各自權利人所有。本項目與 Aerial 原作者、Apple、電視厂商均無隶屬或背书關系。</string>
+    <string name="halo_notice_close">關閉</string>
+    <string name="halo_notice_back">按返回鍵關閉</string>
+    <string name="home_wallpaper_screensaver">桌布與螢幕保護</string>
+    <string name="home_network_settings">網路設定</string>
+    <string name="clock_bar">時鍾欄</string>
+    <string name="clock_center">居中</string>
+    <string name="clock_status">放入狀態欄</string>
+    <string name="clock_bar_size">時鍾欄大小</string>
+    <string name="clock_default">預設</string>
+    <string name="clock_extra">超大</string>
+    <string name="weather_city_edit">設定天氣城市</string>
+    <string name="weather_city_hint">輸入城市名稱</string>
+    <string name="weather_city_failed">未找到城市，請檢查網路或尝試其他名稱</string>
+    <string name="clock_text_color">桌面文字顏色</string>
+    <string name="clock_white">白色</string>
+    <string name="clock_dark_gray">深灰</string>
+    <string name="clock_black">黑色</string>
+    <string name="plate_liquid">液態玻璃</string>
+    <string name="category_static">靜態桌布</string>
+    <string name="category_dynamic">動態桌布</string>
+    <string name="category_saver">螢幕保護選擇</string>
+    <string name="focus_liquid_slide">液態玻璃滑動</string>
+    <string name="sound_soft">柔和</string>
+    <string name="sound_crystal">清脆</string>
+    <string name="video_sound">影片桌布聲音</string>
+    <string name="video_sound_hint">僅影響上傳的影片桌布；預設靜音。</string>
+    <string name="video_muted">靜音</string>
+    <string name="video_unmuted">播放聲音</string>
+    <string name="video_fit">影片畫面適配</string>
+    <string name="video_fit_hint">填充可能裁切畫面；完整顯示可能留黑邊。</string>
+    <string name="video_fill">填充</string>
+    <string name="video_contain">完整顯示</string>
+    <string name="wallpaper_current">使用中</string>
+    <string name="wallpaper_apply">設爲桌布</string>
+    <string name="wallpaper_delete">刪除</string>
+    <string name="wallpaper_hold_manage">長按確定可預覽或刪除上傳的桌布</string>
+    <string name="wallpaper_delete_confirm">刪除這張上傳的桌布？</string>
+    <string name="settings_category_home">桌面布局</string>
+    <string name="settings_category_clock">時鍾與天氣</string>
+    <string name="settings_category_controls">操作與性能</string>
+    <string name="settings_category_safety">安全</string>
+    <string name="settings_preview_title">效果預覽</string>
+    <string name="settings_preview_hint">布局示意 · 圖標僅供參考</string>
+    <string name="ss_aerial_keeps">航拍會在電視上存最近 %2$d 部（最多占 %1$s），桌布和螢幕保護輪流放這几部，每天換一部新的；在螢幕保護裏按右鍵換新片，左鍵回到上一部。</string>
+    <string name="cc_self_compile">讓 Luna TV 更流暢</string>
+    <string name="home_clean_background">清理後臺</string>
+    <string name="home_clean_requested">已請求清理用户應用後臺，具体由系統決定。</string>
+    <string name="home_clean_none">沒有找到可清理的用户應用。</string>
+    <string name="home_clean_unsupported">Android 14 及以上不允許通過此方式清理其他應用。</string>
+    <string name="home_clean_result">已請求清理 %1$d 個應用，可用記憶體變化 %2$s MB（系統整体估算）。</string>
+    <string name="settings_icon_position">設定圖標位置</string>
+    <string name="settings_icon_left">左上角</string>
+    <string name="settings_icon_right">右邊</string>
+    <string name="settings_icon_upper_right">右上角</string>
+    <string name="settings_icon_visibility">設定圖標顯示</string>
+    <string name="settings_icon_always">常駐</string>
+    <string name="settings_icon_fade">淡出</string>
+    <string name="settings_icon_fade_hint">淡出後僅按上鍵或菜單鍵重新顯示；隱藏時仍可盲選。</string>
+    <string name="show_lunar_date">農歷日期</string>
+    <string name="lunar_date_value">農歷 %1$s</string>
+    <string name="lite_weather_phone_hint">掃描右侧二維碼，在手機上設定天氣城市。</string>
+    <string name="settings_icon_hidden">隱藏</string>
+    <string name="clock_bold">加大加粗</string>
+
+    <string name="cc_update_waiting">正在等待系統安裝…</string>
+
+    <string name="kids_title">兒童與長輩模式</string>
+
+    <string name="kids_hint">桌面上只顯示你選的 App，不能整理。退出要輸入家長密碼；進螢幕保護或電視待機後會自動回到這個模式。</string>
+
+    <string name="kids_kind">給誰用</string>
+
+    <string name="kids_kind_kids">兒童</string>
+
+    <string name="kids_kind_elders">長輩</string>
+
+    <string name="kids_kind_kids_hint">給孩子：可以限制時間、定時休息，並攔住其他 App。</string>
+
+    <string name="kids_kind_elders_hint">給老人：磁貼更大、都顯示名稱、焦點有白框，不會误操作把 App 弄乱。</string>
+
+    <string name="kids_block">其他 App</string>
+
+    <string name="kids_block_on">攔住</string>
+
+    <string name="kids_block_off">不攔</string>
+
+    <string name="kids_block_hint">沒選的 App，不管是用遙控器按鍵、語音助手還是從別的 App 打開，都會馬上回到桌面。</string>
+
+    <string name="kids_block_no_guard">這臺電視沒有開啓桌面守護：桌面上只顯示選好的 App，但從別處打開的 App 攔不住。</string>
+
+    <string name="kids_weekday">工作日每天</string>
+
+    <string name="kids_weekend">周末每天</string>
+
+    <string name="kids_minutes_hint">每天能用 App 和信號源的分鍾數，停在桌面上的時間不算。手機頁上可以設成任意分鍾數。</string>
+
+    <string name="kids_no_limit">不限</string>
+
+    <string name="kids_latest">最晚到</string>
+
+    <string name="kids_latest_hint">早上 %s 前和這個時間以後不能看電視。手機頁上可以設成任意時間。</string>
+
+    <string name="kids_break">休息</string>
+
+    <string name="kids_break_hint">每看這么多分鍾，休息 %d 分鍾。</string>
+
+    <string name="kids_start_kids">進入兒童模式</string>
+
+    <string name="kids_start_elders">進入長輩模式</string>
+
+    <string name="kids_pick_first">先在右邊選至少一個 App。</string>
+
+    <string name="kids_loading">App 還在加載。</string>
+
+    <string name="kids_turn_off">關閉這個模式</string>
+
+    <string name="kids_apps">顯示的 App · %d 個</string>
+
+    <string name="kids_apps_hint">桌面按選擇的順序顯示。以後新裝的 App 不會自動加進來。</string>
+
+    <string name="kids_sources_note">選了信號源以後，用遙控器的信號源鍵也能切到電視的其他信號源：它们共用一個播放器，Aerial 分不出來。</string>
+
+    <string name="kids_m">%d 分鍾</string>
+
+    <string name="kids_h">%d 小時</string>
+
+    <string name="kids_hm">%1$d 小時 %2$d 分鍾</string>
+
+    <string name="kids_lock_day">今天的時間用完了</string>
+
+    <string name="kids_lock_day_sub">今天已經看了 %s，明天再看吧。</string>
+
+    <string name="kids_lock_late">現在不能看電視了</string>
+
+    <string name="kids_lock_late_sub">可以看電視的時間是 %1$s–%2$s。</string>
+
+    <string name="kids_lock_break">休息一下</string>
+
+    <string name="kids_lock_break_sub">看看遠處，讓眼睛歇一歇。%s 後可以继續看。</string>
+
+    <string name="kids_parent">家長</string>
+
+    <string name="kids_grant_title">再給一些時間</string>
+
+    <string name="kids_grant">再看 %d 分鍾</string>
+
+    <string name="kids_grant_day">今天不限</string>
+
+    <string name="cc_kids_allowed_until">家長允許看到 %s</string>
+
+    <string name="cc_kids_no_limit">今天不限時 · 已看 %s</string>
+
+    <string name="cc_kids_left">今天還剩 %s</string>
+
+    <string name="cc_kids_leave">退出兒童模式</string>
+
+    <string name="cc_elders_leave">退出長輩模式</string>
+
+    <string name="cc_kids_back">回到兒童模式</string>
+
+    <string name="cc_elders_back">回到長輩模式</string>
+
+    <string name="st_kids">兒童與長輩模式</string>
+
+    <string name="st_kids_hint">只顯示選好的 App 的桌面，還可以給孩子限制時間。</string>
+
+    <string name="kids_blocked">「%s」不在這個模式裏</string>
+
+    <string name="kids_warn">還能看 %d 分鍾</string>
+
+    <string name="kids_warn_break">%d 分鍾後休息一下</string>
+    <string name="halo_kids_custom">自定義</string>
+    <string name="halo_kids_configure_first">請先在 Luna TV 設定中配置兒童與長輩模式</string>
+    <string name="halo_kids_invalid_minutes">請輸入有效的分鍾數（1–1440）</string>
+    <string name="category_sources">信號源背景</string>
+
+    <string name="halo_cat_appearance">桌面外觀</string>
+    <string name="halo_cat_apps">應用與 Dock</string>
+    <string name="halo_cat_remote">遙控與聲音</string>
+    <string name="halo_cat_family">兒童長輩模式</string>
+    <string name="halo_cat_performance">性能與兼容</string>
+    <string name="halo_cat_cast">投屏狀態</string>
+    <string name="halo_cat_language">語言</string>
+    <string name="halo_language">界面語言</string>
+    <string name="halo_language_hint">同時應用到電視界面和手機控制頁。</string>
+    <string name="halo_language_system">跟隨系統</string>
+    <string name="cast_status_title">投屏狀態</string>
+    <string name="cast_status_service">接收服务</string>
+    <string name="cast_status_service_on">運行中</string>
+    <string name="cast_status_service_off">已停止</string>
+    <string name="cast_status_unknown">未知</string>
+    <string name="cast_status_connection">連接狀態</string>
+    <string name="cast_status_connected">手機已連接</string>
+    <string name="cast_status_waiting">等待手機連接</string>
+    <string name="cast_status_disconnected">未連接</string>
+    <string name="cast_status_network">局域網地址</string>
+    <string name="cast_status_system">系統螢幕镜像</string>
+    <string name="cast_status_system_on">已開啓</string>
+    <string name="cast_status_system_off">已關閉</string>
+    <string name="cast_status_adb">控制通道</string>
+    <string name="cast_status_adb_on">已連接</string>
+    <string name="cast_status_adb_off">未連接</string>
+    <string name="cast_status_refreshing">讀取中…</string>
+    <string name="cast_status_receiver">接收器</string>
+    <string name="cast_status_not_installed">未安裝</string>
+    <string name="cast_status_refresh">刷新</string>
+    <string name="cast_status_note">開啓後手機可在“投屏/螢幕镜像”中搜索到這臺電視；關閉後接收服务停止。若電視上安裝了 Miracast Receiver，此開關會直接控制它。</string>
+    <string name="cast_enable">開啓投屏</string>
+    <string name="cast_disable">關閉投屏</string>
+    <string name="cast_button">投屏</string>
+    <string name="cast_dialog_current_unknown">當前：未知</string>
+    <string name="cast_dialog_title">投屏服务</string>
+    <string name="cast_dialog_hint">選擇是否讓這臺電視接收手機投屏。</string>
+    <string name="cast_dialog_current_on">當前：已開啓</string>
+    <string name="cast_dialog_current_off">當前：已關閉</string>
+    <string name="cast_action_working">正在切換…</string>
+    <string name="cast_action_done_on">投屏服务已開啓</string>
+    <string name="cast_action_done_off">投屏服务已關閉</string>
+    <string name="cast_receiver_missing">未安裝 Miracast Receiver</string>
+    <string name="cast_receiver_install">下載並安裝 Miracast Receiver</string>
+    <string name="cast_receiver_install_hint">Luna TV 不內置投屏接收器。首次使用需要下載並安裝 Miracast Receiver（約 21 MB）。</string>
+    <string name="cast_receiver_install_title">安裝投屏接收器</string>
+    <string name="cast_receiver_install_body">将從 GitHub 下載 Miracast Receiver 1.2.15（armeabi-v7a，約 21 MB），下載完成後打開系統安裝界面。接收器會作爲獨立應用安裝，但不需要你手動找 APK。</string>
+    <string name="cast_receiver_install_action">下載並安裝</string>
+    <string name="cast_receiver_downloading">正在下載 %1$d%%</string>
+    <string name="cast_receiver_download_failed">下載或校驗失敗：%1$s</string>
+    <string name="cast_receiver_install_opened">已打開系統安裝界面，請確認安裝。</string>
+    <string name="cast_receiver_install_no_installer">系統沒有可用的安裝界面，無法继續安裝。</string>
+    <string name="cast_action_failed">切換失敗：%1$s</string>
+    <string name="cast_no_adb">ADB 未連接，無法控制投屏接收服务</string>
+    <string name="halo_cat_about">關於</string>
+    <string name="halo_phone_features">上傳桌布與影片\n更換應用圖標\n設定天氣城市</string>
+    <string name="halo_phone_hint">手機或電腦需與電視連接同一網路。也可在瀏覽器輸入下方地址。</string>
+
+    <string name="halo_recent">最近調整</string>
+    <string name="halo_reset_action">恢復本頁預設值</string>
+    <string name="halo_reset_confirm">恢復本頁預設值？</string>
+    <string name="halo_reset_hint">僅恢復本頁設定，不會刪除檔案或取消隱藏應用。</string>
+    <string name="halo_reset_cancel">取消</string>
+    <string name="halo_phone_tips">使用提示</string>
+
+    <string name="halo_phone_scan">掃碼輕松設定</string>
+    <string name="halo_phone_same_network">手機與電視需連接同一網路</string>
+    <string name="halo_phone_browser">也可在瀏覽器輸入下方地址</string>
+    <string name="halo_free_notice">Luna TV 完全免費下載與使用。如果您在其他渠道付費獲取，相關費用並非 Luna TV 作者收取。</string>
+
+    <string name="halo_video_decoder_error">動態桌布無法播放：電視可能不支援此影片編碼或分辨率。</string>
+    <string name="halo_video_decoder_busy">動態桌布播放失敗：電視解碼器資源被佔用，請重新啟動電視後再試，或選擇 1080p 影片。</string>
+    <string name="halo_video_damaged_error">動態桌布無法讀取：檔案可能已損壞，請重新上傳。</string>
+    <string name="halo_video_playback_error">動態桌布播放失敗：可能是檔案損壞或電視不支援，請尝試其他影片。</string>
+
+    <string name="bing_library">必應桌布</string>
+    <string name="bing_loading">正在加載…</string>
+    <string name="bing_failed">加載失敗，請檢查網路後重試</string>
+    <string name="bing_retry">重試</string>
+    <string name="bing_select">請選擇桌布查看高清預覽</string>
+    <string name="bing_apply">設定爲桌布</string>
+    <string name="bing_applying">正在設定…</string>
+    <string name="bing_download_failed">下載或儲存失敗，請檢查網路和存儲空間</string>
+    <string name="bing_all">全部</string>
+
+    <string name="curated_wallpapers">LunaTV 作者的精選動態桌布</string>
+    <string name="curated_wallpapers_note">作者收藏的動態桌布，依主題分類。</string>
+    <string name="curated_live">Live 動態桌布</string>
+    <string name="curated_video">影片動態桌布</string>
+    <string name="curated_loading">正在加載精選片庫…</string>
+    <string name="curated_load_failed">精選片庫加載失敗，請檢查網路後重試。</string>
+    <string name="curated_not_configured">這個版本還沒有配置精選片庫地址。</string>
+    <string name="curated_retry">重試</string>
+    <string name="curated_empty">這個分類還沒有桌布。</string>
+    <string name="curated_select">選擇縮略圖預覽</string>
+    <string name="curated_apply">下載並設爲桌布</string>
+    <string name="curated_applying">正在下載…</string>
+    <string name="curated_downloading">正在下載 %1$d%%</string>
+    <string name="curated_failed">下載失敗，請檢查網路和存儲空間。</string>
+    <string name="curated_cache_note">影片會儲存在電視上，之後斷網也能继續播放。</string>
+    <string name="curated_credit">LunaTV 作者精選</string>
+    <string name="curated_count">%1$d 個</string>
+    <string name="curated_from_cache">離線緩存</string>
+    <string name="curated_downloaded">已下載</string>
+    <string name="curated_downloaded_empty">還沒有下載精選影片。</string>
+    <string name="curated_downloaded_summary">已下載 %1$d 個  ·  %2$s</string>
+    <string name="curated_clear_all">清理全部已下載</string>
+    <string name="curated_clear_confirm">刪除全部已下載的精選影片？</string>
+    <string name="curated_clear_message">會從這台電視刪除 %1$d 個影片，之後可以重新下載。</string>
+    <string name="curated_delete_confirm">刪除這個已下載的精選影片？</string>
+    <string name="curated_downloaded_note">下載的影片也會出現在「本地影片桌布」中。</string>
+    <string name="curated_already_downloaded">這台電視已下載</string>
+    <string name="wallpaper_online_video">線上影片桌布</string>
+    <string name="wallpaper_local_video">本機影片桌布</string>
+    <string name="wallpaper_local_photo">本機桌布</string>
+    <string name="wallpaper_empty_video">暫無本機影片，請掃描右侧二維碼上傳。</string>
+    <string name="wallpaper_empty_photo">暫無本機照片，請掃描右侧二維碼上傳。</string>
+    <string name="wallpaper_follow_app">跟隨 App</string>
+    <string name="saver_local_photos">本機照片</string>
+    <string name="saver_local_video">本機影片</string>
+    <string name="saver_online_video">線上影片</string>
+
+    <string name="aerial_source_notice">影片來自 Apple；縮略圖目錄參考 Aerial Views，版權歸各權利人所有。</string>
+    <string name="bing_source_notice">桌布來自 Bing，歸檔由 YanGN 提供（https://github.com/ygnstudio/bing_wallpaper_archive）；圖片版權歸各權利人所有。</string>
+
+    <string name="aerial_creator_unknown">來源：Apple · 目錄未提供單獨作者資訊</string>
+    <string name="bing_credit_unknown">歸檔未提供版權作者資訊</string>
+    <string name="bing_credit_details">查看完整版權資訊</string>
+
+    <string name="rotation_off">不自動切換</string>
+    <string name="rotation_daily">每日自動切換</string>
+    <string name="rotation_half_hour">每半小時自動切換</string>
+    <string name="rotation_hour">每小時自動切換</string>
+    <string name="rotation_custom">自定義切換時間</string>
+    <string name="rotation_custom_value">自定義：%1$d 分鍾</string>
+    <string name="rotation_custom_minutes">自定義切換時間（分鍾，1–1440）</string>
+    <string name="bing_local_note">圖片下載後将存放在本機目錄，可在本機照片中查看。</string>
+    <string name="bing_rotation_hint">選擇切換間隔後，選中圖片並設爲桌布即可開始；可隨時關閉自動切換。</string>
+
+    <string name="rotation_starting">正在隨機加載桌布…</string>
+    <string name="rotation_started">已開始隨機切換，返回桌面即可查看。</string>
+    <string name="rotation_failed">桌布加載失敗，請檢查網路；也可再次選擇時間重試。</string>
+
+    <string name="bing_cache_note">線上桌布僅使用可替換緩存，不儲存到本機照片。</string>
+    <string name="halo_source_bing_note">每日精選的高質量桌布</string>
+    <string name="halo_source_local_photo_note">使用設備中的照片與圖片</string>
+    <string name="halo_source_online_video_note">瀏覽線上影片桌布</string>
+    <string name="halo_source_local_video_note">使用設備中的影片</string>
+    <string name="halo_power">電源</string>
+    <string name="halo_power_unavailable">無法打開系統電源菜單，請使用遙控器電源鍵。</string>
+    <string name="halo_kids_mode">兒童模式</string>
+    <string name="halo_elders_mode">長輩模式</string>
+    <string name="halo_power_warning">即将打開電視系統電源菜單。部分電視會立即開始關機倒计時，請準備好用遙控器取消。菜單中的可選操作由電視系統決定。</string>
+    <string name="halo_power_continue">打開系統電源菜單</string>
+    <string name="halo_auto_clean">空閒時自動清理</string>
+    <string name="halo_auto_clean_note">桌面無操作 2 分鍾後尝試清理緩存進程；播放音頻時跳過。實際效果由系統決定。</string>
+    <string name="halo_contact_title">联系作者 · 問題反饋</string>
+    <string name="halo_contact_details">抖音：eyubaobao777　·　小红书：11350972266
+微信：掃碼联系　·　邮箱：1227888560@qq.com</string>
+    <string name="halo_contact_heading_email">联系：微信 / 抖音 / 小红书　邮箱：1227888560@qq.com</string>
+    <string name="aerial_source_about">影片來自 Apple；縮略圖目錄參考 Aerial Views（https://github.com/theothernt/AerialViews），版權歸各權利人所有。</string>
+    <string name="quiz_interval">觀看多久答題（分鍾）</string>
+    <string name="elder_reminder">休息提醒（分鍾）</string>
+    <string name="quiz_reward_max">每次最多獲得（分鍾）</string>
+    <string name="quiz_progress">第 %1$d / 5 題 · 答對 4 題即可獲得觀看時間</string>
+    <string name="quiz_pass">答題通過！可以继續觀看</string>
+    <string name="quiz_retry">再試一次，答對 4 題即可通過</string>
+    <string name="quiz_continue">领取觀看時間</string>
+    <string name="quiz_again">重新答題</string>
+    <string name="quiz_submit">確認答案</string>
+    <string name="elder_rest_message">觀看一段時間了，记得休息一下。</string>
+    <string name="halo_clock_format">時間制式</string>
+    <string name="halo_clock_24">24 小時</string>
+    <string name="halo_clock_12">12 小時</string>
+    <string name="halo_flip_seconds">秒鍾顯示</string>
+    <string name="halo_saver_bing">線上桌布</string>
+    <string name="halo_saver_bing_loading">正在加載必應桌布…</string>
+    <string name="halo_saver_bing_offline">暫時無法加載線上桌布，将稍後重試</string>
+    <string name="halo_desktop_clock_format">桌面時間制式</string>
+    <string name="rotation_home_return">回到桌面自動切換</string>
+    <string name="halo_update_manage">軟體更新</string>
+    <string name="halo_update_phone_confirm">将 Luna TV 從 %1$s 更新到 %2$s？</string>
+    <string name="halo_update_phone_install">確認更新</string>
+    <string name="halo_update_phone_back">返回</string>
+    <string name="halo_update_phone_offline">請先将電視連接到局域網，再打開二維碼。</string>
+    <string name="halo_update_new">有新版軟體</string>
+    <string name="halo_update_check">檢查更新</string>
+    <string name="halo_update_checking">正在檢查更新…</string>
+    <string name="halo_update_current">當前已是最新版本。</string>
+    <string name="halo_update_check_failed">暫時無法檢查更新。可重試或使用手機推送安裝包。</string>
+    <string name="halo_update_online">線上更新</string>
+    <string name="halo_update_manual">手動更新</string>
+    <string name="halo_update_shared_qr">掃描設定二維碼，在手機首頁選擇「推送安裝包更新」。</string>
+    <string name="halo_update_install_permission">請在系統設定中允許 Luna TV 安裝應用，然後返回再次確認。</string>
+    <string name="halo_update_discard">取消並刪除安裝包</string>
+    <string name="halo_show_home_greeting">顯示問候語</string>
+    <string name="halo_show_home_time">顯示時間</string>
+    <string name="halo_show_home_date">顯示日期</string>
+    <string name="halo_update_step_connect">讓手機和電視連接到同一網路。</string>
+    <string name="halo_update_step_install">推送成功後，回到電視的「控制中心 → 軟體更新」，選擇「安裝手機推送的更新」，再確認安裝。</string>
+    <string name="halo_update_phone_received">安裝手機推送的更新</string>
+    <string name="halo_update_phone_tv_only">手機负责傳輸檔案，安裝需要在電視上手動確認。</string>
+    <string name="halo_update_qr_loading">正在生成二維碼…</string>
+    <string name="quiz_title">趣味答題</string>
+    <string name="quiz_position">第 %1$d / %2$d 題</string>
+    <string name="quiz_goal">答對 4 題即可獲得觀看時間。</string>
+    <string name="quiz_rest_title">給眼睛放個小假</string>
+    <string name="quiz_rest_message">亲爱的小朋友，真實世界比螢幕更有趣！起來動一動，抬头看看遠方。休息好了，再回來继續探索吧！</string>
+    <string name="quiz_pick_one">選擇一個答案</string>
+    <string name="quiz_pick_multiple">選出所有正確答案（多選）</string>
+    <string name="quiz_pick_before_submit">請先選擇答案</string>
+    <string name="quiz_score">答對 %1$d / %2$d 題</string>
+    <string name="quiz_back_to_questions">返回答題</string>
+    <string name="halo_dock_corners">圆角樣式</string>
+    <string name="halo_dock_size">Dock 與圖標大小</string>
+    <string name="halo_dock_size_hint">Dock 底板與應用圖標一起縮放，預設保持當前大小。</string>
+    <string name="halo_dock_size_small">小</string>
+    <string name="halo_dock_size_default">預設</string>
+    <string name="halo_dock_size_large">大</string>
+    <string name="halo_dock_corners_round">大圆弧</string>
+    <string name="halo_dock_corners_compact">小圆弧</string>
+    <string name="quiz_parent_allowance_hint">請家長在下方選擇继續觀看的時長，或退出兒童模式。</string>
+    <string name="quiz_rest_message_playful">亲爱的小朋友，真實世界比螢幕更有趣！起來動一動，看看遠方，休息好了再回來吧！</string>
+    <string name="quiz_remote_hint">方向鍵選擇 · 確認鍵作答</string>
+    <string name="welcome3_eyebrow">歡迎進入</string>
+    <string name="welcome3_tagline">讓電視，回到你喜歡的樣子。</string>
+    <string name="welcome3_credit">基於 Aerial 開源項目二次開發，由 Gio(gio0515@hotmail.com) 整理與發布。</string>
+    <string name="welcome3_thanks">感谢 Aerial 原作者及所有開源贡献者。</string>
+    <string name="welcome3_start">開始使用</string>
+    <string name="welcome3_disclaimer">非 Aerial 官方版本，與 Apple 及電視厂商無隶屬或背书關系。</string>
+    <string name="saver_online_unavailable">線上螢幕保護暫時無法播放，稍後自動重試。按返回鍵回到桌面。</string>
+    <string name="saver_local_unavailable">本機影片暫時無法播放，請檢查所選檔案。按返回鍵回到桌面。</string>
+    <string name="halo_installed_build">這臺電視當前使用：%1$s</string>
+    <string name="halo_guard_running">桌面守護：正在運行</string>
+    <string name="halo_guard_unbound">桌面守護：開關已開啓，但服务尚未運行</string>
+    <string name="halo_guard_unknown">桌面守護：系統不允許讀取開關狀態</string>
+    <string name="halo_guard_disabled">桌面守護：尚未開啓，請在無障碍設定中授權</string>
+    <string name="halo_guard_restore_allowed">自動恢復權限已授權；請同時允許通知使用權和厂商自啓動。</string>
+    <string name="halo_guard_restore_missing">尚未獲得自動恢復權限。可先手動開啓無障碍；若待機或重啓後失效，請按掃碼指南通過 ADB 授權。</string>
+    <string name="halo_guard_repair">重新連接桌面守護</string>
+    <string name="halo_guard_restricted">應用資訊：檢查“允許受限設定”</string>
+    <string name="focus_classic_glass_slide">經典玻璃滑動</string>
+    <string name="flip_seconds_style">秒鍾樣式</string>
+    <string name="flip_seconds_numeric">數字秒鍾</string>
+    <string name="flip_seconds_colon">跳動冒號</string>
+    <string name="halo_project_links_body">基於 Aerial 開源項目二次開發：https://github.com/pengchujin/aerial-tv</string>
+    <string name="halo_guard_global_off">守護服务已登记，但系統無障碍總開關未開啓。</string>
+    <string name="halo_guard_restricted_blocked">系統限制了受限設定，請在應用資訊中允許受限設定（如電視提供該選項）。</string>
+    <string name="halo_guard_other_service">檢测到其他 Aerial/Luna 守護服务：%1$s。請只保留您要使用的守護，本軟體不會自動停用其他服务。</string>
+    <string name="halo_guard_verify_home">服务運行不等於所有 Home 鍵和開機跳转均已生效。設定後請测試 Home 鍵和開機；部分電視還需允許厂商自啓動。</string>
+    <string name="halo_reset_hint_apps">僅恢復本頁設定；保留主螢幕鎖定、隱藏應用和檔案。</string>
+    <string name="focus_liquid_slide_hint">高亮隨焦點滑向選中的應用。</string>
+    <string name="focus_classic_glass_slide_hint">玻璃高亮隨焦點滑向選中的應用。</string>
+    <string name="aerial_quality_shared_hint">與航拍螢幕保護共用；選擇杜比視界時，桌布仍使用 SDR。</string>
+
+    <!-- User-initiated guard permission setup. -->
+    <string name="halo_setup_activate">一鍵開啓與修復守護</string>
+    <string name="halo_setup_working">正在檢查與恢復…</string>
+    <string name="halo_setup_scope">自動開啓恢復策略，修復已獲授權的守護與通知連接；其他權限需在系統頁面確認。保留其他應用及其權限。</string>
+    <string name="halo_setup_next">继續授權：%1$s</string>
+    <string name="halo_setup_review">請檢查下方實際狀態。未完成的權限需通過電視系統或電腦配置；授權後返回此頁會重新檢查。</string>
+    <string name="halo_setup_no_entry">此電視未提供可打開的權限頁面，請在系統設定中查找，或使用下方電腦配置指南。</string>
+    <string name="halo_setup_allowed">已允許</string>
+    <string name="halo_setup_pending">等待授權</string>
+    <string name="halo_setup_unknown">無法讀取</string>
+    <string name="halo_setup_connected">已連接</string>
+    <string name="halo_setup_waiting_bind">已允許·未連接</string>
+    <string name="halo_setup_unsupported">此系統不支援</string>
+    <string name="halo_setup_manual">需在系統確認</string>
+    <string name="halo_setup_overlay">後臺拉起 / 悬浮窗</string>
+    <string name="halo_setup_usage">使用情况訪問權限</string>
+    <string name="halo_setup_battery">允許後臺運行 / 電池優化</string>
+    <string name="halo_setup_autostart">厂商自啓動 / 關联啓動</string>
+    <string name="halo_setup_vendor_hint">在系統應用管理中，允許 Luna TV 自啓動、關联啓動和後臺運行。不同電視入口不同，打開此頁面不代表已授權。</string>
+    <string name="halo_setup_listener_hint">通知使用權用於待機後的守護恢復，不讀取通知內容。部分低記憶體系統無法連接此服务。</string>
+    <string name="halo_setup_lite_body">Lite 通過系統預設桌面接管主頁，不包含完整版的桌面守護服务。請将 Luna TV Lite 設爲預設桌面，並在系統中允許自啓動及後臺運行。</string>
+    <string name="halo_setup_app_details">打開系統應用管理</string>
+    <string name="halo_setup_secure_hint">自動修復需要先由電腦授權。僅打開恢復開關，無法獲得系統安全設定權限。</string>
+    <string name="a11y_delete">刪除</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_light_hello">你好</string>
+    <string name="welcome_light_title">歡迎來到 Luna TV</string>
+    <string name="welcome_light_subtitle">你的電視，從此有了新的模樣。</string>
+    <string name="welcome_light_start">開啓我的桌面</string>
+    <string name="welcome_light_remote">按遙控器確認鍵開始</string>
+    <string name="welcome_light_credit">基於 Aerial 開源項目二次開發 · 感谢原作者及所有贡献者</string>
+</resources>

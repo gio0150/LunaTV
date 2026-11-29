@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="halo_ann_entry">公告與提醒</string>
+    <string name="halo_ann_new">有新公告</string>
+    <string name="halo_ann_none">暫無公告，正在檢查最新通知。</string>
+    <string name="halo_ann_details">查看說明</string>
+    <string name="halo_ann_later">明天再提醒</string>
+    <string name="halo_ann_stop">不再提醒</string>
+    <string name="halo_ann_ack">我知道了</string>
+    <string name="halo_ann_fullscreen">全屏阅讀</string>
+    <string name="halo_ann_compact">收起阅讀</string>
+    <string name="halo_ann_read_hint">↑↓ 翻頁阅讀 · → 操作按鈕 · 可逐屏截圖</string>
+    <string name="halo_ann_progress">阅讀進度：%1$d%%</string>
+    <string name="halo_update_compatible">兼容方式安裝</string>
+    <string name="halo_update_compatible_hint">已下載但安裝界面未出現？使用系統安裝器重試，無需重新下載。仍需在電視上確認安裝。</string>
+</resources>

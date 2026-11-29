@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luna TV · 让电视安静下来</title>
-<meta name="description" content="Luna TV 1.0.0：为 Android TV 重新打磨的桌面。安静的首屏、控制中心、手机遥控、投屏开关与 GitHub 应用内更新。">
-<meta name="theme-color" content="#06111e">
+<title>Luna TV · 你的最后一个电视桌面</title>
+<meta name="description" content="Luna TV 1.0.38：为 Android TV 重新打磨的桌面。安静的首屏、控制中心、手机遥控、儿童模式与 GitHub 应用内更新。">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="canonical" href="https://luna.820150.xyz/"><meta property="og:url" content="https://luna.820150.xyz/"><meta property="og:site_name" content="Luna TV">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230d2340'/%3E%3Ccircle cx='31' cy='31' r='17' fill='%23f2f7ff'/%3E%3Ccircle cx='40' cy='25' r='17' fill='%230d2340'/%3E%3Cpath d='M47 17l1.6 3.8L52 22l-3.4 1.4L47 27l-1.6-3.6L42 22l3.4-1.2z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
@@ -193,6 +194,90 @@ section[id]{scroll-margin-top:92px}
 .wide-screen img{width:100%;border-radius:18px;border:1px solid var(--line);box-shadow:0 32px 80px rgba(0,0,0,.42)}
 .screen-caption{display:flex;justify-content:space-between;gap:18px;margin-top:14px;color:var(--muted);font-size:11px;letter-spacing:.04em}
 .screen-caption span:last-child{text-align:right}
+.feature-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.feature-pills span{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 12px;border-radius:999px;
+  border:1px solid var(--soft-line);background:#fff;
+  color:#424245;font-size:12px;letter-spacing:.01em;
+}
+.feature-pills span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.function-showcase{
+  display:grid;
+  grid-template-columns:minmax(0,32fr) minmax(0,68fr);
+  gap:18px;
+  align-items:start;
+}
+.function-shot{
+  margin:0;
+  border-radius:24px;
+  overflow:hidden;
+  border:1px solid var(--soft-line);
+  background:#fff;
+  box-shadow:0 24px 64px rgba(0,0,0,.09);
+}
+.function-shot img{display:block;width:100%;height:auto}
+.function-shot figcaption{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  padding:14px 16px;border-top:1px solid #f0f0f2;
+  color:#86868b;font-size:11.5px;line-height:1.55;
+}
+.function-shot figcaption b{color:var(--ink);font-weight:500;font-size:12.5px}
+.function-control{grid-row:1;grid-column:1}
+.function-source{grid-row:1;grid-column:2}
+.function-channels{grid-column:1/-1;width:68%;justify-self:center}
+.phone-gallery{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:26px;
+  align-items:end;
+  max-width:1000px;
+  margin:0 auto;
+}
+.phone-shot{margin:0;min-width:0}
+.phone-frame{
+  padding:7px;border-radius:31px;
+  background:#1d1d1f;border:1px solid #1d1d1f;
+  box-shadow:0 28px 64px rgba(0,0,0,.16),inset 0 0 0 1px rgba(255,255,255,.09);
+}
+.phone-frame img{display:block;width:100%;height:auto;border-radius:24px;background:#fff}
+.phone-shot figcaption{display:flex;flex-direction:column;gap:4px;padding:15px 2px 0;color:#86868b;font-size:11.5px;line-height:1.55}
+.phone-shot figcaption b{color:var(--ink);font-weight:500;font-size:13px}
+
+#kids{scroll-margin-top:92px}
+.kids-showcase{
+  position:relative;
+  margin-top:10px;
+  padding:54px clamp(18px,4vw,54px) 34px;
+  border:1px solid var(--soft-line);
+  border-radius:32px;
+  background:
+    radial-gradient(720px 360px at 50% 4%,rgba(197,181,255,.13),transparent 68%),
+    linear-gradient(180deg,#fbfbfd 0%,#f8f6ff 100%);
+  overflow:hidden;
+}
+.kids-stage{position:relative;height:clamp(400px,52vw,600px);max-width:1050px;margin:0 auto}
+.kids-card{
+  position:absolute;margin:0;
+  border-radius:18px;overflow:hidden;
+  border:1px solid rgba(0,0,0,.08);
+  background:#fff;
+  box-shadow:0 26px 60px rgba(40,32,80,.14),0 2px 8px rgba(0,0,0,.05);
+  transition:transform .45s cubic-bezier(.22,.61,.36,1),box-shadow .45s ease;
+}
+.kids-card img{display:block;width:100%;height:auto}
+.kids-card-a{width:61%;left:19.5%;top:24%;z-index:3;transform:rotate(-1.4deg)}
+.kids-card-b{width:49%;left:0;top:0;z-index:1;transform:rotate(3.1deg)}
+.kids-card-c{width:47%;right:0;top:7%;z-index:2;transform:rotate(-3.3deg)}
+.kids-card:hover{transform:rotate(0deg) translateY(-8px);box-shadow:0 34px 76px rgba(40,32,80,.2),0 3px 10px rgba(0,0,0,.06)}
+.kids-caption{
+  display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+  max-width:1050px;margin:8px auto 0;padding-top:18px;
+  border-top:1px solid rgba(0,0,0,.06);
+  color:#86868b;font-size:11.5px;line-height:1.7;letter-spacing:.01em;
+}
+.kids-caption b{color:var(--ink);font-weight:500;font-size:13px;letter-spacing:-.01em}
+.anchor-target{display:block;position:relative;top:-82px;visibility:hidden}
 
 .split-screen{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:54px;align-items:center}
 .detail-frame{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.42)}
@@ -283,6 +368,8 @@ section[id]{scroll-margin-top:92px}
 .download-card h2 span{font-family:var(--sans);font-weight:300;font-size:17px;letter-spacing:0;display:block;margin-top:16px;color:#35536f}
 .download-copy{max-width:35em;color:#3d5a74;font-size:14px;line-height:1.9;font-weight:400}
 .download-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.download-hint{margin-top:14px;color:#86868b;font-size:12px;line-height:1.7}
+.download-hint b{color:var(--ink);font-weight:500}
 .btn-dark{background:#0a1d31;color:#f4f9ff;border:1px solid #0a1d31}
 .btn-dark:hover{background:#123251}
 .btn-line{background:transparent;border:1px solid rgba(9,31,52,.22);color:#12314d}
@@ -312,6 +399,30 @@ section[id]{scroll-margin-top:92px}
 .step .num{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1;color:var(--ice);margin-bottom:23px}
 .step h3{font-size:16px;font-weight:500;margin-bottom:11px}
 .step p{color:var(--muted);font-size:13px;line-height:1.8;font-weight:300}
+.install-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.install-two .step{padding:34px 34px 36px 0}
+.install-two .step + .step{padding-left:36px}
+.install-two .step p{font-size:13px}
+.method-list{counter-reset:method;list-style:none;display:grid;gap:13px;margin-top:20px}
+.method-list li{counter-increment:method;position:relative;padding-left:34px;color:var(--muted);font-size:13px;line-height:1.8;font-weight:300}
+.method-list li::before{
+  content:counter(method);position:absolute;left:0;top:1px;
+  width:23px;height:23px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--blue);background:#f2f7ff;border:1px solid rgba(0,113,227,.12);
+  font-size:11px;font-weight:500;
+}
+.method-list li b{color:var(--ink);font-weight:500}
+.method-list li code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;color:#0066cc;background:#f5f5f7;padding:1px 5px;border-radius:4px;word-break:break-all}
+.method-prompt{
+  margin-top:18px;padding:14px 16px;
+  border:1px solid var(--soft-line);border-radius:14px;
+  background:#f8f9fb;
+}
+.method-prompt span{display:block;color:#86868b;font-size:11px;letter-spacing:.04em;margin-bottom:8px}
+.method-prompt code{display:block;color:var(--ink);font-size:12px;line-height:1.75;word-break:break-all}
+.method-prompt .copy-btn{display:inline-flex;margin-top:10px}
+.method-note{margin-top:16px;padding:12px 14px;border-left:3px solid rgba(0,113,227,.28);background:#f5f8fd;color:#6e6e73;font-size:12px;line-height:1.7}
 .terminal{
   margin-top:34px;display:flex;align-items:center;gap:14px;
   padding:18px 22px;border:1px solid var(--line);border-radius:14px;
@@ -416,8 +527,11 @@ details .answer{color:var(--muted-2);font-size:13.5px;line-height:1.9;font-weigh
   .download-meta{grid-template-columns:1fr}
   .install{padding:72px 0 90px}
   .steps{grid-template-columns:1fr}
+  .install-two{grid-template-columns:1fr}
   .step{padding:26px 0}
+  .install-two .step{padding:26px 0}
   .step + .step{padding-left:0;border-left:0;border-top:1px solid var(--line-soft)}
+  .install-two .step + .step{padding-left:0}
   .step .num{font-size:28px;margin-bottom:14px}
   .faq-grid{gap:30px}
   .footer-top{display:block}
@@ -436,6 +550,375 @@ details .answer{color:var(--muted-2);font-size:13.5px;line-height:1.9;font-weigh
   .download-card::after{right:40px;top:36px}
   .sound-toggle{right:16px;bottom:16px;padding:9px 13px;font-size:11px}
 }
+
+/* ===== 白色 Apple 风首页 · 2026-11 ===== */
+:root{
+  --page:#f5f5f7;
+  --surface:#ffffff;
+  --ink:#1d1d1f;
+  --muted:#6e6e73;
+  --hairline:#d2d2d7;
+  --soft-line:#e8e8ed;
+  --blue:#0071e3;
+  --sans:"SF Pro Display","SF Pro Text","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+}
+html{background:var(--page)}
+body{
+  background:var(--page);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{display:none}
+a{color:inherit}
+img{max-width:100%;display:block;height:auto}
+.shell{width:min(1240px,calc(100% - 48px));margin:0 auto}
+.site-header{
+  background:rgba(255,255,255,.82);
+  border-bottom:1px solid rgba(0,0,0,.08);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  backdrop-filter:saturate(180%) blur(20px);
+}
+.nav{min-height:64px}
+.brand-name,.brand-sub{font-family:var(--sans)}
+.brand-name{color:var(--ink);font-weight:600;letter-spacing:-.01em}
+.brand-sub{color:#86868b;font-weight:500}
+.nav-links{color:#424245}
+.nav-links a{color:#424245}
+.nav-links a:hover{color:#000}
+.nav-cta{background:#1d1d1f;color:#fff;border:1px solid #1d1d1f;font-weight:500}
+.nav-cta .dot{background:#30d158}
+.hero{
+  position:relative;
+  background:#fff;
+  padding:58px 0 104px;
+  border-bottom:1px solid var(--soft-line);
+  overflow:hidden;
+}
+.hero-center{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin:0;
+  color:#86868b;
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:#30d158;box-shadow:0 0 0 4px rgba(48,209,88,.12)}
+.hero-intro{width:min(980px,100%)}
+.hero-intro h1{
+  margin:18px 0 0;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:clamp(40px,5.8vw,76px);
+  line-height:1.08;
+  font-weight:600;
+  letter-spacing:-.045em;
+}
+.hero-lede{
+  max-width:36em;
+  margin:18px auto 0;
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.75;
+  font-weight:400;
+}
+.hero-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:24px}
+.hero-badges span{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 12px;
+  border-radius:999px;
+  border:1px solid var(--soft-line);
+  background:#fff;
+  color:#424245;
+  font-size:12px;
+  letter-spacing:.01em;
+}
+.hero-badges span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.desk-stage{width:min(1120px,100%);margin:44px auto 0;position:relative}
+.desk-screen{
+  position:relative;
+  padding:10px;
+  border-radius:32px;
+  background:#fff;
+  box-shadow:0 42px 110px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.06);
+}
+.desk-video{
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:24px;
+  background:#000;
+  opacity:1;
+  transition:opacity .28s ease;
+}
+.desk-video.is-switching{opacity:.28}
+.desk-live{
+  position:absolute;
+  left:30px;
+  bottom:26px;
+  z-index:2;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(0,0,0,.48);
+  border:1px solid rgba(255,255,255,.22);
+  color:#fff;
+  font-size:11px;
+  letter-spacing:.04em;
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+}
+.desk-live i{width:6px;height:6px;border-radius:50%;background:#30d158;box-shadow:0 0 10px rgba(48,209,88,.8)}
+.desk-copy{max-width:900px;margin-top:46px}
+.desk-copy h2{
+  margin:0;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:clamp(26px,3.4vw,38px);
+  line-height:1.25;
+  font-weight:600;
+  letter-spacing:-.025em;
+}
+.desk-copy p{
+  max-width:34em;
+  margin:16px auto 0;
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.75;
+  font-weight:400;
+}
+.desk-copy .desk-source{
+  display:inline-block;
+  max-width:46em;
+  margin:16px auto 0;
+  padding:10px 18px;
+  border-radius:999px;
+  background:#f5f5f7;
+  color:#6e6e73;
+  font-size:13px;
+  line-height:1.65;
+  text-align:center;
+}
+.desk-source b{color:var(--ink);font-weight:600}
+.desk-library{
+  width:min(1040px,100%);
+  margin:46px auto 0;
+}
+.library-stage{position:relative}
+.library-card{
+  margin:0;
+  border-radius:24px;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid rgba(0,0,0,.1);
+  box-shadow:0 26px 70px rgba(0,0,0,.14);
+}
+.library-card img{display:block;width:100%;height:auto}
+.library-main{
+  position:relative;
+  z-index:1;
+  width:70%;
+  margin-right:auto;
+  transform:rotate(-1.2deg);
+}
+.library-front{
+  position:absolute;
+  z-index:2;
+  right:0;
+  bottom:0;
+  width:54%;
+  transform:rotate(1.5deg);
+  box-shadow:0 30px 80px rgba(0,0,0,.2);
+}
+.library-third{
+  position:absolute;
+  z-index:3;
+  left:7%;
+  bottom:0;
+  width:40%;
+  transform:rotate(-1.8deg);
+  box-shadow:0 30px 80px rgba(0,0,0,.24);
+}
+.library-note{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  margin-top:18px;
+  color:#86868b;
+  font-size:11px;
+  letter-spacing:.04em;
+}
+.library-note i{width:6px;height:6px;border-radius:50%;background:#30d158}
+.desk-picker{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  width:min(1040px,100%);
+  margin:40px auto 0;
+}
+.desk-card{
+  appearance:none;
+  border:0;
+  background:transparent;
+  padding:0;
+  margin:0;
+  text-align:left;
+  cursor:pointer;
+  border-radius:20px;
+}
+.desk-thumb{
+  display:block;
+  overflow:hidden;
+  border-radius:18px;
+  background:#fff;
+  border:2px solid transparent;
+  box-shadow:0 8px 26px rgba(0,0,0,.08);
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+}
+.desk-thumb img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.desk-card:hover .desk-thumb{transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,0,0,.12)}
+.desk-card.is-active .desk-thumb{
+  border-color:var(--blue);
+  box-shadow:0 0 0 4px rgba(0,113,227,.12),0 16px 34px rgba(0,0,0,.13);
+  transform:translateY(-2px);
+}
+.desk-label{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px;
+  padding:11px 4px 0;
+  font-size:12px;
+  color:#86868b;
+}
+.desk-label b{font-weight:500;color:var(--ink);font-size:13px;letter-spacing:-.01em}
+.desk-label em{font-style:normal;font-size:11px;letter-spacing:.06em;color:#86868b}
+.desk-card:focus-visible{outline:2px solid var(--blue);outline-offset:6px}
+.hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:38px}
+.btn{font-family:var(--sans);font-weight:500}
+.btn-primary{background:var(--blue);color:#fff;border:1px solid var(--blue);box-shadow:0 8px 26px rgba(0,113,227,.24)}
+.btn-primary:hover{background:#0077ed;border-color:#0077ed}
+.btn-ghost{background:#fff;color:var(--blue);border:1px solid var(--hairline)}
+.btn-ghost:hover{border-color:#a1a1a6;color:#0077ed}
+.spec-row{justify-content:center;margin-top:26px;color:#86868b}
+.spec-row span::before{background:#a1a1a6}
+
+.manifesto,.feature,.ledger,.install,.faq{border-top-color:var(--soft-line)}
+.section-label{color:var(--blue);letter-spacing:.1em}
+.section-label svg{color:var(--blue)}
+.manifesto h2,.feature-title h2,.install-head h2,.faq-intro h2,.ledger-head h2,.footer-brand h2{font-family:var(--sans);color:var(--ink);font-weight:600;letter-spacing:-.03em}
+.manifesto h2 span{color:#6e6e73}
+.manifesto-copy,.manifesto-copy + .manifesto-copy,.feature-copy,.note,.cast-list p,.ledger-row p,.install-head p,.faq-intro p,details .answer,.screen-caption,.footer-brand p,.footer-links,.footer-bottom{color:var(--muted);font-weight:400}
+.feature-copy strong{color:var(--ink);font-weight:600}
+.note svg,.cast-list span,.ledger-row .index,.step .num{color:var(--blue)}
+.notes,.cast-list,details,.ledger-list,.footer-bottom{border-color:var(--soft-line)}
+.cast-list p code,.ledger-row p code{color:#0066cc;background:#f5f5f7}
+.wide-screen img,.cast-figure img,.detail-frame{
+  border:1px solid var(--soft-line);
+  border-radius:24px;
+  background:#fff;
+  box-shadow:0 24px 64px rgba(0,0,0,.09);
+}
+.detail-frame .edge{box-shadow:0 0 0 1px rgba(0,0,0,.04) inset}
+.remote-stage{
+  background:linear-gradient(145deg,#fff 0%,#f5f5f7 100%);
+  border:1px solid var(--soft-line);
+  box-shadow:0 24px 64px rgba(0,0,0,.06);
+}
+.remote-stage::before{border-color:rgba(0,0,0,.08)}
+.phone{background:#1d1d1f;border-color:#1d1d1f;box-shadow:0 32px 70px rgba(0,0,0,.24),0 0 0 1px rgba(255,255,255,.08) inset}
+.qr-card{background:#fff;border:1px solid var(--soft-line);box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.qr-card p{color:var(--muted)}
+.qr-card p b{color:var(--ink)}
+.ledger-head p,.step p,.screen-caption{color:#86868b}
+.ledger-row .index{color:var(--blue)}
+.download-card{
+  background:#fff;
+  color:var(--ink);
+  border:1px solid var(--soft-line);
+  border-radius:28px;
+  box-shadow:0 28px 80px rgba(0,0,0,.07);
+}
+.download-card::before,.download-card::after{display:none}
+.download-kicker,.download-card h2 span,.download-copy,.meta-item span,.copy-line code{color:var(--muted)}
+.download-card h2{font-family:var(--sans);color:var(--ink);font-weight:600;letter-spacing:-.045em}
+.download-meta{border-left-color:var(--hairline)}
+.meta-item{border-color:var(--soft-line)}
+.meta-item b{color:var(--ink)}
+.btn-dark{background:var(--blue);border:1px solid var(--blue);color:#fff}
+.btn-dark:hover{background:#0077ed;border-color:#0077ed}
+.btn-line{color:var(--blue);border:1px solid var(--hairline);background:#fff}
+.btn-line:hover{background:#f5f5f7;border-color:#a1a1a6}
+.copy-btn{color:#0066cc;border-color:var(--hairline);background:#fff}
+.copy-btn:hover{background:#f5f5f7}
+.terminal{background:#1d1d1f;border:0}
+.terminal code{color:#f5f5f7}
+details summary{color:var(--ink)}
+details .answer{color:var(--muted)}
+.site-footer{background:#f5f5f7;border-top:1px solid var(--soft-line)}
+.footer-brand h2{color:var(--ink);font-family:var(--sans)}
+.footer-links a:hover{color:var(--blue);border-color:var(--blue)}
+.sound-toggle{
+  background:rgba(255,255,255,.88);
+  color:#424245;
+  border:1px solid rgba(0,0,0,.12);
+  box-shadow:0 12px 30px rgba(0,0,0,.10);
+}
+.sound-toggle:hover,.sound-toggle.is-playing{color:var(--blue);border-color:rgba(0,113,227,.45);background:#fff}
+@media(max-width:900px){
+  .hero{padding:36px 0 74px}
+  .hero-intro h1{font-size:clamp(28px,8.4vw,34px);margin-top:14px}
+  .hero-lede{font-size:14px;margin-top:12px;line-height:1.7}
+  .hero-badges{gap:6px;margin-top:18px}
+  .hero-badges span{font-size:11px;padding:6px 10px}
+  .desk-stage{margin-top:30px}
+  .desk-screen{padding:6px;border-radius:22px}
+  .desk-video{border-radius:17px}
+  .desk-live{left:14px;bottom:14px;padding:6px 9px;font-size:10px}
+  .desk-copy{margin-top:34px}
+  .desk-copy h2{font-size:clamp(23px,6.4vw,28px)}
+  .desk-copy p{font-size:14px;margin-top:12px}
+  .desk-copy .desk-source{font-size:12px;padding:9px 13px;margin-top:16px;max-width:100%}
+  .desk-picker{grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+  .desk-label{padding-top:8px}
+  .desk-library{margin-top:30px}
+  .library-stage{display:grid;gap:12px}
+  .library-main,.library-front,.library-third{position:relative;width:100%;left:auto;right:auto;bottom:auto;transform:none}
+  .library-note{justify-content:center;margin-top:2px}
+  .feature-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
+  .feature-pills span{justify-content:center}
+  .function-showcase{grid-template-columns:1fr;gap:14px}
+  .function-control,.function-source,.function-channels{grid-column:1/-1;grid-row:auto;width:100%}
+  .function-control{max-width:78%;justify-self:center}
+  .function-shot figcaption{font-size:11px}
+  .phone-gallery{grid-template-columns:1fr;max-width:360px;gap:28px;align-items:start}
+  .phone-shot figcaption{padding-top:12px}
+  .kids-showcase{padding:24px 14px 20px;border-radius:24px}
+  .kids-stage{height:auto;display:grid;gap:14px}
+  .kids-card,.kids-card-a,.kids-card-b,.kids-card-c{position:relative;width:100%;left:auto;right:auto;top:auto;transform:none;border-radius:14px}
+  .kids-card:hover{transform:none}
+  .kids-caption{display:block;margin-top:18px;font-size:11px}
+  .kids-caption b{display:block;margin-bottom:4px}
+  .hero-actions{margin-top:30px}
+  .spec-row{font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -444,9 +927,9 @@ details .answer{color:var(--muted-2);font-size:13.5px;line-height:1.9;font-weigh
   <div class="shell nav">
     <a class="brand" href="#top" aria-label="Luna TV 首页">
       <svg viewBox="0 0 44 44" aria-hidden="true">
-        <rect width="44" height="44" rx="11" fill="#102846"/>
+        <rect width="44" height="44" rx="11" fill="#1d1d1f"/>
         <circle cx="21" cy="22" r="11.5" fill="#f2f7ff"/>
-        <circle cx="28" cy="17.6" r="11.5" fill="#102846"/>
+        <circle cx="28" cy="17.6" r="11.5" fill="#1d1d1f"/>
         <path d="M31.4 27.2l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z" fill="#fff"/>
       </svg>
       <span class="brand-name">Luna TV<span class="brand-sub">ANDROID TELEVISION</span></span>
@@ -455,138 +938,129 @@ details .answer{color:var(--muted-2);font-size:13.5px;line-height:1.9;font-weigh
       <a href="#features">功能</a>
       <a href="#cast">投屏</a>
       <a href="#remote">手机遥控</a>
-      <a href="#version">1.0.0</a>
+      <a href="#kids">儿童模式</a>
       <a href="#download">下载</a>
       <a href="#install">安装</a>
       <a href="#faq">问答</a>
     </nav>
-    <a class="nav-cta" href="#download"><span class="dot"></span>1.0.0 · Standard</a>
+    <a class="nav-cta" href="#download"><span class="dot"></span>1.0.38 · Standard</a>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="shell hero-grid">
-      <div class="hero-copy">
-        <p class="kicker">Luna TV · Android TV 桌面</p>
-        <h1>让电视，<span>安静下来。</span></h1>
-        <p class="lede">一层为 Android TV 重新打磨的桌面。时间、天气、壁纸、控制中心、手机遥控和投屏，收在同一个不打扰人的界面里。首屏没有内容瀑布流，只留你真正会看的东西。</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/gio0150/LunaTV/releases/download/v1.0.0/LunaTV-1.0.0-standard.apk" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>
-            下载 1.0.0
-          </a>
-          <a class="btn btn-ghost" href="#features">先看功能</a>
-        </div>
-        <div class="spec-row">
-          <span>Android 5.0+</span>
-          <span>约 9.3 MB</span>
-          <span>免费 · 无账号</span>
-          <span>app.luna.tv</span>
+  <section class="hero" id="desktops">
+    <div class="shell hero-center">
+      <div class="hero-intro">
+        <p class="hero-eyebrow"><span class="eyebrow-dot"></span>LUNA TV · 开源电视桌面</p>
+        <h1>你的最后一个电视桌面</h1>
+        <p class="hero-lede">把电视变成客厅里最舒服的一块屏幕。轻、快、安静，而且完全开源。</p>
+        <div class="hero-badges">
+          <span>开源 · 全部代码公开</span>
+          <span>无广告，只有你的桌面</span>
+          <span>轻量，为电视而优化</span>
         </div>
       </div>
 
-      <div class="hero-visual">
-        <div class="orbit" aria-hidden="true"></div>
-        <p class="hero-note"><b>1.0.0</b> 正式版</p>
-        <div class="tv-wrap">
-          <div class="tv-frame">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/home-poster.jpg" aria-label="Luna TV 桌面实机视频：黑洞动态壁纸、时间天气与底部 Dock">
-              <source src="assets/home.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="tv-label"><span class="live"></span> Sony BRAVIA 实机 · 1920×1080 · 动态壁纸</div>
+      <div class="desk-stage">
+        <div class="desk-screen">
+          <video id="deskVideo" class="desk-video" autoplay muted loop playsinline preload="auto"
+                 poster="assets/desktops/01.webp" src="assets/desktops/01.mp4"
+                 aria-label="Luna TV 电视桌面动态壁纸"></video>
+          <span class="desk-live"><i></i><span id="deskName">01 · 粉色梦境</span></span>
         </div>
+      </div>
+
+      <div class="desk-picker" role="tablist" aria-label="选择电视桌面">
+        <button class="desk-card is-active" type="button" role="tab" aria-selected="true"
+                data-video="assets/desktops/01.mp4" data-poster="assets/desktops/01.webp" data-name="01 · 粉色梦境">
+          <span class="desk-thumb"><img src="assets/desktops/01.webp" alt="粉色梦境电视桌面" width="1600" height="900"></span>
+          <span class="desk-label"><b>粉色梦境</b><em>01</em></span>
+        </button>
+        <button class="desk-card" type="button" role="tab" aria-selected="false"
+                data-video="assets/desktops/02.mp4" data-poster="assets/desktops/02.webp" data-name="02 · 柴犬午睡">
+          <span class="desk-thumb"><img src="assets/desktops/02.webp" alt="柴犬午睡电视桌面" width="1600" height="900"></span>
+          <span class="desk-label"><b>柴犬午睡</b><em>02</em></span>
+        </button>
+        <button class="desk-card" type="button" role="tab" aria-selected="false"
+                data-video="assets/desktops/03.mp4" data-poster="assets/desktops/03.webp" data-name="03 · 蓝刃出鞘">
+          <span class="desk-thumb"><img src="assets/desktops/03.webp" alt="蓝刃出鞘电视桌面" width="1600" height="900"></span>
+          <span class="desk-label"><b>蓝刃出鞘</b><em>03</em></span>
+        </button>
+        <button class="desk-card" type="button" role="tab" aria-selected="false"
+                data-video="assets/desktops/04.mp4" data-poster="assets/desktops/04.webp" data-name="04 · 花之瞳">
+          <span class="desk-thumb"><img src="assets/desktops/04.webp" alt="花之瞳电视桌面" width="1600" height="900"></span>
+          <span class="desk-label"><b>花之瞳</b><em>04</em></span>
+        </button>
+      </div>
+
+      <div class="desk-copy">
+        <h2>点击上方缩略图，立即预览你的电视桌面</h2>
+        <p class="desk-source"><b>已接入</b> Apple 航拍视频源与作者精选动态壁纸，海量内容一键切换，持续更新中。</p>
+      </div>
+
+      <div class="desk-library" aria-label="Luna TV 动态壁纸资源">
+      <div class="library-stage">
+        <figure class="library-card library-main">
+          <img src="assets/desktops/wallpaper-settings.png" alt="Luna TV 壁纸与屏保设置页，提供在线视频、作者精选与本地视频壁纸" width="1920" height="1080">
+        </figure>
+        <figure class="library-card library-front">
+          <img src="assets/desktops/author-picks.png" alt="Luna TV 作者精选动态壁纸，按萌宠、卡通、动漫、风景等主题分类" width="1920" height="1080">
+        </figure>
+        <figure class="library-card library-third">
+          <img src="assets/desktops/anime-picks.png" alt="Luna TV 动漫主题动态壁纸，提供多款角色与场景壁纸" width="1920" height="1080">
+        </figure>
+      </div>
+      <span class="library-note"><i></i>Apple 航拍 · 作者精选 · 持续更新</span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>
+          下载 Luna TV
+        </a>
+        <a class="btn btn-ghost" href="#features">继续了解</a>
+      </div>
+      <div class="spec-row">
+        <span>Android 5.0+</span>
+        <span>约 10.0 MB</span>
+        <span>免费 · 无账号</span>
+        <span>官网 luna.820150.xyz</span>
       </div>
     </div>
   </section>
 
-  <section class="manifesto reveal">
-    <div class="shell manifesto-grid">
-      <div>
-        <p class="section-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20 13.2A8.4 8.4 0 1 1 10.8 4a6.6 6.6 0 0 0 9.2 9.2Z"/></svg>
-          为什么是 Luna TV
-        </p>
-        <h2>电视不该在打开的那一刻，<br><span>先让你看一堆不想看的东西。</span></h2>
-      </div>
-      <div>
-        <p class="manifesto-copy">Luna TV 把桌面收拢成一张安静的壁纸，或一段循环播放的影像：左边是时间、农历和天气，下面是只放常用应用的 Dock。想看什么，由你决定，而不是由首屏替你决定。</p>
-        <p class="manifesto-copy">需要调音量、开投屏、清后台或换壁纸时，按一下菜单键，控制中心从右侧滑出。手机不在手边，也能用同一 Wi-Fi 下的浏览器接管方向键和文字输入。</p>
-      </div>
-    </div>
-  </section>
 
   <section class="feature reveal" id="features">
+    <span id="cast" class="anchor-target" aria-hidden="true"></span>
     <div class="shell">
       <div class="feature-head">
         <div class="feature-title">
-          <p class="section-label">桌面</p>
-          <h2>只留下你真正会看的东西。</h2>
+          <p class="section-label">功能介绍</p>
+          <h2>一键打开状态栏，<br>所有功能一目了然。</h2>
         </div>
         <div>
-          <p class="feature-copy">时间、日期、农历、天气和剩余内存，落在壁纸的留白里；Dock 只放你常用的应用。没有推荐瀑布流，也没有被入口塞满的首屏。壁纸可以换，静态图片和动态视频都能放；时钟和天气的位置也可以按你的习惯来。</p>
-          <div class="notes">
-            <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 8v4l3 2"/></svg>时钟、日期、农历与天气</div>
-            <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>壁纸与屏保</div>
-            <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M7 3h10v7H7z"/></svg>自定义 Dock 应用</div>
-            <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7h14"/><path d="M5 12h10"/><path d="M5 17h14"/></svg>桌面文字颜色可调</div>
+          <p class="feature-copy">从信号源、网络、清理后台到投屏、直播和电源，常用开关都在同一块面板里。投屏与国内公共直播源已经内置，也支持添加自定义直播源；选好频道，一键就能看电视。</p>
+          <div class="feature-pills">
+            <span>内置投屏</span>
+            <span>国内公共直播源</span>
+            <span>自定义直播源</span>
+            <span>一键看电视</span>
           </div>
         </div>
       </div>
-      <div class="split-screen">
-        <div class="detail-frame" style="aspect-ratio:16/10">
-          <video autoplay muted loop playsinline preload="metadata" poster="assets/home2-poster.jpg" aria-label="Luna TV 桌面细节：黑猫动态壁纸、时间天气与 Dock">
-            <source src="assets/home2.mp4" type="video/mp4">
-          </video>
-          <span class="edge"></span>
-        </div>
-        <div>
-          <p class="feature-copy"><strong>默认桌面，也可以随时退出。</strong>第一次打开时，Luna TV 会引导你把 HOME 键交给它；不想用了，在系统设置里换回原来的桌面即可，不会锁住电视。</p>
-          <div class="notes" style="grid-template-columns:1fr">
-            <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>可设为主屏幕</div>
-            <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v18"/><path d="M5 8h3l4-4 4 4h3"/><path d="M5 16h3l4 4 4-4h3"/></svg>保留原桌面作为回退</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="feature reveal">
-    <div class="shell">
-      <div class="feature-head">
-        <div class="feature-title">
-          <p class="section-label">控制中心</p>
-          <h2>按一下菜单，<br>常用开关都在手边。</h2>
-        </div>
-        <div>
-          <p class="feature-copy">信号源、网络、系统设置、清理后台、投屏、电源、音量、桌面文字颜色、性能模式、儿童与长辈模式、关于、用手机控制、设为主屏幕和软件更新，都在同一张面板里。不用退出当前画面，也不用翻三层系统菜单。</p>
-          <p class="feature-copy" style="margin-top:18px"><strong>投屏不是藏在深处的设置。</strong>它就在控制中心第一排；首次使用如果电视上没有接收器，Luna TV 会提示下载并安装 <code>Miracast Receiver</code>，装好后回到面板开启。</p>
-        </div>
-      </div>
-      <figure class="wide-screen">
-        <img src="assets/control.jpg" alt="Luna TV 1.0.0 控制中心实机截图，包含投屏、手机控制与软件更新入口" width="1600" height="900" loading="lazy">
-        <figcaption class="screen-caption"><span>控制中心 · 1.0.0</span><span>右侧滑出，不打断当前画面</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="feature reveal" id="cast">
-    <div class="shell">
-      <div class="cast-split">
-        <div class="feature-title">
-          <p class="section-label">投屏 · 1.0.0</p>
-          <h2>手机上的画面，<br>交给电视。</h2>
-          <p class="feature-copy" style="margin-top:20px">控制中心第一排新增「投屏」。点开弹窗就能开启或关闭接收服务；如果电视上还没装接收器，Luna TV 会提示下载并安装，而不是把第三方组件悄悄塞进安装包。</p>
-          <div class="cast-list">
-            <div><span>入口</span><p>控制中心第一排，和清理后台、系统设置并排。</p></div>
-            <div><span>状态</span><p>开启、关闭、取消都在同一个弹窗；设置里另有一页投屏状态。</p></div>
-            <div><span>依赖</span><p>需要 <code>top.jast.miracastreceiver</code>；未安装时提示下载，不内置。</p></div>
-          </div>
-        </div>
-        <figure class="cast-figure">
-          <img src="assets/cast.jpg" alt="Luna TV 1.0.0 投屏服务弹窗：开启投屏、关闭投屏与取消" width="780" height="570" loading="lazy">
-          <figcaption class="screen-caption"><span>投屏服务 · 1.0.0</span><span>开启、关闭、取消，三步之内</span></figcaption>
+      <div class="function-showcase">
+        <figure class="function-shot function-control">
+          <img src="assets/features/control-bar.png" alt="Luna TV 状态栏：壁纸与屏保、信号源、网络、系统设置、清理后台、投屏、直播与电源" width="852" height="1024">
+          <figcaption><b>状态栏</b><span>常用开关，一触即达</span></figcaption>
+        </figure>
+        <figure class="function-shot function-source">
+          <img src="assets/features/live-source.png" alt="Luna TV 直播源设置：当前直播源、节目单订阅与使用公共中国频道列表" width="1920" height="1080">
+          <figcaption><b>直播源</b><span>内置国内公共频道，也支持自定义订阅</span></figcaption>
+        </figure>
+        <figure class="function-shot function-channels">
+          <img src="assets/features/live-channels.jpg" alt="Luna TV 直播频道列表：按央视、卫视、地方分类，确认即可播放" width="1280" height="720">
+          <figcaption><b>直播频道</b><span>选好频道，确认即看</span></figcaption>
         </figure>
       </div>
     </div>
@@ -597,118 +1071,105 @@ details .answer{color:var(--muted-2);font-size:13.5px;line-height:1.9;font-weigh
       <div class="feature-head">
         <div class="feature-title">
           <p class="section-label">手机遥控</p>
-          <h2>找不到遥控器的时候，<br>手机就是遥控器。</h2>
+          <h2>扫码之后，手机能做的<br>不止是遥控。</h2>
         </div>
         <div>
-          <p class="feature-copy">同一 Wi-Fi 下，扫描电视上的二维码，手机浏览器会直接打开遥控页。方向盘、确认、返回、主页、菜单、音量、静音和关机都在；还可以在手机上输入文字，发送到电视当前的输入框。</p>
-          <p class="feature-copy" style="margin-top:16px">不需要在手机上再装一个 App，也不会把局域网地址暴露在公网。电视上的二维码只在当前网络内有效。</p>
-          <div class="notes" style="grid-template-columns:1fr">
-            <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8v6H8z"/><circle cx="9" cy="17" r="1"/><circle cx="12" cy="17" r="1"/><circle cx="15" cy="17" r="1"/></svg>手机浏览器直接打开</div>
-            <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16"/><path d="M9 6V4h6v2"/><path d="M6 6l1 14h10l1-14"/></svg>方向键、音量与快捷操作</div>
-            <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5h16v10H8l-4 4z"/><path d="M8 9h8"/></svg>发送文字到电视输入框</div>
-            <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 10a5 5 0 0 1 10 0"/><path d="M4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="15" r="1.6"/></svg>只在局域网内连接</div>
-          </div>
+          <p class="feature-copy">同一 Wi-Fi 下扫码打开手机管理中心，不用另装 App。换壁纸、排应用、管理儿童与长辈模式都在这里；方向盘、确认、返回、主页、菜单、音量、静音和关机也能直接按，文字还能发送到电视输入框。</p>
+          <p class="feature-copy" style="margin-top:16px">录屏与截屏同样在手机上完成：录下正在播放的画面，结束后直接保存；需要留一张画面，点一下截屏即可。</p>
         </div>
       </div>
-      <div class="remote-stage">
-        <div class="phone"><img src="assets/phone.jpg" alt="Luna TV 手机遥控页：方向盘、确认、返回、主页、菜单、音量、发送文字与关机" width="430" height="638" loading="lazy"></div>
-        <figure class="qr-card">
-          <img src="assets/remote.jpg" alt="Luna TV 用手机控制二维码弹窗" width="720" height="565" loading="lazy">
-          <p><b>电视上扫码，手机直接接管</b>同一 Wi-Fi 下打开遥控页；不用另外下载 App。</p>
+
+      <div class="phone-gallery">
+        <figure class="phone-shot">
+          <div class="phone-frame">
+            <img src="assets/phone-center/home.png" alt="Luna TV 手机管理中心：我的桌面、上传照片或视频、管理电视与录屏入口" width="456" height="881">
+          </div>
+          <figcaption><b>手机管理中心</b><span>壁纸、应用、遥控与录屏，一页管完</span></figcaption>
+        </figure>
+        <figure class="phone-shot">
+          <div class="phone-frame">
+            <img src="assets/phone-center/remote.png" alt="Luna TV 手机遥控电视：方向盘、确认、返回、主页、菜单、音量、发送文字与关机" width="1280" height="2774">
+          </div>
+          <figcaption><b>遥控电视</b><span>方向、确认、返回与全局快捷按键</span></figcaption>
+        </figure>
+        <figure class="phone-shot">
+          <div class="phone-frame">
+            <img src="assets/phone-center/recording.png" alt="Luna TV 手机录屏与截屏：开始录屏、清晰度选择、下载与删除" width="452" height="842">
+          </div>
+          <figcaption><b>录屏与截屏</b><span>录下电视画面，直接保存到手机</span></figcaption>
         </figure>
       </div>
-      <p class="screen-caption" style="margin-top:18px"><span>实际手机页面 · 遥控电视</span><span>第三方应用内全局按键需一次 ADB 调试授权；文字落字取决于输入框焦点与输入法</span></p>
     </div>
   </section>
 
-  <section class="feature reveal">
+  <section class="feature reveal" id="kids">
     <div class="shell">
       <div class="feature-head">
         <div class="feature-title">
-          <p class="section-label">设置与更新</p>
-          <h2>设置不是迷宫，<br>更新也不必去论坛找 APK。</h2>
+          <p class="section-label">儿童模式</p>
+          <h2>是电视机，<br>也是学习机。</h2>
         </div>
         <div>
-          <p class="feature-copy">桌面外观、应用与 Dock、时钟与天气、遥控与声音、儿童长辈模式、性能与兼容、投屏状态和关于，分在左侧一列。想改哪一块，直接进去；不想改，退回桌面就好。</p>
-          <p class="feature-copy" style="margin-top:16px">版本更新直接读取 GitHub Releases，只接受 <code>LunaTV-</code> 开头的 Standard APK。检查、下载、安装都在应用内完成；没有新版本时，不会反复打扰你。</p>
+          <p class="feature-copy">打开儿童模式，先和孩子约定每天能看多久。时间到了，电视会提醒休息；想继续看，先答对几道趣味题，用一点专注换下一段观看时间。</p>
+          <p class="feature-copy" style="margin-top:16px">题目会换着来：口算、英语、古诗，也有护眼提示。家长可以在手机上调整每日时长、允许打开的应用和答题奖励；退出儿童模式需要密码，规则由大人定。</p>
+          <div class="feature-pills">
+            <span>每日观看时长</span>
+            <span>趣味答题解锁</span>
+            <span>护眼休息提醒</span>
+            <span>家长密码</span>
+          </div>
         </div>
       </div>
-      <div class="split-screen">
-        <figure class="wide-screen">
-          <img src="assets/settings.jpg" alt="Luna TV 设置页：桌面外观、应用与 Dock、时钟与天气、遥控与声音、儿童长辈模式、投屏状态" width="1040" height="885" loading="lazy">
-          <figcaption class="screen-caption"><span>Luna TV 设置 · 分类清楚</span><span>投屏状态单独成页</span></figcaption>
-        </figure>
-        <div>
-          <div class="notes" style="grid-template-columns:1fr;margin-top:0">
-            <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2 2-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V20h-3v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1-2-2 .1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 4 13.6H4v-3h.2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 2-2 .1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V4h3v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1 2 2-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2v3h-.2a1.7 1.7 0 0 0-1.6 1z"/></svg>分类设置，不需要背菜单路径</div>
-            <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>应用内检查 GitHub 版本</div>
-            <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10"/><path d="M7 13h6"/></svg>投屏状态单独成页</div>
-            <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4l2.2 4.5 5 .7-3.6 3.5.8 5-4.4-2.3-4.4 2.3.8-5L4.8 9.2l5-.7z"/></svg>儿童与长辈模式</div>
-          </div>
+
+      <div class="kids-showcase">
+        <div class="kids-stage">
+          <figure class="kids-card kids-card-b">
+            <img src="assets/kids/quiz-english.png" alt="Luna TV 儿童模式趣味答题：英语单词选择题，答对 4 题即可获得观看时间" width="1920" height="1080" loading="lazy">
+          </figure>
+          <figure class="kids-card kids-card-c">
+            <img src="assets/kids/quiz-poem.png" alt="Luna TV 儿童模式趣味答题：古诗选择题，答对 4 题即可获得观看时间" width="1920" height="1080" loading="lazy">
+          </figure>
+          <figure class="kids-card kids-card-a">
+            <img src="assets/kids/quiz-math.png" alt="Luna TV 儿童模式趣味答题：口算选择题与护眼休息提示" width="1920" height="1080" loading="lazy">
+          </figure>
+        </div>
+        <div class="kids-caption">
+          <b>答题，换一段观看时间</b>
+          <span>口算、英语、古诗交替出现 · 答对即可继续 · 到点提醒休息</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="ledger reveal" id="version">
-    <div class="shell">
-      <div class="ledger-head">
-        <h2>这一版，Luna TV 重新做了这些。</h2>
-        <p>1.0.0 · Standard · 2026</p>
-      </div>
-      <div class="ledger-list">
-        <div class="ledger-row">
-          <span class="index">身份</span>
-          <h3>从桌面到图标，换成 Luna</h3>
-          <p>应用包名改为 <code>app.luna.tv</code>，月牙图标、深海军蓝启动页、宽版 banner 和关于页统一为 Luna 品牌；默认 HOME 指向 Luna TV。</p>
-        </div>
-        <div class="ledger-row">
-          <span class="index">遥控</span>
-          <h3>手机接管方向键和文字</h3>
-          <p>扫码打开手机遥控页；方向盘、确认、返回、主页、菜单、音量、静音、关机和文字发送都在同一页。桌面前台时直接派发；第三方应用内需完成一次 ADB 调试授权后，通过系统按键通道转发。</p>
-        </div>
-        <div class="ledger-row">
-          <span class="index">投屏</span>
-          <h3>控制中心里的一个开关</h3>
-          <p>第一排加入「投屏」，开启、关闭和取消都在弹窗里完成；设置里新增投屏状态页。未安装接收器时提示下载 <code>top.jast.miracastreceiver</code>，不把第三方组件硬塞进安装包。</p>
-        </div>
-        <div class="ledger-row">
-          <span class="index">更新</span>
-          <h3>在电视上检查 GitHub Release</h3>
-          <p>应用内读取 <code>gio0150/LunaTV</code> 的最新 Release，只接受 <code>LunaTV-</code> 开头、以 <code>-standard.apk</code> 结尾的资产；有新版本才提示下载。</p>
-        </div>
-        <div class="ledger-row">
-          <span class="index">清理</span>
-          <h3>界面完整换成 Luna</h3>
-          <p>桌面、控制中心、关于页、启动页、设置页和网页控制页的用户可见品牌统一为 Luna TV；不残留旧品牌，旧包仍可停用保留。</p>
-        </div>
-      </div>
-    </div>
-  </section>
+
 
   <section class="download reveal" id="download">
     <div class="shell">
       <div class="download-card">
         <div>
           <p class="download-kicker">Luna TV · Standard APK</p>
-          <h2>1.0.0<span>当前唯一正式 Release · 为 Android TV 准备</span></h2>
-          <p class="download-copy">一个 APK，直接装进电视。支持 Android 5.0 及以上；不需要账号，不依赖应用商店。安装前请在电视上允许「未知来源」应用。</p>
+          <h2>1.0.38<span>当前正式版本 · 为 Android TV 准备</span></h2>
+          <p class="download-copy">一个 APK，直接装进电视。支持 Android 5.0 及以上；不需要账号，不依赖应用商店。可从 GitHub 或百度网盘下载，安装前请在电视上允许「未知来源」应用。</p>
           <div class="download-actions">
-            <a class="btn btn-dark" href="https://github.com/gio0150/LunaTV/releases/download/v1.0.0/LunaTV-1.0.0-standard.apk" target="_blank" rel="noopener">
+            <a class="btn btn-dark" href="https://github.com/gio0150/LunaTV/releases/download/v1.0.38/LunaTV-1.0.38-standard.apk" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>
-              下载 Standard 版
+              下载 1.0.38
             </a>
-            <a class="btn btn-line" href="https://github.com/gio0150/LunaTV/releases/tag/v1.0.0" target="_blank" rel="noopener">查看 Release</a>
+            <a class="btn btn-line" href="https://pan.baidu.com/s/1yIa7Y8bdJOxiNrJOW0NNSw?pwd=luna" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .7-7.9A6 6 0 0 0 6.1 9.6 4.5 4.5 0 0 0 7 18Z"/></svg>
+              百度网盘下载
+            </a>
           </div>
+          <p class="download-hint">百度网盘提取码：<b>luna</b> · 链接已带提取码，打开即可保存</p>
         </div>
         <div class="download-meta">
-          <div class="meta-item"><span>版本</span><b>1.0.0 · versionCode 310</b></div>
+          <div class="meta-item"><span>版本</span><b>1.0.38 · versionCode 1000038</b></div>
           <div class="meta-item"><span>系统</span><b>Android 5.0+ · targetSdk 34</b></div>
-          <div class="meta-item"><span>大小</span><b>约 9.3 MB</b></div>
+          <div class="meta-item"><span>大小</span><b>约 10.0 MB</b></div>
           <div class="meta-item"><span>包名</span><b>app.luna.tv</b></div>
           <div class="copy-line">
-            <code id="apk-url">LunaTV-1.0.0-standard.apk</code>
-            <button class="copy-btn" type="button" data-copy="https://github.com/gio0150/LunaTV/releases/download/v1.0.0/LunaTV-1.0.0-standard.apk">复制链接</button>
+            <code id="apk-url">LunaTV-1.0.38-standard.apk</code>
+            <button class="copy-btn" type="button" data-copy="https://github.com/gio0150/LunaTV/releases/download/v1.0.38/LunaTV-1.0.38-standard.apk">复制链接</button>
           </div>
         </div>
       </div>
@@ -718,63 +1179,60 @@ details .answer{color:var(--muted-2);font-size:13.5px;line-height:1.9;font-weigh
   <section class="install reveal" id="install">
     <div class="shell">
       <div class="install-head">
-        <h2>三步，把月亮装进电视。</h2>
-        <p>建议先用 U 盘或局域网把 APK 传到电视；有 ADB 的话，也可以直接从电脑安装。</p>
+        <h2>如何安装 Luna TV</h2>
+        <p>两种方式，任选一种。U 盘安装适合大多数电视；ADB 安装不用 U 盘，适合已经打开调试、或电视上没有方便的文件管理器的情况。</p>
       </div>
-      <div class="steps">
+      <div class="steps install-two">
         <div class="step">
-          <div class="num">01</div>
-          <h3>下载 APK</h3>
-          <p>下载 <code>LunaTV-1.0.0-standard.apk</code>，放进 U 盘，或留在电脑上准备用 ADB 推送。</p>
+          <div class="num">方式一</div>
+          <h3>用 U 盘安装</h3>
+          <p>不需要电脑，适合大多数 Android TV 和电视盒子。</p>
+          <ol class="method-list">
+            <li><b>下载 APK。</b>从上方百度网盘或 GitHub Releases 获取 <code>LunaTV-1.0.38-standard.apk</code>。</li>
+            <li><b>复制到 U 盘。</b>把 APK 放到 U 盘根目录，安全弹出后插入电视的 USB 接口。</li>
+            <li><b>在电视上打开。</b>用电视自带的「文件管理器」或「媒体播放器」找到 U 盘里的 APK，按遥控器确认键安装。</li>
+            <li><b>允许未知来源。</b>如果提示「禁止安装未知应用」，进入 设置 → 应用 → 特殊应用权限 → 安装未知应用，允许当前文件管理器安装。</li>
+            <li><b>设为桌面。</b>安装完成后打开 Luna TV，按提示把 HOME 交给它；想换回原桌面，在系统设置里改回即可。</li>
+          </ol>
+          <div class="method-note">不同品牌电视的菜单名称略有差异；找不到「未知来源」时，可在设置里搜索「未知应用」或「安装未知应用」。</div>
         </div>
+
         <div class="step">
-          <div class="num">02</div>
-          <h3>在电视上安装</h3>
-          <p>用电视的文件管理器打开 APK；如果提示禁止安装，先在设置里允许未知来源。Sony 电视可能还需要在开发者选项里开启 ADB 调试。</p>
+          <div class="num">方式二</div>
+          <h3>用豆包 + ADB 安装</h3>
+          <p>不用 U 盘，电脑和电视连同一个 Wi-Fi，让豆包把安装包直接推进电视。</p>
+          <ol class="method-list">
+            <li><b>打开开发者模式。</b>电视进入 设置 → 关于 → 版本号，连续按遥控器确认键 7 次，直到提示已进入开发者模式。</li>
+            <li><b>打开 ADB 调试。</b>回到 设置 → 系统 → 开发者选项，打开「USB 调试」；如果电视支持「网络 ADB 调试」，一并打开。</li>
+            <li><b>让电脑和电视在同一网络。</b>电脑连接与电视相同的 Wi-Fi，并记下电视的 IP 地址（设置 → 网络 → 当前网络）。</li>
+            <li><b>打开豆包发送指令。</b>在电脑上打开豆包，复制下面这句话发送：</li>
+          </ol>
+          <div class="method-prompt">
+            <span>发送给豆包</span>
+            <code id="doubao-install-prompt">豆包你好，帮我安装https://github.com/gio0150/LunaTV这个应用</code>
+            <button class="copy-btn" type="button" data-copy="豆包你好，帮我安装https://github.com/gio0150/LunaTV这个应用">复制这句话</button>
+          </div>
+          <ol class="method-list" style="counter-reset:method 4">
+            <li><b>在电视上允许调试。</b>豆包连接时，电视会弹出「允许 USB 调试」或「允许网络调试」，用遥控器选择允许。</li>
+            <li><b>等待安装完成。</b>豆包会下载并安装 Luna TV；完成后在电视应用列表里打开，按提示设为默认桌面。</li>
+          </ol>
+          <div class="method-note">如果豆包提示连不上电视，先确认电视和电脑在同一网段，再重新打开一次 ADB 调试。Sony 电视的开发者选项通常在 设置 → 设备偏好设置 → 关于 → 版本。</div>
         </div>
-        <div class="step">
-          <div class="num">03</div>
-          <h3>设为主屏幕</h3>
-          <p>打开 Luna TV，按提示把 HOME 交给它。想换回原桌面时，在系统设置里改回即可。</p>
-        </div>
-      </div>
-      <div class="terminal" aria-label="ADB 安装命令">
-        <span class="prompt">$</span>
-        <code>adb install -r LunaTV-1.0.0-standard.apk</code>
       </div>
     </div>
   </section>
+
 
   <section class="faq reveal" id="faq">
     <div class="shell faq-grid">
       <div class="faq-intro">
         <h2>常被问到的事。</h2>
-        <p>关于系统版本、手机遥控、投屏和更新的边界，先把话说清楚。</p>
+        <p>关于支持的电视和收费方式，先把话说清楚。</p>
       </div>
       <div class="faq-list">
         <details>
-          <summary>Luna TV 和 Halo TV、Aerial 是什么关系？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="answer">Luna TV 在 Halo TV 的界面基础上继续改造，代码基座来自 Aerial 开源项目；现在是独立的包名与品牌，由 Gio 调整和维护，不是 Aerial 官方版本，也与 Apple 及电视厂商没有隶属或背书关系。</div>
-        </details>
-        <details>
           <summary>支持哪些电视？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
           <div class="answer">Standard APK 支持 Android 5.0 及以上。Android TV 和部分 Android 机顶盒可用；Samsung Tizen、LG webOS 等非 Android 系统不适用。不同厂商对默认桌面的限制不同，安装前建议先确认可以恢复原桌面。</div>
-        </details>
-        <details>
-          <summary>手机遥控需要再装一个 App 吗？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="answer">不需要。手机和电视连同一个 Wi-Fi，扫描电视「用手机控制」弹窗里的二维码，浏览器就会打开遥控页。方向盘、确认、返回、主页、菜单、音量、静音、关机和文字发送都在里面。第三方应用内的全局按键需要在电视上完成一次 ADB 调试授权；未授权时，桌面内仍可直接遥控。</div>
-        </details>
-        <details>
-          <summary>在手机上输入的文字，一定能打进电视输入框吗？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="answer">Luna TV 会尝试把文字提交给电视当前输入框，但是否落字取决于输入框焦点、输入法状态和系统权限。如果第一次没有反应，先在电视上点开输入框，再发送一次。</div>
-        </details>
-        <details>
-          <summary>投屏需要安装 Miracast Receiver 吗？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="answer">需要。Luna TV 提供控制中心开关和状态页；电视上没有接收器时，会提示下载并安装 <code>top.jast.miracastreceiver</code>。Luna TV 不内置完整的 Miracast 接收器，避免把第三方组件硬塞进 APK。</div>
-        </details>
-        <details>
-          <summary>怎么更新？会不会一直提示？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="answer">设置页或控制中心的「软件更新」会读取 GitHub 最新 Release，只有版本更高时才提示下载。当前正式版本是 1.0.0。</div>
         </details>
         <details>
           <summary>收费吗？需要登录账号吗？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
@@ -790,9 +1248,9 @@ details .answer{color:var(--muted-2);font-size:13.5px;line-height:1.9;font-weigh
     <div class="footer-top">
       <div class="footer-brand">
         <svg viewBox="0 0 44 44" aria-hidden="true">
-          <rect width="44" height="44" rx="11" fill="#102846"/>
+          <rect width="44" height="44" rx="11" fill="#1d1d1f"/>
           <circle cx="21" cy="22" r="11.5" fill="#f2f7ff"/>
-          <circle cx="28" cy="17.6" r="11.5" fill="#102846"/>
+          <circle cx="28" cy="17.6" r="11.5" fill="#1d1d1f"/>
           <path d="M31.4 27.2l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z" fill="#fff"/>
         </svg>
         <div>
@@ -803,13 +1261,14 @@ details .answer{color:var(--muted-2);font-size:13.5px;line-height:1.9;font-weigh
       <div class="footer-links">
         <a href="https://github.com/gio0150/LunaTV" target="_blank" rel="noopener">GitHub 仓库</a>
         <a href="https://github.com/gio0150/LunaTV/releases" target="_blank" rel="noopener">全部 Release</a>
-        <a href="#download">下载 1.0.0</a>
+        <a href="#download">下载 1.0.38</a>
+      <a href="https://luna.820150.xyz" target="_blank" rel="noopener">luna.820150.xyz</a>
         <a href="#faq">常见问题</a>
         <a href="#top">回到顶部</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>基于 Aerial 开源项目二次开发，由 Gio（gio0515@hotmail.com）整理与发布。非 Aerial 官方版本，与 Apple 及电视厂商无隶属或背书关系。APK 与源码均通过 <a href="https://github.com/gio0150/LunaTV" target="_blank" rel="noopener" style="color:var(--ice)">gio0150/LunaTV</a> 发布。</p>
+      <p>基于 Aerial 开源项目二次开发，由 Gio（gio0515@hotmail.com）整理与发布。非 Aerial 官方版本，与 Apple 及电视厂商无隶属或背书关系。APK 与源码均通过 <a href="https://github.com/gio0150/LunaTV" target="_blank" rel="noopener" style="color:#0066cc">gio0150/LunaTV</a> 发布。</p>
       <span class="stamp">© <span id="year">2026</span> Luna TV</span>
     </div>
   </div>
@@ -901,5 +1360,58 @@ details .answer{color:var(--muted-2);font-size:13.5px;line-height:1.9;font-weigh
   }
 })();
 </script>
+
+<script>
+/* 电视桌面切换：点击封面，切换首屏动画 */
+(function(){
+  var video = document.getElementById('deskVideo');
+  var name = document.getElementById('deskName');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.desk-card'));
+  if (!video || !cards.length) return;
+
+  var current = cards.filter(function(c){ return c.classList.contains('is-active'); })[0] || cards[0];
+  var busy = false;
+
+  function apply(card){
+    var nextSrc = card.getAttribute('data-video');
+    var nextPoster = card.getAttribute('data-poster');
+    var nextName = card.getAttribute('data-name') || '';
+    cards.forEach(function(c){
+      var on = c === card;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (name) name.textContent = nextName;
+    if (!nextSrc || busy) return;
+    busy = true;
+    video.classList.add('is-switching');
+
+    var swapped = false;
+    var swap = function(){
+      if (swapped) return;
+      swapped = true;
+      if (nextPoster) video.setAttribute('poster', nextPoster);
+      video.src = nextSrc;
+      video.load();
+      var playing = video.play();
+      if (playing && playing.catch) playing.catch(function(){});
+      video.classList.remove('is-switching');
+      busy = false;
+    };
+    video.addEventListener('loadeddata', swap, { once: true });
+    setTimeout(swap, 700);
+  }
+
+  cards.forEach(function(card){
+    card.addEventListener('click', function(){
+      if (card === current) return;
+      current = card;
+      apply(card);
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
+

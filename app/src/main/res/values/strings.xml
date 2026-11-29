@@ -493,6 +493,10 @@
     <string name="halo_cat_family">Family</string>
     <string name="halo_cat_performance">Performance</string>
     <string name="halo_cat_cast">Cast status</string>
+    <string name="halo_cat_language">Language</string>
+    <string name="halo_language">Interface language</string>
+    <string name="halo_language_hint">Applies to the TV and the phone page.</string>
+    <string name="halo_language_system">Follow system</string>
     <string name="cast_status_title">Cast status</string>
     <string name="cast_status_service">Receiver service</string>
     <string name="cast_status_service_on">Running</string>
@@ -554,6 +558,7 @@
     <string name="halo_free_notice">Luna TV is free to download and use. If you paid another source to obtain it, that payment was not collected by the Luna TV author.</string>
 
     <string name="halo_video_decoder_error">Video wallpaper cannot play: this TV may not support the codec or resolution.</string>
+    <string name="halo_video_decoder_busy">Video wallpaper failed: the TV video decoder is busy. Restart the TV and try again, or choose a 1080p video.</string>
     <string name="halo_video_damaged_error">Video wallpaper cannot be read: the file may be damaged. Try uploading again.</string>
     <string name="halo_video_playback_error">Video wallpaper failed: the file may be damaged or unsupported. Try another video.</string>
 
@@ -567,6 +572,33 @@
     <string name="bing_download_failed">Download or save failed. Check network and storage.</string>
     <string name="bing_all">All</string>
 
+    <string name="curated_wallpapers">Curated by LunaTV</string>
+    <string name="curated_wallpapers_note">Dynamic wallpapers selected by the LunaTV author, grouped by theme.</string>
+    <string name="curated_live">Live wallpapers</string>
+    <string name="curated_video">Video wallpapers</string>
+    <string name="curated_loading">Loading the curated library…</string>
+    <string name="curated_load_failed">Could not load the curated library. Check the network and retry.</string>
+    <string name="curated_not_configured">The curated library address is not configured in this build.</string>
+    <string name="curated_retry">Retry</string>
+    <string name="curated_empty">No wallpapers in this category yet.</string>
+    <string name="curated_select">Select a thumbnail to preview</string>
+    <string name="curated_apply">Download and set</string>
+    <string name="curated_applying">Downloading…</string>
+    <string name="curated_downloading">Downloading %1$d%%</string>
+    <string name="curated_failed">Download failed. Check the network and storage.</string>
+    <string name="curated_cache_note">The film is saved on the TV, so it keeps playing without the network.</string>
+    <string name="curated_credit">Curated by LunaTV</string>
+    <string name="curated_count">%1$d items</string>
+    <string name="curated_from_cache">offline copy</string>
+    <string name="curated_downloaded">Downloaded</string>
+    <string name="curated_downloaded_empty">No curated films downloaded yet.</string>
+    <string name="curated_downloaded_summary">%1$d downloaded  ·  %2$s</string>
+    <string name="curated_clear_all">Delete all downloaded</string>
+    <string name="curated_clear_confirm">Delete all downloaded curated films?</string>
+    <string name="curated_clear_message">This removes %1$d films from this TV. They can be downloaded again.</string>
+    <string name="curated_delete_confirm">Delete this downloaded curated film?</string>
+    <string name="curated_downloaded_note">Downloads also appear under Local video wallpapers.</string>
+    <string name="curated_already_downloaded">Already downloaded on this TV</string>
     <string name="wallpaper_online_video">Online video wallpaper</string>
     <string name="wallpaper_local_video">Local video wallpaper</string>
     <string name="wallpaper_local_photo">Local wallpapers</string>

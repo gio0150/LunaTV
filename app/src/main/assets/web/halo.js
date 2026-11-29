@@ -17,13 +17,14 @@ const labels = {
  privacy:['该页面只在局域网内工作。请勿公开二维码或包含访问口令的地址。','This page works on your local network. Do not share its QR code or token URL publicly.'], attribution:['基于 Aerial 开源项目二次开发，由 Gio(gio0515@hotmail.com) 整理和发布。','Based on the open-source Aerial project; maintained and published by Gio(gio0515@hotmail.com).'], free:['Luna TV 完全免费下载与使用。其他渠道收取的费用并非作者收取。','Luna TV is free to download and use. Third-party charges are not collected by its author.']
 };
 // Keep the page's five-language table convention; untranslated additions fall back to English.
-Object.entries(labels).forEach(([key,pair])=>{const k='halo_'+key;KEYS.push(k);for(const l of LANGS){const value=l==='zh'?pair[0]:pair[1];TEXTS[l].push(value);I18N[l][k]=value;}});
+Object.entries(labels).forEach(([key,pair])=>{const k='halo_'+key;KEYS.push(k);for(const l of LANGS){const value=tr(l,pair);TEXTS[l].push(value);I18N[l][k]=value;}});
 const H=key=>t('halo_'+key);
+function tr(language,pair){return language==='zh'?pair[0]:language==='zh-Hant'?toTraditional(pair[0]):pair[1];}
 
 const extraLabels={
  onlineVideo:['在线视频','Online videos'],apps:['应用与图标','Apps & icons'],family:['儿童与长辈','Kids & elders'],mobile:['手机管理中心','Phone management'],deviceConnected:['已连接','Connected'],deviceOffline:['未连接','Offline'],myDesktop:['我的桌面','My desktop'],adjust:['调整','Adjust'],uploadMedia:['上传照片或视频','Upload photos or videos'],manageTv:['管理电视','Manage TV'],personalize:['桌面与时钟','Desktop & clock'],personalizeHint:['布局、时钟与天气','Layout, clock & weather'],wallpapersHint:['静态、动态与屏保','Photos, videos & screensavers'],appsHint:['排序、名称与图标','Order, names & icons'],familyHint:['为家人设置专属桌面','A personal home for your family'],moreSettings:['更多设置','More settings'],moreHint:['性能、声音、诊断与关于','Performance, sounds, diagnostics & about'],syncHint:['所有更改直接同步到电视','Changes sync directly to your TV'],shortAttribution:['基于 Aerial 二次开发','Based on Aerial'],back:['返回','Back'],static:['静态壁纸','Photo wallpaper'],live:['动态壁纸','Video wallpaper'],localPhotos:['本地照片','Local photos'],localVideos:['本地视频','Local videos'],saverChoice:['屏保选择','Screensaver'],addPhotos:['上传照片','Upload photos'],addVideo:['上传视频','Upload videos'],mediaHint:['上传后可直接设为电视壁纸，原图不会拉伸。','Upload a photo or video to personalize your TV without stretching it.'],wallpaperPreview:['当前壁纸预览','Current wallpaper preview'],desktopPreview:['电视桌面画面','TV home still'],previewHint:['回到电视首页后，点击图片可刷新桌面画面。','Return to the TV home screen and tap to refresh its still.'],refreshPreview:['刷新桌面预览','Refresh desktop preview'],gallerySource:['内容来源与版权','Sources & copyright'],verify:['验证','Verify'],up:['上','Up'],down:['下','Down'],directionLeft:['左','Left'],directionRight:['右','Right'],rulesHint:['使用说明','How it works'],weatherCity:['天气城市','Weather location'],returnHome:['返回首页','Back to overview'],languageLabel:['语言','Language'],uploadChoose:['选择上传方式','Choose what to upload'],photoHint:['图片会自动适配电视画面','Images adapt to your TV display'],videoHint:['上传后可用于动态桌面或屏保','Use videos as wallpapers or screensavers'],savedHint:['选择后自动保存到电视','Selections save automatically on TV']
 };
-for(const[key,pair]of Object.entries(extraLabels)){const k='halo_'+key;KEYS.push(k);for(const l of LANGS){const value=l==='zh'?pair[0]:pair[1];TEXTS[l].push(value);I18N[l][k]=value;}}
+for(const[key,pair]of Object.entries(extraLabels)){const k='halo_'+key;KEYS.push(k);for(const l of LANGS){const value=tr(l,pair);TEXTS[l].push(value);I18N[l][k]=value;}}
 const updateLabels = {
  classicSlide: ['经典玻璃滑动','Classic glass slide','Классическое стекло','Класичне скло','Классикалық әйнек'],
  secondsStyle: ['秒钟样式','Seconds style','Вид секунд','Вигляд секунд','Секундтар көрінісі'],
@@ -54,6 +55,7 @@ const updateLabels = {
  updateApkFailed: ['传输失败，请检查连接后重试。','Transfer failed. Check the connection and try again.','Передача не удалась. Проверьте подключение.','Передавання не вдалося. Перевірте підключення.','Тасымал сәтсіз аяқталды. Байланысты тексеріңіз.']
 };
 const updateLanguages = ['zh','en','ru','uk','kk'];
+const translationFor=(language,translations)=>language==='zh-Hant'?toTraditional(translations[0]):translations[updateLanguages.indexOf(language)]||translations[1];
 const remoteLabels = {
  remote: ['遥控电视', 'Remote control', 'Пульт', 'Пульт', 'Пульт'],
  remoteHint: ['方向键、常用按键与手机发文字', 'D-pad, common keys and phone text', 'Кнопки, громкость и ввод текста с телефона', 'Кнопки, гучність і введення тексту з телефону', 'Түймелер, дыбыс және телефоннан мәтін енгізу'],
@@ -86,7 +88,7 @@ for (const [key, translations] of Object.entries(remoteLabels)) {
  const entry = 'halo_' + key;
  KEYS.push(entry);
  for (const language of LANGS) {
-  const text = translations[updateLanguages.indexOf(language)] || translations[1];
+  const text = translationFor(language, translations);
   TEXTS[language].push(text);
   I18N[language][entry] = text;
  }
@@ -95,14 +97,89 @@ for (const [key, translations] of Object.entries(updateLabels)) {
  const entry = 'halo_' + key;
  KEYS.push(entry);
  for (const language of LANGS) {
-  const text = translations[updateLanguages.indexOf(language)] || translations[1];
+  const text = translationFor(language, translations);
   TEXTS[language].push(text);
   I18N[language][entry] = text;
  }
 }
-const iconFiles={dashboard:'television',home:'squares-four',desktop:'sliders-horizontal',clock:'clock',looks:'image',family:'users',performance:'lightning',more:'gear',about:'info',upload:'cloud-arrow-up',updateApk:'arrow-clockwise',back:'caret-left',next:'caret-right',refresh:'arrow-clockwise',personalize:'clock',static:'image',live:'play',saver:'television',remote:'television'};
+const recordingLabels = {
+ recording: ['录屏', 'Screen recording'],
+ recordingHint: ['把电视画面录下来，完成后直接下载到手机', 'Record the TV screen and download it to your phone'],
+ recordingTitle: ['录屏', 'Screen recording'],
+ recordingStart: ['开始录屏', 'Start recording'],
+ recordingStop: ['停止并保存', 'Stop & save'],
+ recordingStarting: ['正在启动…', 'Starting…'],
+ recordingStopping: ['正在保存…', 'Saving…'],
+ recordingConsent: ['请在电视上用遥控器确认“开始录制”', 'Confirm “Start recording” on the TV with the remote'],
+ recordingLive: ['正在录屏', 'Recording'],
+ recordingIdle: ['准备就绪', 'Ready'],
+ recordingError: ['录屏未完成', 'Recording did not finish'],
+ recordingNote: ['每次开始录屏，电视都会弹出系统授权框，需要用遥控器确认。第一版只录画面，不含声音，单次最长 30 分钟。', 'Each recording asks for Android’s screen-capture confirmation on the TV. This version records picture only, up to 30 minutes.'],
+ recordingEmpty: ['还没有录像', 'No recordings yet'],
+ recordingDownload: ['下载到手机', 'Download'],
+ recordingPreview: ['预览', 'Preview'],
+ recordingDelete: ['删除', 'Delete'],
+ recordingConfirmDelete: ['删除这段录像？', 'Delete this recording?'],
+ shotConfirmDelete: ['删除这张截屏？', 'Delete this screenshot?'],
+ recordingDeleted: ['已删除', 'Deleted'],
+ recordingDeleteFail: ['删除失败', 'Could not delete'],
+ recordingFailStart: ['未能开始录屏，请检查电视连接', 'Could not start recording. Check the TV connection.'],
+ recordingFailStop: ['未能停止录屏', 'Could not stop recording.'],
+ recordingDone: ['录像已保存到电视，点“下载到手机”保存', 'Saved on the TV. Tap Download to save it to your phone.'],
+ recordingProfile: ['画质', 'Quality'],
+ recordingProfileHint: ['720p 默认最均衡；480p 60 帧更流畅；1080p 更清晰但帧率更低。', '720p is the balanced default. 480p60 is smoother; 1080p is sharper but slower.'],
+ recordingSize: ['大小', 'Size'],
+ recordingWhen: ['录制时间', 'Recorded'],
+ recordingAudioOff: ['仅画面', 'Picture only'],
+ recordingCancel: ['取消', 'Cancel'],
+ recordingSaveHint: ['浏览器会保存到“下载”或“文件”；iPhone 可在文件中再存入相册。', 'Your browser saves it under Downloads or Files. On iPhone you can move it to Photos from Files.'],
+ recordingViewKicker: ['LUNA TV · 开源电视桌面', 'LUNA TV · OPEN-SOURCE TV HOME'],
+ recordingViewTitle1: ['你的最后一个', 'Your last'],
+ recordingViewTitle2: ['电视桌面', 'TV home screen'],
+ recordingViewDesc: ['把电视变成客厅里最舒服的一块屏幕。轻、快、安静，而且完全开源。', 'Make your TV the calmest screen in the room. Light, fast, quiet, and fully open source.'],
+ recordingViewDownload: ['下载原片', 'Download original'],
+ recordingViewFoot: ['录屏 · 仅画面 · Luna TV', 'Screen recording · Picture only · Luna TV'],
+ recordingErrConsent: ['电视上取消了录屏授权', 'Screen capture was not allowed on the TV'],
+ recordingErrEmpty: ['没有录到可播放的画面，请播放动态内容后重试', 'No playable frames were captured. Play moving content and try again'],
+ recordingErrSpace: ['电视存储空间不足 250 MB', 'The TV has less than 250 MB free'],
+ recordingErrStopped: ['录屏被系统结束', 'The system ended the recording'],
+ recordingErrStart: ['电视未能启动录屏编码器', 'The TV could not start the recorder'],
+ recordingErrGeneric: ['录屏未完成，请重试', 'The recording did not finish. Try again'],
+ recordingViewFeature1: ['开源', 'Open source'],
+ recordingViewFeature1Sub: ['全部代码公开', 'All code public'],
+ recordingViewFeature2: ['无广告', 'No ads'],
+ recordingViewFeature2Sub: ['只有你的桌面', 'Just your home'],
+ recordingViewFeature3: ['轻量', 'Lightweight'],
+ recordingViewFeature3Sub: ['为电视而优化', 'Built for TV'],
+ recordingShotsTitle: ['截屏', 'Screenshots'],
+ recordingShotsEmpty: ['还没有截屏。点上面的“截屏”按钮试试。', 'No screenshots yet. Tap Screenshot above.'],
+ shotStart: ['截屏', 'Screenshot'],
+ shotStarting: ['请稍候…', 'Please wait…'],
+ shotConsent: ['等待电视确认', 'Confirm on TV'],
+ shotSaving: ['截屏中…', 'Capturing…'],
+ shotRequested: ['请在电视上确认截屏', 'Confirm the screenshot on your TV'],
+ shotBusy: ['电视正在处理另一项截屏', 'The TV is already taking a screenshot'],
+ shotNote: ['截屏也会在电视上请求一次授权，每次一张。', 'Each screenshot asks for confirmation on the TV.'],
+ shotDuringRecord: ['先停止录屏，再截屏。', 'Stop recording before taking a screenshot.'],
+ shotConsentHint: ['用遥控器在电视上点“立即开始”。', 'Use the remote to confirm on the TV.'],
+ shotSavingHint: ['正在从电视取回这一帧画面…', 'Pulling one frame back from the TV…'],
+ shotErrConsent: ['电视上取消了截屏授权', 'Screenshot permission was declined on the TV'],
+ shotErrCapture: ['截屏没有完成，请重试', 'Could not capture the screen. Try again'],
+ shotErrGeneric: ['截屏失败，请重试', 'Screenshot failed. Try again'],
+};
+for (const [key, translations] of Object.entries(recordingLabels)) {
+ const entry = 'halo_' + key;
+ KEYS.push(entry);
+ for (const language of LANGS) {
+  const text = translationFor(language, translations);
+  TEXTS[language].push(text);
+  I18N[language][entry] = text;
+ }
+}
+
+const iconFiles={dashboard:'television',home:'squares-four',desktop:'sliders-horizontal',clock:'clock',looks:'image',family:'users',performance:'lightning',more:'gear',about:'info',upload:'cloud-arrow-up',updateApk:'arrow-clockwise',back:'caret-left',next:'caret-right',refresh:'arrow-clockwise',personalize:'clock',static:'image',live:'play',saver:'television',remote:'television',recording:'play'};
 function icon(name){const i=el('img','halo-icon');i.src=base+'icons/'+(iconFiles[name]||'gear')+'.svg';i.alt='';i.width=24;i.height=24;return i;}
-const pageIds=['dashboard','home','personalize','desktop','clock','looks','static','live','saver','gallery','family','performance','more','about','upload','updateApk','remote'];
+const pageIds=['dashboard','home','personalize','desktop','clock','looks','static','live','saver','gallery','family','performance','more','about','upload','updateApk','remote','recording'];
 const page=id=>document.querySelector(`section[data-tab="${id}"]`);
 for(const id of pageIds){if(!TABS.includes(id))TABS.push(id);if(!page(id)){const s=el('section');s.dataset.tab=id;s.hidden=true;$('main').append(s);}TITLES[id]='halo_'+({home:'apps',looks:'wallpapers',gallery:'browse',more:'moreSettings',upload:'uploadChoose'}[id]||id);}
 $('nav').hidden=true;
@@ -135,15 +212,15 @@ if (lite) {
   moreHint: ['声音、诊断与关于', 'Sound, diagnostics and about', 'Звук, диагностика и сведения', 'Звук, діагностика й відомості', 'Дыбыс, диагностика және ақпарат'],
   performance: ['声音与诊断', 'Sound and diagnostics', 'Звук и диагностика', 'Звук і діагностика', 'Дыбыс және диагностика'],
  };
- for (const [key, values] of Object.entries(wording)) LANGS.forEach((lang, i) => { I18N[lang]['halo_' + key] = values[updateLanguages.indexOf(lang)] || values[1]; });
+ for (const [key, values] of Object.entries(wording)) LANGS.forEach(lang => { I18N[lang]['halo_' + key] = lang === 'zh-Hant' ? toTraditional(values[0]) : values[updateLanguages.indexOf(lang)] || values[1]; });
 }
 const uploadActions = el('div','halo-home-uploads');
 uploadActions.append(uploadButton);
 uploadActions.append(pushButton);
-dashboard.append(previewHeading,previewButton,previewNote,uploadActions,el('h2','halo-section-label',H('manageTv')),group(routeRow('personalize','personalize','personalizeHint'),routeRow('looks','wallpapers','wallpapersHint'),routeRow('home','apps','appsHint'),routeRow('family','family','familyHint'),routeRow('remote','remote','remoteHint','remote')),group(routeRow('more','moreSettings','moreHint')));
+dashboard.append(previewHeading,previewButton,previewNote,uploadActions,el('h2','halo-section-label',H('manageTv')),group(routeRow('personalize','personalize','personalizeHint'),routeRow('looks','wallpapers','wallpapersHint'),routeRow('home','apps','appsHint'),routeRow('family','family','familyHint'),routeRow('remote','remote','remoteHint','remote'),routeRow('recording','recording','recordingHint','recording')),group(routeRow('more','moreSettings','moreHint')));
 page('personalize').append(group(routeRow('desktop','desktop','plate'),routeRow('clock','clock','personalizeHint')),el('p','halo-note',H('savedHint')));
 page('more').append(group(routeRow('performance','performance','moreHint'),routeRow('about','about','shortAttribution')));
-const langRow=$('#lang').closest('.list');if(langRow){const oldModel=langRow.firstElementChild;oldModel.hidden=true;page('more').append(langRow);}page('more').append(el('p','halo-note',H('privacy')));
+const langRow=$('#lang').closest('.list');if(langRow)langRow.hidden=true;page('more').append(el('p','halo-note',H('privacy')));
 // Keep weather geocoding, diagnosis, arrangement, and upload handlers from the existing engine.
 const weatherSwitch=$('#swWeather');weatherSwitch.closest('label').hidden=true;
 const weatherBox=weatherSwitch.closest('.list');const weatherTitle=weatherBox.previousElementSibling;weatherTitle.textContent=H('weatherCity');weatherTitle.className='halo-section-label';page('clock').append(weatherTitle,weatherBox,$('#wxHint'),$('#cityStatus'));window.haloAuthorizeWeather=()=>authorize();
@@ -190,6 +267,7 @@ async function previewOnline(item,type){openSheet(body=>{body.append(el('h2','',
 
 // Focused media subpages: no long mixed list and no sideways navigation.
 page('looks').append(group(routeRow('static','static','localPhotos'),routeRow('live','live','localVideos'),routeRow('saver','saverChoice','saverStart')));
+const languageRow=routeRow('language','languageLabel',null,'more');languageRow.querySelector('.halo-route-text').append(el('small','',NAMES[LANG]||LANG));languageRow.onclick=()=>openLanguageSheet();page('looks').append(group(languageRow));
 const galleryHost=el('div');page('gallery').append(galleryHost);let galleryGeneration=0,galleryType='',galleryPage=0,category='',allVideos=[];
 function onlineRow(type){const row=routeRow('gallery',type==='bing'?'onlineImages':'onlineVideos','browse',type==='bing'?'looks':'live');row.onclick=()=>{galleryType=type;galleryPage=0;category='';show('gallery');loadGallery();};return row;}
 page('static').prepend(group(onlineRow('bing')));if(!lite)page('live').prepend(group(onlineRow('video')));
@@ -287,6 +365,301 @@ function renderRemote(){
  remoteSystemButton.textContent=H(r.adbEnabled?'remoteDisconnect':'remoteConnect');
  remoteSystemButton.disabled=remoteBusy;
 }
+
+/* Recording tab: the TV records, this page only asks and then downloads the result. */
+const recordingCard=card('recordingTitle');
+const recordStatus=el('div','record-live');
+const recordDot=el('span','record-dot');
+const recordStatusBody=el('div','record-live-text');
+const recordStatusTitle=el('b');
+const recordStatusSub=el('small');
+recordStatusBody.append(recordStatusTitle,recordStatusSub);
+recordStatus.append(recordDot,recordStatusBody);
+const recordProfiles=el('div','record-profiles');
+const recordAction=el('button','halo-action record-action');
+recordAction.type='button';
+const shotAction=el('button','halo-action record-shot');
+shotAction.type='button';
+const recordActionRow=el('div','record-action-row');
+recordActionRow.append(recordAction,shotAction);
+const shotHint=el('small','record-shot-hint');
+const recordNote=el('p','halo-note',H('recordingNote'));
+recordingCard.append(recordStatus,recordProfiles,recordActionRow,shotHint,recordNote);
+const recordListCard=card();
+const recordList=el('div','record-list');
+recordListCard.append(recordList);
+const shotCard=card('recordingShotsTitle');
+const shotGrid=el('div','shot-grid');
+const shotEmpty=el('p','record-empty',H('recordingShotsEmpty'));
+shotCard.append(shotGrid,shotEmpty);
+page('recording').append(recordingCard,recordListCard,shotCard,el('p','halo-note',H('recordingSaveHint')));
+
+let recordState=null,recordProfile='balanced',recordProfilePinned=false,recordBusy=false,recordLoading=false;
+let shotState={phase:'idle',items:[],error:''},shotBusy=false,shotLoading=false;
+function recordErrorText(){
+ const code=(recordState&&recordState.error)||'';
+ if(code==='consent_denied')return H('recordingErrConsent');
+ if(code==='empty_recording'||code==='recorder_stop_failed')return H('recordingErrEmpty');
+ if(code==='no_space')return H('recordingErrSpace');
+ if(code==='projection_stopped'||code==='service_destroyed')return H('recordingErrStopped');
+ if(code==='record_start_failed'||code==='projection_unavailable'||code==='virtual_display_failed'||code==='service_start_failed')return H('recordingErrStart');
+ return H('recordingErrGeneric');
+}
+function fmtBytes(n){
+ if(!n)return '0 MB';
+ if(n>=1<<30)return (n/(1<<30)).toFixed(2)+' GB';
+ return (n/(1<<20)).toFixed(n<10*(1<<20)?1:0)+' MB';
+}
+function fmtDuration(ms){
+ const total=Math.max(0,Math.floor((ms||0)/1000));
+ const m=Math.floor(total/60),s=String(total%60).padStart(2,'0');
+ return m+':'+s;
+}
+function fmtWhen(ms){
+ try{return new Date(ms).toLocaleString();}catch(e){return '';}
+}
+function profileLabel(key){
+ const all=(recordState&&recordState.profiles)||[{key:'balanced',label:'720p'},{key:'smooth',label:'480p60'},{key:'clear',label:'1080p'}];
+ const p=all.find(x=>x.key===key);
+ return p?p.label:key;
+}
+async function recordApi(path,body){
+ let result=await api(path,body);
+ if(result.kidsLocked&&await authorize())result=await api(path,body);
+ return result;
+}
+async function loadRecording(){
+ if(recordLoading)return;
+ recordLoading=true;
+ try{recordState=await api('api/halo/recording/status');if(!recordProfilePinned&&recordState.profile)recordProfile=recordState.profile;renderRecording();}
+ catch(e){if(tab==='recording'){recordStatusTitle.textContent=H('recordingError');recordStatusSub.textContent=H('recordingFailStart');}}
+ finally{recordLoading=false;}
+}
+function recordProfileButtons(){
+ recordProfiles.replaceChildren();
+ const phase=(recordState&&recordState.phase)||'idle';
+ if(phase==='recording'||phase==='starting'||phase==='stopping'||phase==='waiting_consent')return;
+ const all=(recordState&&recordState.profiles)||[{key:'balanced',label:'720p'},{key:'smooth',label:'480p60'},{key:'clear',label:'1080p'}];
+ for(const p of all){
+  const b=el('button','record-profile'+(p.key===recordProfile?' selected':''),p.label);
+  b.type='button';b.onclick=()=>{recordProfile=p.key;recordProfilePinned=true;recordProfileButtons();};recordProfiles.append(b);
+ }
+ recordProfiles.append(el('small','record-profile-hint',H('recordingProfileHint')));
+}
+function renderRecording(){
+ if(!recordState)return;
+ const phase=recordState.phase||'idle';
+ const live=phase==='recording',waiting=phase==='waiting_consent';
+ recordDot.classList.toggle('live',live||phase==='starting');
+ recordStatus.classList.toggle('is-live',live);
+ recordStatusTitle.textContent=live?H('recordingLive'):waiting?H('recordingConsent'):phase==='starting'?H('recordingStarting'):phase==='stopping'?H('recordingStopping'):phase==='error'?recordErrorText():H('recordingIdle');
+ if(live)recordStatusSub.textContent=profileLabel(recordState.profile)+' · '+fmtDuration(recordState.elapsedMs)+' · '+fmtBytes(recordState.size);
+ else if(waiting)recordStatusSub.textContent=profileLabel(recordState.profile)+' · '+H('recordingAudioOff');
+ else if(phase==='error')recordStatusSub.textContent=H('recordingAudioOff');
+ else recordStatusSub.textContent=profileLabel(recordProfile)+' · '+H('recordingAudioOff');
+ recordProfileButtons();
+ recordAction.classList.toggle('record-stop',live);
+ const shotPending=!!(shotState&&(shotState.phase==='waiting_consent'||shotState.phase==='saving'));
+ recordAction.disabled=recordBusy||shotPending||phase==='starting'||phase==='stopping';
+ if(live)recordAction.textContent=H('recordingStop');
+ else if(waiting)recordAction.textContent=H('recordingCancel');
+ else if(phase==='starting'||phase==='stopping')recordAction.textContent=H(phase==='starting'?'recordingStarting':'recordingStopping');
+ else recordAction.textContent=H('recordingStart');
+ recordAction.onclick=async()=>{
+  if(recordBusy)return;
+  recordBusy=true;recordAction.disabled=true;
+  try{
+   if(live){const r=await recordApi('api/halo/recording/stop',{});recordState=r;if(!r.ok)toast(H('recordingFailStop'),true);}
+   else if(waiting){recordState=await recordApi('api/halo/recording/cancel',{});}
+   else {const r=await recordApi('api/halo/recording/start?profile='+encodeURIComponent(recordProfile),{profile:recordProfile});recordState=r;if(r.profile)recordProfile=r.profile;recordProfilePinned=true;if(!r.ok)toast(H('recordingFailStart'),true);}
+  }catch(e){toast(H('recordingFailStart'),true);}
+  finally{recordBusy=false;renderRecording();}
+ };
+ renderRecordingFiles();
+ renderShots();
+}
+function shotErrorText(){
+ const code=(shotState&&shotState.error)||'';
+ if(code==='consent_denied')return H('shotErrConsent');
+ if(code==='screenshot_timeout'||code==='screenshot_start_failed'||code==='screenshot_save_failed'||code==='shot_service_failed')return H('shotErrCapture');
+ return H('shotErrGeneric');
+}
+function renderShots(){
+ if(!shotState)return;
+ const phase=shotState.phase||'idle';
+ const busy=phase==='waiting_consent'||phase==='saving';
+ const recordingLive=!!(recordState&&(recordState.phase==='recording'||recordState.phase==='starting'||recordState.phase==='waiting_consent'||recordState.phase==='stopping'));
+ shotAction.disabled=shotBusy||busy||recordingLive;
+ shotAction.textContent=shotBusy?H('shotStarting'):phase==='waiting_consent'?H('shotConsent'):phase==='saving'?H('shotSaving'):H('shotStart');
+ if(recordingLive)shotHint.textContent=H('shotDuringRecord');
+ else if(phase==='waiting_consent')shotHint.textContent=H('shotConsentHint');
+ else if(phase==='saving')shotHint.textContent=H('shotSavingHint');
+ else if(phase==='error')shotHint.textContent=shotErrorText();
+ else shotHint.textContent=H('shotNote');
+ shotAction.onclick=async()=>{
+  if(shotBusy||shotAction.disabled)return;
+  shotBusy=true;renderShots();
+  try{
+   const r=await recordApi('api/halo/screenshot/start',{});
+   shotState=r;
+   if(r.ok)toast(H('shotRequested'));else toast(H('shotBusy'),true);
+  }catch(e){toast(H('shotErrGeneric'),true);}
+  finally{shotBusy=false;renderShots();}
+ };
+ const items=(shotState&&shotState.items)||[];
+ shotGrid.replaceChildren();
+ shotEmpty.hidden=items.length>0;
+ for(const item of items){
+  const btn=el('button','shot-item');
+  btn.type='button';
+  const thumb=el('div','shot-thumb');
+  const img=el('img');img.loading='lazy';img.alt='';img.src=base+'api/halo/screenshot/file?id='+encodeURIComponent(item.id)+'&thumb=1';
+  thumb.append(img);
+  const info=el('div','shot-info');
+  info.append(el('b','',fmtWhen(item.modified)),el('small','',fmtBytes(item.size)));
+  btn.append(thumb,info);
+  btn.onclick=()=>openShot(item);
+  shotGrid.append(btn);
+ }
+}
+async function loadScreenshots(){
+ if(shotLoading)return;
+ shotLoading=true;
+ try{shotState=await api('api/halo/screenshot/status');renderShots();}
+ catch(e){}
+ finally{shotLoading=false;}
+}
+const recordingViewEl=$('#recordingView');
+function closeRecordingView(){
+ if(!recordingViewEl||recordingViewEl.hidden)return;
+ recordingViewEl.hidden=true;
+ document.body.classList.remove('recording-view-open');
+ $('#rvFrame').replaceChildren();
+}
+function renderRecordingViewLabels(){
+ if(!recordingViewEl)return;
+ $('#recordingViewBack').setAttribute('aria-label',H('back'));
+ $('#rvKicker').textContent=H('recordingViewKicker');
+ $('#rvTitle1').textContent=H('recordingViewTitle1');
+ $('#rvTitle2').textContent=H('recordingViewTitle2');
+ $('#rvDesc').textContent=H('recordingViewDesc');
+ $('#rvFeature1').textContent=H('recordingViewFeature1');
+ $('#rvFeature1Sub').textContent=H('recordingViewFeature1Sub');
+ $('#rvFeature2').textContent=H('recordingViewFeature2');
+ $('#rvFeature2Sub').textContent=H('recordingViewFeature2Sub');
+ $('#rvFeature3').textContent=H('recordingViewFeature3');
+ $('#rvFeature3Sub').textContent=H('recordingViewFeature3Sub');
+ $('#rvDownload').textContent=H('recordingViewDownload');
+ $('#rvFootNote').textContent=H('recordingViewFoot');
+}
+function openRecording(item){
+ renderRecordingViewLabels();
+ recordingViewEl.dataset.id=item.id;
+ $('#rvName').textContent=item.name;
+ $('#rvMeta').textContent=fmtWhen(item.modified)+' · '+fmtBytes(item.size)+' · '+H('recordingAudioOff');
+ const download=$('#rvDownload');
+ download.href=base+'api/halo/recording/file?id='+encodeURIComponent(item.id);
+ download.download=item.name;
+ const video=el('video');
+ video.controls=true;
+ video.playsInline=true;
+ video.autoplay=true;
+ video.muted=true;
+ video.preload='metadata';
+ video.src=base+'api/halo/recording/file?id='+encodeURIComponent(item.id)+'&inline=1';
+ video.setAttribute('aria-label',item.name);
+ $('#rvFrame').replaceChildren(video);
+ recordingViewEl.hidden=false;
+ document.body.classList.add('recording-view-open');
+ recordingViewEl.scrollTop=0;
+}
+if(recordingViewEl){
+ $('#recordingViewBack').onclick=closeRecordingView;
+ window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!recordingViewEl.hidden)closeRecordingView();
+ });
+}
+const shotViewEl=$('#shotView');
+let shotCurrent=null;
+function openShot(item){
+ if(!shotViewEl)return;
+ shotCurrent=item;
+ $('#shotBarTitle').textContent=H('recordingShotsTitle');
+ const image=$('#shotImg');
+ image.src=base+'api/halo/screenshot/file?id='+encodeURIComponent(item.id)+'&inline=1';
+ image.alt=item.name;
+ const download=$('#shotDownload');
+ download.href=base+'api/halo/screenshot/file?id='+encodeURIComponent(item.id);
+ download.download=item.name;
+ $('#shotDownload').textContent=H('recordingDownload');
+ const remove=$('#shotDelete');
+ remove.textContent=H('recordingDelete');
+ remove.disabled=false;
+ remove.onclick=async()=>{
+  if(!shotCurrent||remove.disabled)return;
+  if(!confirm(H('shotConfirmDelete')))return;
+  remove.disabled=true;
+  try{
+   const r=await recordApi('api/halo/screenshot/delete',{id:shotCurrent.id});
+   shotState=r;
+   if(r.removed){toast(H('recordingDeleted'));closeShotView();renderShots();}
+   else toast(H('recordingDeleteFail'),true);
+  }catch(e){toast(H('recordingDeleteFail'),true);}
+  finally{remove.disabled=false;}
+ };
+ $('#shotCaption').textContent=fmtWhen(item.modified)+' · '+fmtBytes(item.size);
+ shotViewEl.hidden=false;
+ document.body.classList.add('shot-view-open');
+}
+function closeShotView(){
+ if(!shotViewEl||shotViewEl.hidden)return;
+ shotViewEl.hidden=true;
+ document.body.classList.remove('shot-view-open');
+ $('#shotImg').removeAttribute('src');
+}
+if(shotViewEl){
+ $('#shotClose').onclick=closeShotView;
+ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!shotViewEl.hidden)closeShotView();});
+}
+function renderRecordingFiles(){
+ const items=(recordState&&recordState.items)||[];
+ recordList.replaceChildren();
+ if(!items.length){recordList.append(el('p','record-empty',H('recordingEmpty')));return;}
+ for(const item of items){
+  const row=el('div','record-item');
+  const info=el('div','record-item-info');
+  info.append(el('b','',item.name),el('small','',fmtWhen(item.modified)+' · '+fmtBytes(item.size)));
+  const actions=el('div','record-item-actions');
+  const preview=el('button','halo-action secondary',H('recordingPreview'));preview.type='button';preview.onclick=()=>openRecording(item);
+  const download=el('a','halo-action secondary',H('recordingDownload'));download.href=base+'api/halo/recording/file?id='+encodeURIComponent(item.id);download.download=item.name;
+  const remove=el('button','halo-action record-delete',H('recordingDelete'));remove.type='button';remove.onclick=async()=>{
+   if(!confirm(H('recordingConfirmDelete')))return;
+   remove.disabled=true;
+   try{const r=await recordApi('api/halo/recording/delete',{id:item.id});recordState=r;if(r.removed)toast(H('recordingDeleted'));else toast(H('recordingDeleteFail'),true);renderRecording();}
+   catch(e){toast(H('recordingDeleteFail'),true);remove.disabled=false;}
+  };
+  actions.append(preview,download,remove);row.append(info,actions);recordList.append(row);
+ }
+}
+setInterval(()=>{
+ if(recordBusy||document.hidden)return;
+ if(tab==='recording'){
+  loadRecording();
+  if(!shotBusy)loadScreenshots();
+ }else if(recordState&&(recordState.phase==='recording'||recordState.phase==='starting'||recordState.phase==='waiting_consent'))loadRecording();
+},1200);
+renderRecordingViewLabels();
+recordStatusTitle.textContent=H('recordingIdle');
+recordStatusSub.textContent='720p · '+H('recordingAudioOff');
+recordAction.textContent=H('recordingStart');
+recordAction.disabled=true;
+shotAction.textContent=H('shotStart');
+shotAction.disabled=true;
+recordProfileButtons();
+recordList.append(el('p','record-empty',H('recordingEmpty')));
+renderShots();
+loadScreenshots();
+
 const apkResults = {
  ready:'updateApkReady', busy:'updateApkBusy', invalid_size:'updateApkSize',
  no_space:'updateApkSpace', wrong_app:'updateApkWrong', wrong_signature:'updateApkSignature', signature_unavailable:'updateApkSignatureRead', installed_signature_mismatch:'updateApkInstalledSignature',
@@ -325,11 +698,11 @@ apkForm.onsubmit = async event => {
 let previewAt=0,previewUrl='',previewPending=false;
 async function refreshPreview(force=false){if(previewPending||document.hidden||tab!=='dashboard'||(!force&&Date.now()-previewAt<30000))return;previewPending=true;previewButton.setAttribute('aria-busy','true');try{const response=await fetch(base+'api/halo/home-preview.jpg',{cache:'no-store'});if(!response.ok)throw Error('preview');const blob=await response.blob();const next=URL.createObjectURL(blob);if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=next;preview.src=next;preview.hidden=false;previewAt=Date.now();previewNote.hidden=response.headers.get('X-Halo-Preview')==='desktop';previewNote.textContent=H('previewHint');}catch(e){previewNote.hidden=false;previewNote.textContent=H('retry');}finally{previewPending=false;previewButton.removeAttribute('aria-busy');}}
 function renderPhotos(){localPhotoGrid.replaceChildren();const photos=(state.wallpapers||[]).filter(w=>w.kind==='photo'||w.kind==='auto'||w.id==='auto');for(const wp of photos)localPhotoGrid.append(window.card(wp));if(!photos.length)localPhotoGrid.append(el('p','empty',t('empty_photos')));}
-const parents={home:'dashboard',personalize:'dashboard',desktop:'personalize',clock:'personalize',looks:'dashboard',static:'looks',live:'looks',saver:'looks',family:'dashboard',more:'dashboard',performance:'more',about:'more',upload:'dashboard',updateApk:'dashboard',remote:'dashboard'};
-function goBack(){if(!sheet.hidden){closeSheet();return;}if(tab==='home'&&arrView!==null){arrView=null;renderArrange('back');return;}show(tab==='gallery'?(galleryType==='bing'?'static':'live'):(parents[tab]||'dashboard'));}
-show=function(next,keepScroll=false,fromHistory=false){if(!pageIds.includes(next))next='dashboard';if(tab&&tab!==next)scrolls[tab]=window.scrollY;if(tab==='gallery'&&next!=='gallery'){galleryGeneration++;galleryHost.replaceChildren();}tab=next;document.querySelectorAll('section[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==next);const isHome=next==='dashboard';back.hidden=isHome;subtitle.hidden=!isHome;status.hidden=!isHome;header.classList.toggle('home',isHome);title.textContent=isHome?'Luna TV':H(({home:'apps',looks:'wallpapers',more:'moreSettings',gallery:galleryType==='bing'?'onlineImages':'onlineVideos',upload:'uploadChoose'}[next]||next));legacyBack.hidden=true;footer.hidden=!isHome;if(!fromHistory){const url='#'+next;if(keepScroll)history.replaceState({halo:next},'',url);else if(location.hash!==url)history.pushState({halo:next},'',url);}window.scrollTo(0,keepScroll?(scrolls[next]||0):0);stateJson='';render();if(next==='dashboard')refreshPreview();};
-window.addEventListener('popstate',()=>{if(!sheet.hidden)closeSheet();show(location.hash.slice(1)||'dashboard',true,true);});
-render=function(){if(!state)return;const json=JSON.stringify(state);if(json===stateJson)return;stateJson=json;if(tab==='home'){renderInputs();renderArrange(false);legacyBack.hidden=true;}if(tab==='static')renderPhotos();if(tab==='live'||tab==='saver')renderScreensaver();if(tab==='clock')renderMore();renderSettings();if(tab==='family')renderFamily(false);if(tab==='remote')renderRemote();status.textContent=H('deviceConnected');status.classList.remove('offline');};
+const parents={home:'dashboard',personalize:'dashboard',desktop:'personalize',clock:'personalize',looks:'dashboard',static:'looks',live:'looks',saver:'looks',family:'dashboard',more:'dashboard',performance:'more',about:'more',upload:'dashboard',updateApk:'dashboard',remote:'dashboard',recording:'dashboard'};
+function goBack(){if(shotViewEl&&!shotViewEl.hidden){closeShotView();return;}if(recordingViewEl&&!recordingViewEl.hidden){closeRecordingView();return;}if(!sheet.hidden){closeSheet();return;}if(tab==='home'&&arrView!==null){arrView=null;renderArrange('back');return;}show(tab==='gallery'?(galleryType==='bing'?'static':'live'):(parents[tab]||'dashboard'));}
+show=function(next,keepScroll=false,fromHistory=false){if(!pageIds.includes(next))next='dashboard';if(tab&&tab!==next)scrolls[tab]=window.scrollY;if(tab==='gallery'&&next!=='gallery'){galleryGeneration++;galleryHost.replaceChildren();}tab=next;document.querySelectorAll('section[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==next);const isHome=next==='dashboard';back.hidden=isHome;subtitle.hidden=!isHome;status.hidden=!isHome;header.classList.toggle('home',isHome);title.textContent=isHome?'Luna TV':H(({home:'apps',looks:'wallpapers',more:'moreSettings',gallery:galleryType==='bing'?'onlineImages':'onlineVideos',upload:'uploadChoose',recording:'recordingTitle'}[next]||next));legacyBack.hidden=true;footer.hidden=!isHome;if(!fromHistory){const url='#'+next;if(keepScroll)history.replaceState({halo:next},'',url);else if(location.hash!==url)history.pushState({halo:next},'',url);}window.scrollTo(0,keepScroll?(scrolls[next]||0):0);stateJson='';render();if(next==='dashboard')refreshPreview();if(next==='recording')loadRecording();};
+window.addEventListener('popstate',()=>{closeShotView();closeRecordingView();if(!sheet.hidden)closeSheet();show(location.hash.slice(1)||'dashboard',true,true);});
+render=function(){if(!state)return;const json=JSON.stringify(state);if(json===stateJson)return;stateJson=json;if(tab==='home'){renderInputs();renderArrange(false);legacyBack.hidden=true;}if(tab==='static')renderPhotos();if(tab==='live'||tab==='saver')renderScreensaver();if(tab==='clock')renderMore();renderSettings();if(tab==='family')renderFamily(false);if(tab==='remote')renderRemote();if(tab==='recording')renderRecording();status.textContent=H('deviceConnected');status.classList.remove('offline');};
 let refreshing=false;
 refresh=async function(){const active=document.activeElement;if(refreshing||document.hidden||(active&&/^(INPUT|SELECT|TEXTAREA)$/.test(active.tagName)))return;refreshing=true;try{state=await api('api/state');render();status.textContent=H('deviceConnected');status.classList.remove('offline');}catch(e){status.textContent=H('deviceOffline');status.classList.add('offline');}finally{refreshing=false;}};
 show(pageIds.includes(haloInitialTab)?haloInitialTab:'dashboard',true);render();

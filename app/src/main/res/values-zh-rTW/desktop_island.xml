@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_title">桌面灵動岛</string>
+    <string name="island_enabled">開啓桌面灵動岛</string>
+    <string name="island_cost">開啓桌面灵動岛可能增加記憶體占用。關閉後不會運行此功能，也不會影響 Luna TV 的其他功能。旧設備或低配置電視不建议開啓。</string>
+    <string name="island_playback_hint">開啓灵動岛後，請關閉動態桌布的聲音。要顯示音乐，請在音乐 App 內開啓後臺播放權限。</string>
+    <string name="island_music">後臺播放的音乐</string>
+    <string name="island_source">音乐來源 App</string>
+    <string name="island_no_source">未選擇</string>
+    <string name="island_empty_sources">沒有可選擇的應用。</string>
+    <string name="island_access">通知使用權</string>
+    <string name="island_access_on">已授權</string>
+    <string name="island_access_off">未授權</string>
+    <string name="island_access_hint">要顯示音乐，請在通知使用權中允許「Luna TV 桌面守護」，並選擇音乐應用。僅顯示所選應用正在播放的內容，應用不支援系統媒体會話時不會顯示。</string>
+    <string name="island_access_manual">請到電視系統設定的「特殊應用權限」查找「通知使用權」，並允許「Luna TV 桌面守護」。電視沒有此設定時，音乐胶囊不會顯示。</string>
+    <string name="island_transfers">手機素材傳輸</string>
+    <string name="island_updates">更新下載</string>
+    <string name="island_receiving_photos">正在接收照片</string>
+    <string name="island_received_photos">查看接收的照片</string>
+    <string name="island_receiving_video">正在接收影片</string>
+    <string name="island_received_video">查看接收的影片</string>
+    <string name="island_downloading">正在下載更新</string>
+    <string name="island_update_ready">查看已下載的更新</string>
+    <string name="island_percent">%1$d%%</string>
+    <string name="island_position">灵動岛位置</string>
+    <string name="island_position_center">居中</string>
+    <string name="island_position_right">右上</string>
+    <string name="island_position_left">左下</string>
+</resources>

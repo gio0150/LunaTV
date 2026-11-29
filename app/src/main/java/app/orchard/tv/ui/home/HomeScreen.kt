@@ -704,13 +704,17 @@ fun HomeScreen(
             overlay is Overlay.WallpaperPicker || (overlay is Overlay.AppMenu && overlay.inFolder == null)
         // An opaque photo/clock saver stays in this window and covers a paused wallpaper.
         // It needs no second decoder, so return can reuse the already rendered surface.
+        // Live TV fills the window and needs its own decoder. The owner's video wallpaper still
+        // holds one behind it: on Sony's mt5893 the live 1080p decoder then waits on VDEC-2 and
+        // fails, which the live screen reports as a dead line and skips every channel.
+        val liveOpen = overlay == Overlay.Live
         val retainForSaver = vm.screensaverVisible && saverRetainsWallpaper(Wallpapers.screensaver)
         when {
             Wallpapers.selectedId == Wallpapers.LIVE -> LiveWallpaper(
                 moving = filmMoves,
                 releaseForPicker = overlay is Overlay.WallpaperPicker,
-                keep = (vm.filmFront || vm.wallpaperTransientPause) && (!vm.screensaverVisible || filmSaver || retainForSaver),
-                retainPaused = retainForSaver || vm.wallpaperTransientPause || overlay != Overlay.None && overlay !is Overlay.ControlCenter,
+                keep = !liveOpen && (vm.filmFront || vm.wallpaperTransientPause) && (!vm.screensaverVisible || filmSaver || retainForSaver),
+                retainPaused = !liveOpen && (retainForSaver || vm.wallpaperTransientPause || overlay != Overlay.None && overlay !is Overlay.ControlCenter),
                 cover = filmCover,
                 hold = filmSaver && vm.filmFront,
                 // Control Center, Personalize and an app's menu on Home leave Home sharp (dimmed,
@@ -732,8 +736,8 @@ fun HomeScreen(
                 VideoWallpaper(
                     moving = filmMoves,
                     releaseForPicker = overlay is Overlay.WallpaperPicker,
-                    retainPaused = retainForSaver || vm.wallpaperTransientPause || overlay != Overlay.None && overlay !is Overlay.ControlCenter,
-                    keep = (vm.filmFront || vm.wallpaperTransientPause) && (!vm.screensaverVisible || filmSaver || retainForSaver),
+                    retainPaused = !liveOpen && (retainForSaver || vm.wallpaperTransientPause || overlay != Overlay.None && overlay !is Overlay.ControlCenter),
+                    keep = !liveOpen && (vm.filmFront || vm.wallpaperTransientPause) && (!vm.screensaverVisible || filmSaver || retainForSaver),
                     hold = filmSaver && vm.filmFront,
                     home = homeVideo,
                     standIn = filmStandsIn,

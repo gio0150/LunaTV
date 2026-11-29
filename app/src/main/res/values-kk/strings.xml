@@ -477,7 +477,11 @@
     <string name="halo_kids_invalid_minutes">1 мен 1440 аралығындағы минут санын енгізіңіз</string>
 
     <string name="halo_cat_appearance">Көрініс</string>
-    <string name="halo_cat_apps">Қолданбалар және Dock</string>
+
+    <string name="halo_cat_language">Тіл</string>
+    <string name="halo_language">Интерфейс тілі</string>
+    <string name="halo_language_hint">Теледидар мен телефон бетіне қолданылады.</string>
+    <string name="halo_language_system">Жүйедегідей</string>    <string name="halo_cat_apps">Қолданбалар және Dock</string>
     <string name="halo_cat_remote">Пульт және дыбыс</string>
     <string name="halo_cat_family">Отбасы</string>
     <string name="halo_cat_performance">Өнімділік</string>
@@ -498,6 +502,7 @@
     <string name="halo_free_notice">Luna TV тегін жүктеледі және пайдаланылады. Егер оны басқа жерден ақылы алсаңыз, бұл төлемді Luna TV авторы алған жоқ.</string>
 
     <string name="halo_video_decoder_error">Бейне тұсқағаз ойнатылмайды: теледидар кодекті немесе ажыратымдылықты қолдамауы мүмкін.</string>
+    <string name="halo_video_decoder_busy">Бейне тұсқағаз ойнатылмайды: теледидардың бейне декодері бос емес. Теледидарды қайта іске қосып, қайталап көріңіз немесе 1080p бейнені таңдаңыз.</string>
     <string name="halo_video_damaged_error">Бейне тұсқағаз оқылмады: файл бүлінген болуы мүмкін. Қайта жүктеңіз.</string>
     <string name="halo_video_playback_error">Бейне тұсқағаз қатесі: файл бүлінген немесе қолдау жоқ болуы мүмкін.</string>
 

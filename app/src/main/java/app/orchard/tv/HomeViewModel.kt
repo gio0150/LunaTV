@@ -771,6 +771,9 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
      * from an app opened from the grid, focus stays on that app's tile.
      */
     fun onHomePressed(resetFocus: Boolean = true) {
+        // Home takes its decoder back first: the live overlay's last frame still owns the only
+        // hardware video path on some sets, and the wallpaper would lose its init race.
+        app.orchard.tv.live.LivePlayback.releaseForHome()
         screensaverVisible = false
         AerialSettings.relock()
         overlay = Overlay.None

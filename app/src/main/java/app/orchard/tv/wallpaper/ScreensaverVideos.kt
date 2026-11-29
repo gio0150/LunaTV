@@ -10,28 +10,59 @@ import java.io.IOException
 import java.io.InputStream
 import java.util.UUID
 
-data class ScreensaverVideo(val id: String, val name: String, val file: File)
+data class ScreensaverVideo(
+    val id: String,
+    val name: String,
+    val file: File,
+    val origin: Origin = Origin.Local,
+    val remoteId: String? = null,
+    val credit: String? = null,
+)
 
-/** The owner's local films. No videos are bundled with Aerial or fetched from a third-party host. */
+enum class Origin(val key: String) {
+    Local("local"),
+    Curated("curated");
+
+    companion object {
+        fun of(key: String?): Origin = entries.firstOrNull { it.key == key } ?: Local
+    }
+}
+
+/** The owner's local films, and the copies downloaded from LunaTV's curated library. */
 object ScreensaverVideos {
     /** Under 2^31, so a film never reaches a path that counts bytes in an int. */
     const val MAX_FILE_BYTES = 2_000_000_000L
     /** Disk space left for Android and other apps. Independent of RAM. */
     private const val KEEP_FREE_BYTES = 256L * 1024 * 1024
     private const val MAX_VIDEOS = 64
+    private const val MAX_CURATED = 64
     private val idPattern = Regex("[a-f0-9]{32}")
 
     private fun directory(context: Context) = File(context.filesDir, "screensaver-videos").apply { mkdirs() }
 
     /** Call off the main thread, including when assembling the phone page's state. */
     @Synchronized
-    fun all(context: Context): List<ScreensaverVideo> = directory(context).listFiles().orEmpty()
+    fun all(context: Context): List<ScreensaverVideo> = read(context).filter { it.origin == Origin.Local }
+
+    /** The curated films already downloaded, kept apart from the owner's own videos. */
+    @Synchronized
+    fun curated(context: Context): List<ScreensaverVideo> = read(context).filter { it.origin == Origin.Curated }
+
+    private fun read(context: Context): List<ScreensaverVideo> = directory(context).listFiles().orEmpty()
         .filter { it.isDirectory && idPattern.matches(it.name) }
         .mapNotNull { dir ->
             runCatching {
                 val file = File(dir, "video.mp4").takeIf { it.isFile && it.length() > 0 } ?: return@runCatching null
-                val name = JSONObject(File(dir, "info.json").readText()).getString("name")
-                ScreensaverVideo(dir.name, name, file)
+                val info = JSONObject(File(dir, "info.json").readText())
+                val name = info.getString("name")
+                ScreensaverVideo(
+                    dir.name,
+                    name,
+                    file,
+                    Origin.of(info.optString("origin")),
+                    info.optString("remoteId").takeIf { it.isNotBlank() },
+                    info.optString("credit").takeIf { it.isNotBlank() },
+                )
             }.getOrNull()
         }.sortedBy { it.id }
 
@@ -42,8 +73,8 @@ object ScreensaverVideos {
      * upload already written to the same storage, so its bytes count as free.
      */
     fun room(context: Context, pending: Long = 0): Long {
-        val films = all(context)
-        if (films.size >= MAX_VIDEOS) return 0
+        val films = read(context)
+        if (films.count { it.origin == Origin.Local } >= MAX_VIDEOS) return 0
         val stored = films.sumOf { it.file.length() }
         val free = directory(context).usableSpace + pending
         return uploadBudget(free, stored)
@@ -170,13 +201,91 @@ object ScreensaverVideos {
                 check(root.usableSpace >= size + 16L * 1024 * 1024)
                 upload.copyTo(film)
             }
-            File(staging, "info.json").writeText(JSONObject().put("name", title).toString())
+            File(staging, "info.json").writeText(JSONObject().put("name", title).put("origin", Origin.Local.key).toString())
             check(staging.renameTo(target))
             UploadResult(video = ScreensaverVideo(id, title, File(target, "video.mp4")))
         } catch (e: Exception) {
             Log.w("AerialVideos", "could not store a screensaver video", e)
             UploadResult(error = UploadError.StorageError)
         } finally { staging.deleteRecursively() }
+    }
+
+    /** A curated film is stored under the same library root, but tagged so it never joins "My videos". */
+    @Synchronized
+    internal fun storeCurated(
+        context: Context,
+        id: String,
+        title: String,
+        upload: File,
+        remoteId: String,
+        credit: String? = null,
+    ): UploadResult {
+        if (!idPattern.matches(id)) return UploadResult(error = UploadError.StorageError)
+        if (curated(context).size >= MAX_CURATED) return UploadResult(error = UploadError.TooLarge)
+        val root = directory(context)
+        val existing = File(root, id)
+        if (File(existing, "video.mp4").isFile) {
+            return UploadResult(video = ScreensaverVideo(id, title, File(existing, "video.mp4"), Origin.Curated, remoteId, credit))
+        }
+        val size = upload.length()
+        if (size <= 0) return UploadResult(error = UploadError.EmptyFile)
+        if (size > MAX_FILE_BYTES) return UploadResult(error = UploadError.TooLarge)
+        if (size > room(context, pending = size)) return UploadResult(error = UploadError.InsufficientRoom)
+        if (!hasVideoTrack(upload)) {
+            val metadata = MediaMetadataRetriever()
+            val valid = try {
+                metadata.setDataSource(upload.absolutePath)
+                val hasVideo = metadata.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_VIDEO) == "yes" ||
+                    ((metadata.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toIntOrNull() ?: 0) > 0 &&
+                        (metadata.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)?.toIntOrNull() ?: 0) > 0)
+                hasVideo && (metadata.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0) > 0
+            } catch (_: Exception) { false } finally { runCatching { metadata.release() } }
+            if (!valid) return UploadResult(error = UploadError.InvalidVideo)
+        }
+
+        val staging = File(root, "import-$id")
+        val target = File(root, id)
+        return try {
+            staging.deleteRecursively()
+            check(staging.mkdir())
+            val film = File(staging, "video.mp4")
+            if (!upload.renameTo(film)) {
+                check(root.usableSpace >= size + 16L * 1024 * 1024)
+                upload.copyTo(film)
+            }
+            File(staging, "info.json").writeText(
+                JSONObject()
+                    .put("name", title.take(MAX_TITLE_LENGTH).ifBlank { "LunaTV 精选" })
+                    .put("origin", Origin.Curated.key)
+                    .put("remoteId", remoteId)
+                    .put("credit", credit.orEmpty())
+                    .toString(),
+            )
+            check(staging.renameTo(target))
+            UploadResult(video = ScreensaverVideo(id, title, File(target, "video.mp4"), Origin.Curated, remoteId, credit))
+        } catch (e: Exception) {
+            Log.w("AerialVideos", "could not store a curated video", e)
+            UploadResult(error = UploadError.StorageError)
+        } finally { staging.deleteRecursively() }
+    }
+
+    /** The manifest's thumbnail is already a small JPEG; keep it as the card picture. */
+    @Synchronized
+    fun saveCuratedPoster(context: Context, id: String, bytes: ByteArray): Boolean {
+        if (!idPattern.matches(id) || bytes.size !in 3..8_000_000) return false
+        val dir = File(directory(context), id)
+        if (!dir.isDirectory || !File(dir, "video.mp4").isFile) return false
+        return try {
+            val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return false
+            val part = File(dir, "poster.part")
+            try {
+                part.outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 88, it) }
+                part.renameTo(File(dir, "poster.jpg"))
+            } finally { part.delete(); bitmap.recycle() }
+        } catch (e: Exception) {
+            Log.w("AerialVideos", "curated poster failed", e)
+            false
+        }
     }
 
     /**

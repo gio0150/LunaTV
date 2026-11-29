@@ -151,7 +151,7 @@ fun VideoWallpaper(
     var player by remember { mutableStateOf<ExoPlayer?>(null) }
     var surface by remember { mutableStateOf<View?>(null) }
     val textureCandidate = remember { LocalVideoSurfacePolicy.candidate(context) }
-    val libraryKey = Wallpapers.items.mapNotNull { it.id.takeIf { id -> id.startsWith(Wallpapers.VIDEO_PREFIX) } }
+    val libraryKey = Wallpapers.items.map { it.id }
     var outputReady by remember(Wallpapers.selectedId, libraryKey) { mutableStateOf(!textureCandidate) }
     var textureOutput by remember(Wallpapers.selectedId, libraryKey) { mutableStateOf(false) }
     LaunchedEffect(Wallpapers.selectedId, libraryKey) {
@@ -262,11 +262,14 @@ fun VideoWallpaper(
         // Local files need little read-ahead. Do not retain the phone-sized default video buffer.
         val load = DefaultLoadControl.Builder().setTargetBufferBytes(24 * 1024 * 1024)
             .setBufferDurationsMs(2_000, 8_000, 0, 250).build()
+        home.frameReady = false
         return ExoPlayer.Builder(context).setLoadControl(load).build().apply {
             setSeekParameters(androidx.media3.exoplayer.SeekParameters.CLOSEST_SYNC)
             home.player = this
             setAudioAttributes(androidx.media3.common.AudioAttributes.DEFAULT, false)
-            volume = if (AerialSettings.videoWallpaperMuted) 0f else 1f
+            // Silent until the first frame is actually on screen: with the wallpaper's sound on, a
+            // cold start played audio over the poster while the decoder was still opening.
+            volume = 0f
             repeatMode = Player.REPEAT_MODE_ALL
             // Filled to the edges whatever its shape: a wallpaper has no bars.
             videoScalingMode = scalingFor(shape, AerialSettings.videoWallpaperFit)
@@ -277,12 +280,14 @@ fun VideoWallpaper(
                     if (player === this@apply && playbackState == Player.STATE_IDLE) {
                         rendered = false
                         home.frameReady = false
+                        volume = 0f
                         showing = false
                     }
                 }
                 override fun onRenderedFirstFrame() {
                     if (player !== this@apply) return
                     home.frameReady = true
+                    volume = if (AerialSettings.videoWallpaperMuted) 0f else 1f
                     resumePolicy.frameRendered()
                     playbackRecovery.frameRendered()
                     if (playbackRequestedAt > 0L) {
@@ -316,6 +321,8 @@ fun VideoWallpaper(
                 override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
                     if (home.player !== this@apply) return
                     val id = mediaItem?.mediaId ?: return
+                    // The next film's audio waits for its own first frame, as a cold start does.
+                    volume = 0f
                     frames.begin(id)
                     if (reason != Player.MEDIA_ITEM_TRANSITION_REASON_AUTO && reason != Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT) {
                         rendered = false; home.frameReady = false; showing = false
@@ -339,6 +346,7 @@ fun VideoWallpaper(
                 override fun onPlayerError(error: PlaybackException) {
                     if (player !== this@apply) return
                     home.frameReady = false
+                    volume = 0f
                     showing = false
                     DiagLog.i("video wallpaper failed (${error.errorCodeName})")
                     // Behind an app or a screensaver the decoder is theirs: no retry.
@@ -348,30 +356,41 @@ fun VideoWallpaper(
                     if (lastFailureNotice == 0L || nowMs - lastFailureNotice >= 30_000L) {
                         lastFailureNotice = nowMs
                         val message = when (error.errorCode) {
-                            PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED,
-                            PlaybackException.ERROR_CODE_DECODER_INIT_FAILED -> R.string.halo_video_decoder_error
+                            PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED -> R.string.halo_video_decoder_error
+                            PlaybackException.ERROR_CODE_DECODING_FAILED,
+                            PlaybackException.ERROR_CODE_DECODER_INIT_FAILED -> R.string.halo_video_decoder_busy
                             PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED,
                             PlaybackException.ERROR_CODE_PARSING_MANIFEST_MALFORMED -> R.string.halo_video_damaged_error
                             else -> R.string.halo_video_playback_error
                         }
                         android.widget.Toast.makeText(context, message, android.widget.Toast.LENGTH_LONG).show()
                     }
-                    // Retry transient decoder errors before skipping this playlist entry.
-                    // This only changes the in-memory playlist; the owner's files are untouched.
-                    if (playbackRecovery.retryCurrent()) {
-                        prepare()
-                    } else if (mediaItemCount > 1) {
-                        removeMediaItem(currentMediaItemIndex)
-                        prepare()
-                    } else {
-                        val failed = this@apply
-                        scope.launch {
-                            delay(800)
-                            if (keepNow && playNow && player === failed && recoveryAttempts < 2) {
-                                recoveryAttempts++
-                                release()
-                                restart++
-                            }
+                    // A decoder that failed to start may still hold its OMX slot inside this player.
+                    // Preparing the same player again then takes the next slot, and on a TV with two
+                    // video decoders the third attempt has none (Sony mt5893: VDEC-2 "No Enough
+                    // Resource", then every film failed until the TV was restarted). Free the player
+                    // first, then reopen at most once. Other errors keep the cheaper same-player retry.
+                    val decoderFailure = error.errorCode == PlaybackException.ERROR_CODE_DECODING_FAILED ||
+                        error.errorCode == PlaybackException.ERROR_CODE_DECODER_INIT_FAILED
+                    if (!decoderFailure) {
+                        if (playbackRecovery.retryCurrent()) {
+                            prepare()
+                            return
+                        }
+                        if (mediaItemCount > 1) {
+                            removeMediaItem(currentMediaItemIndex)
+                            prepare()
+                            return
+                        }
+                    }
+                    val failed = this@apply
+                    scope.launch {
+                        delay(if (decoderFailure) 1_500 else 800)
+                        val attempts = if (decoderFailure) 1 else 2
+                        if (keepNow && playNow && player === failed && recoveryAttempts < attempts) {
+                            recoveryAttempts++
+                            release()
+                            restart++
                         }
                     }
                 }
@@ -387,7 +406,7 @@ fun VideoWallpaper(
     }
 
     LaunchedEffect(player, shape, AerialSettings.videoWallpaperMuted, AerialSettings.videoWallpaperFit) {
-        player?.volume = if (AerialSettings.videoWallpaperMuted) 0f else 1f
+        player?.volume = if (home.frameReady && !AerialSettings.videoWallpaperMuted) 1f else 0f
         player?.videoScalingMode = scalingFor(shape, AerialSettings.videoWallpaperFit)
         (surface as? TextureView)?.let { view -> player?.let { fitLocalTexture(view, it.videoSize, AerialSettings.videoWallpaperFit) } }
     }
@@ -554,13 +573,16 @@ fun VideoWallpaper(
             player?.takeIf { it.playbackState == Player.STATE_IDLE }?.let { parked ->
                 val expected = if (Wallpapers.selectedId == Wallpapers.VIDEOS) {
                     Wallpapers.items.mapNotNull { it.id.takeIf { id -> id.startsWith(Wallpapers.VIDEO_PREFIX) }?.removePrefix(Wallpapers.VIDEO_PREFIX) }.toSet()
-                } else setOf(Wallpapers.selectedId.removePrefix(Wallpapers.VIDEO_PREFIX))
+                } else setOf(Wallpapers.filmIdOf(Wallpapers.selectedId))
                 val loaded = (0 until parked.mediaItemCount).map { parked.getMediaItemAt(it).mediaId }.toSet()
                 if (loaded != expected) release()
             }
             if (!home.frameReady) playbackRequestedAt = android.os.SystemClock.elapsedRealtime()
             val p = player ?: open()?.also { player = it; home.player = it } ?: return@LaunchedEffect
             DiagLog.i("video wallpaper starts (${p.currentMediaItem?.mediaId} at ${p.currentPosition} ms, idle $idle)")
+            // A film without sound keeps time by elapsedRealtime, which counts a standby that never
+            // paused Home: it woke hours into a few-minute film and dropped every frame as late.
+            afterSleep(p, "video wallpaper")
             if (p.playbackState == Player.STATE_IDLE) p.prepare()
             p.playWhenReady = true
             val firstFrame = withTimeoutOrNull(8_000) { snapshotFlow { home.frameReady }.first { it } }
@@ -773,6 +795,20 @@ internal suspend fun keyFrameOfVideo(context: android.content.Context, id: Strin
 
 /** The longest a key frame of the owner's video may take to decode in the app (a 4K HEVC one on a slow TV): then the next way. */
 private const val VIDEO_KEY_FRAME_MS = 4_000L
+
+/**
+ * Past the end of its film after a standby: a film without sound keeps time by elapsedRealtime,
+ * which counts the sleep (issue #1789: 15.9 h into a few-minute film, every frame then late).
+ * Back into the loop at the same point instead of waking at the end.
+ */
+private fun afterSleep(p: ExoPlayer, what: String) {
+    val duration = p.duration
+    if (duration <= 0L || duration == C.TIME_UNSET) return
+    val at = p.currentPosition
+    if (at <= duration + 1_000L) return
+    DiagLog.i("$what was at $at ms of $duration ms (slept while playing); back to ${at % duration} ms")
+    p.seekTo(p.currentMediaItemIndex, at % duration)
+}
 
 private fun ExoPlayer.bindLocalVideoSurface(view: View) {
     when (view) {

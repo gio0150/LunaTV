@@ -1,0 +1,14 @@
+<resources>
+    <string name="halo_auto_update">自動下載更新</string>
+    <string name="halo_auto_update_hint">預設關閉。開啓後自動下載 Luna TV 新版，安裝仍需在電視上確認。</string>
+    <string name="halo_auto_update_ready">新版已下載，請打開軟體更新確認安裝。</string>
+    <string name="halo_update_downloaded_install">安裝已下載的更新</string>
+    <string name="halo_saver_playback">播放方式</string>
+    <string name="halo_saver_all">全部輪播</string>
+    <string name="halo_saver_single">指定單個</string>
+    <string name="halo_saver_pick">選擇照片或影片</string>
+    <string name="halo_saver_empty">暫無本機素材，請通過手機設定頁上傳。</string>
+    <string name="halo_saver_photo_number">照片 %1$d</string>
+    <string name="halo_saver_missing_hint">所選檔案已刪除時，将使用其他可用素材。</string>
+    <string name="halo_online_wallpaper_entry">線上桌布</string>
+</resources>

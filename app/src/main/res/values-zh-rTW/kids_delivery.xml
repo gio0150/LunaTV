@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kids_reminder_channel">兒童模式提醒</string>
+    <string name="kids_quiz_due_hint">答題時間到了，請回到 Luna TV 完成答題。</string>
+    <string name="kids_limit_due_hint">觀看時間到了，請回到 Luna TV 查看详情。</string>
+</resources>

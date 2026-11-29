@@ -79,6 +79,7 @@ import app.orchard.tv.HomeViewModel
 import app.orchard.tv.Overlay
 import app.orchard.tv.R
 import app.orchard.tv.ui.components.liquidGlass
+import app.orchard.tv.ui.home.HomeVideo
 import app.orchard.tv.ui.home.MenuRow
 import app.orchard.tv.ui.theme.Glyph
 import app.orchard.tv.ui.theme.Palette
@@ -127,6 +128,36 @@ private fun cctvRank(name: String): Int {
         number != null && shown.startsWith("CCTV+") -> 60 + number
         shown.startsWith("CGTN") -> 90
         else -> 80
+    }
+}
+
+/**
+ * The live player holds a hardware decoder while its overlay is up. Home must take that decoder
+ * back before the wallpaper starts, not wait for Compose to dispose the live subtree: both
+ * requests land in the same frame, and the wallpaper can lose the init race on TVs with one
+ * video decoder (Sony mt5893), then report "the TV video decoder is busy".
+ */
+object LivePlayback {
+    private var active: ExoPlayer? = null
+
+    internal fun attach(player: ExoPlayer) {
+        active = player
+    }
+
+    internal fun detach(player: ExoPlayer) {
+        if (active === player) active = null
+    }
+
+    /** Releases the live decoder synchronously; the Home press continues only after this. */
+    fun releaseForHome() {
+        val player = active ?: return
+        active = null
+        runCatching {
+            player.clearVideoSurface()
+            player.stop()
+            player.release()
+        }
+        app.orchard.tv.system.DiagLog.i("live: decoder released for Home")
     }
 }
 
@@ -441,6 +472,9 @@ fun LiveHost(vm: HomeViewModel) {
     LaunchedEffect(current, streamIndex, replayToken) {
         val channel = current ?: return@LaunchedEffect
         val url = channel.streams.getOrNull(streamIndex) ?: return@LaunchedEffect
+        // The video wallpaper sits in the same window behind this screen and would otherwise
+        // keep the only 1080p decoder (VDEC-2 on Sony mt5893); let it go before preparing.
+        HomeVideo.onHome?.letDecoderGo()
         playbackError = null
         playbackState = Player.STATE_BUFFERING
         renderedFirstFrame = false
@@ -467,6 +501,7 @@ fun LiveHost(vm: HomeViewModel) {
     }
 
     DisposableEffect(exoPlayer) {
+        LivePlayback.attach(exoPlayer)
         val listener = object : Player.Listener {
             override fun onPlayerError(error: PlaybackException) {
                 nextLine(error.localizedMessage ?: context.getString(R.string.luna_live_line_hint))
@@ -487,7 +522,9 @@ fun LiveHost(vm: HomeViewModel) {
         exoPlayer.addListener(listener)
         onDispose {
             exoPlayer.removeListener(listener)
-            exoPlayer.release()
+            LivePlayback.detach(exoPlayer)
+            // Home may already have released this player to hand the decoder to the wallpaper.
+            runCatching { exoPlayer.release() }
         }
     }
 

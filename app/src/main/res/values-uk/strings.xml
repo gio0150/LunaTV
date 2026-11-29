@@ -477,7 +477,11 @@
     <string name="halo_kids_invalid_minutes">Введіть кількість хвилин від 1 до 1440</string>
 
     <string name="halo_cat_appearance">Вигляд</string>
-    <string name="halo_cat_apps">Програми та Dock</string>
+
+    <string name="halo_cat_language">Мова</string>
+    <string name="halo_language">Мова інтерфейсу</string>
+    <string name="halo_language_hint">Застосовується до телевізора та сторінки на телефоні.</string>
+    <string name="halo_language_system">Як у системі</string>    <string name="halo_cat_apps">Програми та Dock</string>
     <string name="halo_cat_remote">Пульт і звук</string>
     <string name="halo_cat_family">Родина</string>
     <string name="halo_cat_performance">Продуктивність</string>
@@ -498,6 +502,7 @@
     <string name="halo_free_notice">Luna TV можна безкоштовно завантажити та використовувати. Якщо ви заплатили іншому джерелу, автор Luna TV не отримував ці кошти.</string>
 
     <string name="halo_video_decoder_error">Відеошпалери не відтворюються: телевізор може не підтримувати кодек або роздільність.</string>
+    <string name="halo_video_decoder_busy">Відеошпалери не відтворюються: відеодекодер телевізора зайнятий. Перезавантажте телевізор і спробуйте знову або виберіть відео 1080p.</string>
     <string name="halo_video_damaged_error">Не вдалося прочитати відеошпалери: файл може бути пошкоджений. Завантажте його знову.</string>
     <string name="halo_video_playback_error">Помилка відеошпалер: файл може бути пошкоджений або не підтримується.</string>
 

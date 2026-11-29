@@ -327,6 +327,54 @@ nav{display:none!important}header.halo-header{display:flex;align-items:center;ga
 .halo-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.halo-gallery button{padding:0;border:0;border-radius:12px;overflow:hidden;background:white;text-align:left;color:#273b56;cursor:pointer}.halo-gallery img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e1e6ee}.halo-gallery span{display:block;font-size:12px;padding:8px;line-height:1.45}.halo-preview{display:block;width:100%;height:auto;max-height:45vh;object-fit:contain;border-radius:12px;background:#101d31}
 .sheet{background:#f3f5fc;border-radius:24px 24px 0 0}.sheet h2{font-size:19px;font-weight:700;color:#17243c}.sheet .halo-actions{flex-direction:column;align-items:stretch}.sheet .halo-actions button{width:100%}.sheet .halo-pin-form .halo-actions{flex-direction:row}.sheet .halo-pin-form .halo-actions button{width:auto;flex:1}.toast{font-size:13px;max-width:calc(100vw - 32px);white-space:normal;text-align:center}
 #ssTimeBox,#focus,#moreKids,#kidsBox{display:none!important}.halo-card #diag{max-width:100%}a,button,input,select,summary{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #94b8ff;outline-offset:3px}button:active{opacity:.8}
+.record-live{display:flex;align-items:center;gap:12px;padding:16px 0 4px}.record-dot{width:11px;height:11px;border-radius:50%;background:#9aa8bd;flex-shrink:0}.record-dot.live{background:#ff453a;box-shadow:0 0 0 5px #ff453a1c}.record-live-text{min-width:0;flex:1}.record-live-text b{display:block;font-size:20px;letter-spacing:-.3px;color:#17243c}.record-live-text small{display:block;margin-top:2px;font-size:12px;color:#7c879a}.record-live.is-live .record-live-text b{color:#d13b32}
+.record-profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 0 4px}.record-profile{min-height:48px;border:1px solid #dfe7f2;border-radius:12px;background:#f4f7fc;color:#496482;font:inherit;font-size:14px;font-weight:650;cursor:pointer;touch-action:manipulation}.record-profile.selected{background:#e3edff;border-color:#b9d2ff;color:#1d63d0;box-shadow:inset 0 0 0 1px #b9d2ff}.record-profile-hint{grid-column:1/-1;color:#8b96a8;font-size:11px;line-height:1.5}.record-action{width:100%;min-height:54px;font-size:16px;font-weight:700;margin:12px 0 4px}.record-action.record-stop{background:#e0574f}.record-action.record-stop:active{background:#cc4a43}
+.record-empty{padding:16px 0;color:#8a96a8;font-size:13px;text-align:center}.record-item{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #edf0f6}.record-item:last-child{border-bottom:0}.record-item-info{min-width:0;flex:1}.record-item-info b{display:block;font-size:13px;font-weight:600;color:#273b56;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.record-item-info small{display:block;margin-top:3px;font-size:11px;color:#8893a5}.record-item-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.record-item-actions .halo-action{min-height:34px;padding:7px 9px;border-radius:9px;font-size:11px;white-space:nowrap}.record-item-actions .record-delete{background:#fbe9e7;color:#b4473e}
+.recording-view{position:fixed;inset:0;z-index:25;background:#f5f5f7;color:#1d1d1f;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+.recording-view[hidden]{display:none}body.recording-view-open{overflow:hidden}body.shot-view-open{overflow:hidden}
+.recording-view-inner{width:100%;max-width:460px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column}
+.rv-bar{display:flex;align-items:center;justify-content:space-between;min-height:42px;flex-shrink:0}
+.rv-back{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid #e3e5e9;border-radius:50%;background:#fff;color:#1d1d1f;cursor:pointer;touch-action:manipulation;box-shadow:0 1px 2px #00000008}
+.rv-back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rv-brand{font-size:15px;font-weight:650;letter-spacing:-.4px;color:#1d1d1f}
+.rv-gh{font-size:12px;font-weight:500;letter-spacing:-.1px;color:#6e6e73;text-decoration:none}
+.rv-hero{padding:38px 0 0}
+.rv-mark{width:54px;height:54px;margin-bottom:18px;background:transparent}
+.rv-mark img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 14px #0d234029)}
+.rv-kicker{font-size:11px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase;color:#86868b;font-weight:600}
+.rv-title{margin:16px 0 0;font-size:44px;line-height:1.04;letter-spacing:-.055em;font-weight:700;color:#1d1d1f}
+.rv-title span{display:block}
+.rv-title span+span{color:#86868b;font-weight:600}
+.rv-desc{margin:18px 0 0;max-width:342px;font-size:15px;line-height:1.6;letter-spacing:-.1px;color:#6e6e73}
+.rv-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px;padding:17px 0;border-top:1px solid #e5e5e7;border-bottom:1px solid #e5e5e7}
+.rv-feature{min-width:0}.rv-feature b{display:block;font-size:13px;font-weight:650;letter-spacing:-.2px;color:#1d1d1f}.rv-feature small{display:block;margin-top:3px;font-size:10px;line-height:1.4;color:#86868b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-media{margin-top:28px;padding-top:0}
+.rv-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;box-shadow:0 20px 60px #0000001f,inset 0 0 0 1px #ffffff14;overflow:hidden}
+.rv-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.rv-caption{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:15px}
+.rv-file{min-width:0;flex:1}
+.rv-file b{display:block;font-size:13px;font-weight:600;letter-spacing:-.15px;color:#1d1d1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-file small{display:block;margin-top:4px;font-size:11px;line-height:1.4;color:#86868b}
+.rv-download{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;height:44px;padding:0 20px;border-radius:999px;background:#1d1d1f;color:#fff;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:-.1px}
+.rv-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid #e5e5e7;font-size:11px;color:#86868b}
+.rv-foot a{color:#1d1d1f;text-decoration:none;font-weight:550}
+.record-action-row{display:flex;gap:10px;margin:12px 0 4px}.record-action-row .record-action{flex:1;width:auto;margin:0}.record-shot{flex:0 0 100px;min-height:54px;padding:0 8px;white-space:nowrap;border:1px solid #dfe7f2;background:#fff;color:#1d3552;font-size:14px;font-weight:650;border-radius:12px}.record-shot:active{background:#f2f6fb}.record-shot-hint{display:block;margin:8px 0 0;font-size:11px;line-height:1.5;color:#8b96a8}
+.shot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:2px}.shot-item{display:block;width:100%;padding:0;border:1px solid #e6e9ef;border-radius:13px;background:#fff;text-align:left;overflow:hidden;cursor:pointer;touch-action:manipulation}.shot-thumb{display:block;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}.shot-thumb img{display:block;width:100%;height:100%;object-fit:cover}.shot-info{padding:8px 9px 9px}.shot-info b{display:block;font-size:11px;font-weight:600;color:#273b56;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shot-info small{display:block;margin-top:2px;font-size:10px;color:#8893a5}
+.shot-view{position:fixed;inset:0;z-index:26;display:flex;flex-direction:column;background:#000;color:#fff}
+.shot-view[hidden]{display:none}
+.shot-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 18px 10px;flex-shrink:0}
+.shot-close{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:1px solid #ffffff2e;border-radius:50%;background:#ffffff14;color:#fff;cursor:pointer}
+.shot-close svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.shot-bar-title{font-size:14px;font-weight:600;letter-spacing:-.2px;color:#fff}
+.shot-bar a{font-size:12px;font-weight:600;color:#fff;text-decoration:none;padding:9px 14px;border:1px solid #ffffff2e;border-radius:999px}
+.shot-actions{display:flex;align-items:center;gap:8px}
+.shot-delete{font-size:12px;font-weight:600;color:#ff7a70;padding:9px 14px;border:1px solid #ff7a7055;border-radius:999px;background:#ff7a7014;cursor:pointer}
+.shot-delete:disabled{opacity:.55}
+.shot-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 12px}
+.shot-stage img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.shot-caption{padding:12px 20px calc(18px + env(safe-area-inset-bottom));font-size:11px;line-height:1.5;color:#a1a1a6;text-align:center;flex-shrink:0}
+@media(max-width:400px){.recording-view-inner{padding-left:20px;padding-right:20px}.rv-hero{padding-top:40px}.rv-title{font-size:38px}.rv-desc{font-size:14px}.rv-media{padding-top:0}.rv-download{height:42px;padding:0 16px}}
+@media(max-width:350px){.record-item{flex-wrap:wrap}.record-item-actions{width:100%;justify-content:flex-end}.record-profiles{gap:6px}.record-profile{font-size:12px}}
 @media(max-width:350px){main{padding:14px 16px 24px}.halo-route{gap:9px}.halo-route-text b{font-size:14px}.halo-route-text small{font-size:11px}.halo-row{flex-wrap:wrap}.halo-row select{max-width:100%}.halo-header.home h1{font-size:28px}}
 @media(min-width:768px){main{max-width:520px;padding:28px 28px 40px}.halo-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}body{background:#edf1fa}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
@@ -380,6 +428,14 @@ nav{display:none!important}header.halo-header{display:flex;align-items:center;ga
   <div class="list" id="ssTimeBox" style="margin-top:10px">
     <label class="item"><span class="txt"><span data-i18n="sw_saver_time"></span><span class="sub" data-i18n="sw_saver_time_sub"></span></span><input class="switch" type="checkbox" id="swSaverTime" data-setting="screensaverClock"></label>
   </div>
+  <div class="list" id="langBox" style="margin-top:10px">
+    <button class="item" id="langBtn" type="button">
+      <span class="txt" data-i18n="language"></span>
+      <span class="val" id="langName"></span>
+      <svg class="chev" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg>
+    </button>
+    <select id="lang" hidden></select>
+  </div>
   <div id="videos">
     <h2 data-i18n="videos_h"></h2>
     <div class="list" id="videoList"></div>
@@ -417,7 +473,6 @@ nav{display:none!important}header.halo-header{display:flex;align-items:center;ga
   <h2 data-i18n="this_tv"></h2>
   <div class="list">
     <div class="item"><span class="txt" data-i18n="tv_model"></span><span class="val">{{DEVICE}}</span></div>
-    <div class="item"><span class="txt" data-i18n="language"></span><span class="val" id="langName"></span><svg class="chev" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg><select id="lang" data-i18n-aria-label="language"></select></div>
   </div>
 
   <h2 data-i18n="feedback_h"></h2>
@@ -443,6 +498,53 @@ nav{display:none!important}header.halo-header{display:flex;align-items:center;ga
     <div class="grab"></div>
     <div id="sheetBody"></div>
   </div>
+</div>
+<div class="recording-view" id="recordingView" hidden>
+  <div class="recording-view-inner">
+    <div class="rv-bar">
+      <button class="rv-back" id="recordingViewBack" type="button" aria-label="返回">
+        <svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+      </button>
+      <span class="rv-brand" id="rvBrand">Luna TV</span>
+      <a class="rv-gh" id="rvGithubTop" href="https://github.com/gio0150/LunaTV" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="rv-hero">
+      <div class="rv-mark"><img src="icons/luna-tv-mark.png" alt="Luna TV"></div>
+      <div class="rv-kicker" id="rvKicker">LUNA TV · 开源电视桌面</div>
+      <h1 class="rv-title"><span id="rvTitle1">你的最后一个</span><span id="rvTitle2">电视桌面</span></h1>
+      <p class="rv-desc" id="rvDesc">把电视变成客厅里最舒服的一块屏幕。轻、快、安静，而且完全开源。</p>
+      <div class="rv-features">
+        <div class="rv-feature"><b id="rvFeature1">开源</b><small id="rvFeature1Sub">全部代码公开</small></div>
+        <div class="rv-feature"><b id="rvFeature2">无广告</b><small id="rvFeature2Sub">只有你的桌面</small></div>
+        <div class="rv-feature"><b id="rvFeature3">轻量</b><small id="rvFeature3Sub">为电视而优化</small></div>
+      </div>
+    </div>
+    <div class="rv-media">
+      <div class="rv-frame" id="rvFrame" aria-label="录像画面"></div>
+      <div class="rv-caption">
+        <div class="rv-file"><b id="rvName">—</b><small id="rvMeta">—</small></div>
+        <a class="rv-download" id="rvDownload" href="#" download>下载原片</a>
+      </div>
+    </div>
+    <div class="rv-foot">
+      <span id="rvFootNote">Screen recording · Luna TV</span>
+      <a href="https://github.com/gio0150/LunaTV" target="_blank" rel="noopener">gio0150/LunaTV</a>
+    </div>
+  </div>
+</div>
+<div class="shot-view" id="shotView" hidden>
+  <div class="shot-bar">
+    <button class="shot-close" id="shotClose" type="button" aria-label="关闭">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <span class="shot-bar-title" id="shotBarTitle">截屏</span>
+    <div class="shot-actions">
+      <a id="shotDownload" href="#" download>下载</a>
+      <button class="shot-delete" id="shotDelete" type="button">删除</button>
+    </div>
+  </div>
+  <div class="shot-stage"><img id="shotImg" alt=""></div>
+  <div class="shot-caption" id="shotCaption"></div>
 </div>
 <div class="toast" id="toast"></div>
 <div class="drop" id="drop" aria-hidden="true"><b data-i18n="drop_hint"></b><span data-i18n="drop_sub"></span></div>
@@ -1458,16 +1560,31 @@ const TEXTS = {
   "Теледидар уақытында жауап бермеді. Нәтиже белгісіз; кейін бетті жаңартып тексеріңіз."
  ]
 };
-const LANGS = Object.keys(TEXTS);
+const TRADITIONAL_MAP = {"与":"與","专":"專","丢":"丟","两":"兩","个":"個","为":"爲","义":"義","于":"於","云":"雲","仅":"僅","从":"從","优":"優","会":"會","传":"傳","余":"餘","储":"儲","儿":"兒","关":"關","内":"內","册":"冊","农":"農","决":"決","准":"準","击":"擊","则":"則","删":"刪","别":"別","动":"動","励":"勵","单":"單","厅":"廳","历":"歷","压":"壓","参":"參","双":"雙","发":"發","变":"變","台":"臺","号":"號","后":"後","启":"啓","响":"響","图":"圖","坏":"壞","块":"塊","声":"聲","处":"處","备":"備","复":"復","夹":"夾","奖":"獎","实":"實","对":"對","属":"屬","带":"帶","帧":"幀","并":"並","广":"廣","库":"庫","应":"應","开":"開","张":"張","弹":"彈","归":"歸","当":"當","录":"錄","态":"態","总":"總","扫":"掃","护":"護","拦":"攔","择":"擇","损":"損","换":"換","摄":"攝","数":"數","断":"斷","无":"無","时":"時","显":"顯","暂":"暫","机":"機","权":"權","来":"來","标":"標","栏":"欄","样":"樣","档":"檔","检":"檢","欢":"歡","气":"氣","没":"沒","浏":"瀏","满":"滿","点":"點","烧":"燒","状":"狀","独":"獨","现":"現","电":"電","画":"畫","畅":"暢","盖":"蓋","码":"碼","确":"確","离":"離","种":"種","称":"稱","签":"籤","类":"類","约":"約","纸":"紙","线":"線","经":"經","结":"結","给":"給","络":"絡","绝":"絕","统":"統","绪":"緒","续":"續","维":"維","缓":"緩","编":"編","缩":"縮","网":"網","脑":"腦","获":"獲","装":"裝","观":"觀","视":"視","览":"覽","认":"認","让":"讓","许":"許","设":"設","访":"訪","证":"證","识":"識","诊":"診","试":"試","话":"話","该":"該","语":"語","说":"說","请":"請","读":"讀","谁":"誰","调":"調","败":"敗","账":"賬","质":"質","贴":"貼","费":"費","轮":"輪","软":"軟","轻":"輕","载":"載","辈":"輩","输":"輸","边":"邊","达":"達","过":"過","运":"運","还":"還","这":"這","进":"進","远":"遠","连":"連","适":"適","选":"選","遥":"遙","里":"裏","钟":"鍾","钮":"鈕","锁":"鎖","错":"錯","键":"鍵","长":"長","闭":"閉","问":"問","闲":"閒","间":"間","阴":"陰","际":"際","随":"隨","隐":"隱","雾":"霧","静":"靜","页":"頁","项":"項","顺":"順","预":"預","频":"頻","题":"題","颜":"顏","额":"額","风":"風","馈":"饋","马":"馬","驻":"駐","验":"驗"};
+const TRADITIONAL_PHRASES = {"屏幕保护程序":"螢幕保護程式","屏幕":"螢幕","屏保":"螢幕保護","视频动态壁纸":"影片動態桌布","动态壁纸":"動態桌布","视频":"影片","壁纸":"桌布","设置":"設定","网络":"網路","信息":"資訊","默认":"預設","保存":"儲存","文件":"檔案","录屏":"螢幕錄影","截屏":"螢幕截圖","账号":"帳號","登录":"登入","软件":"軟體","程序":"程式","支持":"支援","在线":"線上","本地":"本機","画质":"畫質","内存":"記憶體","运存":"記憶體"};
+function toTraditional(value) {
+  let text = String(value);
+  for (const [from, to] of Object.entries(TRADITIONAL_PHRASES)) text = text.split(from).join(to);
+  return text.replace(/[\u3400-\u9fff]/g, ch => TRADITIONAL_MAP[ch] || ch);
+}
+TEXTS['zh-Hant'] = TEXTS.zh.map(toTraditional);
+const LANGS = ['zh','zh-Hant','en','ru','uk','kk'];
+const SYSTEM_LANG = "{{SYSTEM_LANG}}";
+function matchLanguage(raw) {
+  const tag = String(raw || '').toLowerCase().replace('_', '-');
+  if (tag === 'zh-hant' || tag.startsWith('zh-hant-') || tag.startsWith('zh-tw') || tag.startsWith('zh-hk') || tag.startsWith('zh-mo')) return 'zh-Hant';
+  const base = tag.split('-')[0];
+  return LANGS.includes(base) ? base : null;
+}
 const LANG = (() => {
   const asked = new URLSearchParams(location.search).get('lang');
   let saved = null;
   try { saved = localStorage.getItem('aerial-lang'); } catch (e) {}
-  const prefs = [asked, saved, ...(navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])];
-  for (const l of prefs) { if (!l) continue; const c = String(l).toLowerCase().split('-')[0]; if (LANGS.includes(c)) return c; }
+  const prefs = [asked, saved, SYSTEM_LANG, ...(navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])];
+  for (const l of prefs) { const c = matchLanguage(l); if (c) return c; }
   return 'en';
 })();
-const NAMES = { zh: '中文', en: 'English', ru: 'Русский', uk: 'Українська', kk: 'Қазақша' };
+const NAMES = { zh: '中文', 'zh-Hant': '繁體中文', en: 'English', ru: 'Русский', uk: 'Українська', kk: 'Қазақша' };
 const I18N = {};
 for (const l of LANGS) { I18N[l] = {}; KEYS.forEach((k, i) => I18N[l][k] = TEXTS[l][i]); }
 function t(key, vars) {
@@ -1484,6 +1601,26 @@ function initLangSwitch() {
     try { localStorage.setItem('aerial-lang', s.value); } catch (e) {}
     const u = new URL(location.href); u.searchParams.set('lang', s.value); location.replace(u.toString());
   };
+}
+function openLanguageSheet() {
+  openSheet(body => {
+    body.appendChild(el('h3', '', t('language')));
+    const list = el('div', 'list');
+    for (const l of LANGS) {
+      const row = el('button', 'item');
+      row.type = 'button';
+      row.setAttribute('role', 'radio');
+      row.setAttribute('aria-checked', l === LANG ? 'true' : 'false');
+      row.appendChild(el('span', 'txt', NAMES[l] || l));
+      row.appendChild(el('span', 'tick', '✓'));
+      row.onclick = () => {
+        try { localStorage.setItem('aerial-lang', l); } catch (e) {}
+        const u = new URL(location.href); u.searchParams.set('lang', l); location.replace(u.toString());
+      };
+      list.appendChild(row);
+    }
+    body.appendChild(list);
+  });
 }
 function applyI18n() {
   document.documentElement.lang = LANG;
@@ -2559,6 +2696,7 @@ function render() {
 
 const haloInitialTab = location.hash.slice(1) || "dashboard";
 initLangSwitch();
+$('#langBtn').onclick = openLanguageSheet;
 applyI18n();
 show((location.hash || '').slice(1) || (() => { try { return localStorage.getItem('aerial-tab'); } catch (e) { return null; } })(), true);
 async function refresh() { try { state = await api('api/state'); render(); } catch (e) {} }

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aerial_quality_4k_unavailable">設備未报告兼容的 4K 解碼能力。自動和 1080p 均使用 1080p 片源。</string>
+    <string name="aerial_quality_hd_uhd">與航拍螢幕保護共用。片源支援時，自動優先使用 4K。</string>
+</resources>

@@ -51,7 +51,7 @@ import kotlinx.coroutines.withContext
 internal fun VideoSaver(steps: SharedFlow<Int>, leaving: Boolean = false, onUnavailable: () -> Unit) {
     val context = LocalContext.current
     val wallpaper = remember { Wallpapers.isVideo() && !LocalSaverSelection.single(context, true) &&
-        (Wallpapers.selectedId == Wallpapers.VIDEOS || Wallpapers.items.count { it.kind == app.orchard.tv.wallpaper.WallpaperKind.Video } <= 1) }
+        (Wallpapers.selectedId == Wallpapers.VIDEOS || Wallpapers.selectedId.startsWith(Wallpapers.CURATED_PREFIX) || Wallpapers.items.count { it.kind == app.orchard.tv.wallpaper.WallpaperKind.Video } <= 1) }
     val start = remember { if (wallpaper) HomeVideo.start() else null }
     val films by produceState<List<ScreensaverVideo>?>(null) {
         value = withContext(Dispatchers.IO) {

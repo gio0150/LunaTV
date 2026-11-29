@@ -477,7 +477,11 @@
     <string name="halo_kids_invalid_minutes">Введите число минут от 1 до 1440</string>
 
     <string name="halo_cat_appearance">Внешний вид</string>
-    <string name="halo_cat_apps">Приложения и Dock</string>
+
+    <string name="halo_cat_language">Язык</string>
+    <string name="halo_language">Язык интерфейса</string>
+    <string name="halo_language_hint">Применяется к телевизору и странице на телефоне.</string>
+    <string name="halo_language_system">Как в системе</string>    <string name="halo_cat_apps">Приложения и Dock</string>
     <string name="halo_cat_remote">Пульт и звук</string>
     <string name="halo_cat_family">Семья</string>
     <string name="halo_cat_performance">Производительность</string>
@@ -498,6 +502,7 @@
     <string name="halo_free_notice">Luna TV можно бесплатно скачать и использовать. Если вы заплатили другому источнику, автор Luna TV не получал эту оплату.</string>
 
     <string name="halo_video_decoder_error">Видеообои не воспроизводятся: телевизор может не поддерживать кодек или разрешение.</string>
+    <string name="halo_video_decoder_busy">Видеообои не воспроизводятся: видеодекодер телевизора занят. Перезагрузите телевизор и попробуйте снова или выберите видео 1080p.</string>
     <string name="halo_video_damaged_error">Не удалось прочитать видеообои: файл может быть повреждён. Загрузите его снова.</string>
     <string name="halo_video_playback_error">Ошибка видеообоев: файл может быть повреждён или не поддерживается.</string>
 

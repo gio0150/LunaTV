@@ -118,6 +118,10 @@ import java.lang.ref.WeakReference
 
 class MainActivity : ComponentActivity() {
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(app.orchard.tv.settings.AppLanguage.wrap(newBase))
+    }
+
     private val vm by viewModels<HomeViewModel>()
 
     /** Weak reference used by the phone remote while Home is resumed. */

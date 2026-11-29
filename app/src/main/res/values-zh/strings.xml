@@ -496,6 +496,10 @@ Aerial 原项目及其名称、代码和许可归原作者及各自权利人所�
     <string name="halo_cat_family">儿童长辈模式</string>
     <string name="halo_cat_performance">性能与兼容</string>
     <string name="halo_cat_cast">投屏状态</string>
+    <string name="halo_cat_language">语言</string>
+    <string name="halo_language">界面语言</string>
+    <string name="halo_language_hint">同时应用到电视界面和手机控制页。</string>
+    <string name="halo_language_system">跟随系统</string>
     <string name="cast_status_title">投屏状态</string>
     <string name="cast_status_service">接收服务</string>
     <string name="cast_status_service_on">运行中</string>
@@ -557,6 +561,7 @@ Aerial 原项目及其名称、代码和许可归原作者及各自权利人所�
     <string name="halo_free_notice">Luna TV 完全免费下载与使用。如果您在其他渠道付费获取，相关费用并非 Luna TV 作者收取。</string>
 
     <string name="halo_video_decoder_error">动态壁纸无法播放：电视可能不支持此视频编码或分辨率。</string>
+    <string name="halo_video_decoder_busy">动态壁纸播放失败：电视解码器资源被占用，请重启电视后再试，或选择 1080p 视频。</string>
     <string name="halo_video_damaged_error">动态壁纸无法读取：文件可能已损坏，请重新上传。</string>
     <string name="halo_video_playback_error">动态壁纸播放失败：可能是文件损坏或电视不支持，请尝试其他视频。</string>
 
@@ -570,6 +575,33 @@ Aerial 原项目及其名称、代码和许可归原作者及各自权利人所�
     <string name="bing_download_failed">下载或保存失败，请检查网络和存储空间</string>
     <string name="bing_all">全部</string>
 
+    <string name="curated_wallpapers">LunaTV 作者的精选动态壁纸</string>
+    <string name="curated_wallpapers_note">作者收藏的动态壁纸，按主题分类。</string>
+    <string name="curated_live">Live 动态壁纸</string>
+    <string name="curated_video">视频动态壁纸</string>
+    <string name="curated_loading">正在加载精选片库…</string>
+    <string name="curated_load_failed">精选片库加载失败，请检查网络后重试。</string>
+    <string name="curated_not_configured">这个版本还没有配置精选片库地址。</string>
+    <string name="curated_retry">重试</string>
+    <string name="curated_empty">这个分类还没有壁纸。</string>
+    <string name="curated_select">选择缩略图预览</string>
+    <string name="curated_apply">下载并设为壁纸</string>
+    <string name="curated_applying">正在下载…</string>
+    <string name="curated_downloading">正在下载 %1$d%%</string>
+    <string name="curated_failed">下载失败，请检查网络和存储空间。</string>
+    <string name="curated_cache_note">视频会保存在电视上，之后断网也能继续播放。</string>
+    <string name="curated_credit">LunaTV 作者精选</string>
+    <string name="curated_count">%1$d 个</string>
+    <string name="curated_from_cache">离线缓存</string>
+    <string name="curated_downloaded">已下载</string>
+    <string name="curated_downloaded_empty">还没有下载精选视频。</string>
+    <string name="curated_downloaded_summary">已下载 %1$d 个  ·  %2$s</string>
+    <string name="curated_clear_all">清理全部已下载</string>
+    <string name="curated_clear_confirm">删除全部已下载的精选视频？</string>
+    <string name="curated_clear_message">会从这台电视删除 %1$d 个视频，之后可以重新下载。</string>
+    <string name="curated_delete_confirm">删除这个已下载的精选视频？</string>
+    <string name="curated_downloaded_note">下载的视频也会出现在“本地视频壁纸”中。</string>
+    <string name="curated_already_downloaded">这台电视已下载</string>
     <string name="wallpaper_online_video">在线视频壁纸</string>
     <string name="wallpaper_local_video">本地视频壁纸</string>
     <string name="wallpaper_local_photo">本地壁纸</string>

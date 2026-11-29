@@ -256,7 +256,7 @@ fun saverCarriesWallpaper(context: android.content.Context): Boolean = when {
     Wallpapers.selectedId == Wallpapers.LIVE -> Wallpapers.screensaver == ScreensaverMode.Aerial && AerialFormats.screensaverCarriesWallpaper(context)
     Wallpapers.isVideo() -> Wallpapers.screensaver == ScreensaverMode.Videos && localSaverCarriesWallpaper(
         Wallpapers.selectedId,
-        Wallpapers.items.filter { it.kind == WallpaperKind.Video }.map { it.id.removePrefix(Wallpapers.VIDEO_PREFIX) },
+        Wallpapers.items.filter { it.kind == WallpaperKind.Video || it.kind == WallpaperKind.Curated }.map { Wallpapers.filmIdOf(it.id) },
         LocalSaverSelection.single(context, true), LocalSaverSelection.selected(context, true),
     )
     else -> false

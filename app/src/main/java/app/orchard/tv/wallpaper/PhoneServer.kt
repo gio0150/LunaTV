@@ -2,6 +2,7 @@ package app.orchard.tv.wallpaper
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -48,8 +49,11 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import app.orchard.tv.update.PhoneUpdate
 import app.orchard.tv.remote.RemoteController
+import app.orchard.tv.record.RecordingManager
+import app.orchard.tv.record.ScreenshotManager
 import app.orchard.tv.ui.home.twelveHour
 import java.io.File
+import java.io.FileInputStream
 import java.net.Inet4Address
 import java.net.NetworkInterface
 import java.security.SecureRandom
@@ -102,8 +106,10 @@ class PhoneServer private constructor(private val context: Context, private val 
                 path == "/api/feedback" || path.startsWith("/api/feedback/") ->
                     text(Response.Status.GONE, "Feedback has moved to GitHub Issues").apply { closeConnection(true) }
 
-                path.startsWith("/icons/") && path.removePrefix("/icons/").matches(Regex("[a-z-]+\\.svg")) -> {
-                    bytesResponse("image/svg+xml", context.assets.open("web" + path).use { it.readBytes() }).apply { addHeader("Cache-Control", "max-age=86400") }
+                path.startsWith("/icons/") && path.removePrefix("/icons/").matches(Regex("[a-z0-9-]+\\.(svg|png)")) -> {
+                    val icon = path.removePrefix("/icons/")
+                    val mime = if (icon.endsWith(".png")) "image/png" else "image/svg+xml"
+                    bytesResponse(mime, context.assets.open("web" + path).use { it.readBytes() }).apply { addHeader("Cache-Control", "max-age=86400") }
                 }
                 session.method == Method.GET && path == "/api/halo/home-preview.jpg" -> {
                     val desktop = runBlocking { PhoneHomePreview.capture() }
@@ -133,6 +139,28 @@ class PhoneServer private constructor(private val context: Context, private val 
                 }
                 session.method == Method.POST && path == "/api/halo/settings" -> haloSetting(form(session))
                 session.method == Method.POST && path == "/api/halo/remote/command" -> remoteCommand(form(session))
+                session.method == Method.GET && path == "/api/halo/recording/status" -> json(RecordingManager.status(context).put("ok", true))
+                session.method == Method.POST && path == "/api/halo/recording/start" -> {
+                    val requested = form(session)["profile"] ?: session.parameters["profile"]?.firstOrNull()
+                    json(RecordingManager.requestStart(context, requested))
+                }
+                session.method == Method.POST && path == "/api/halo/recording/stop" -> json(RecordingManager.requestStop(context))
+                session.method == Method.POST && path == "/api/halo/recording/cancel" -> json(RecordingManager.cancelConsent(context))
+                session.method == Method.GET && path == "/api/halo/recording/file" -> recordingFile(session, inline = session.parameters["inline"]?.firstOrNull() == "1")
+                session.method == Method.POST && path == "/api/halo/recording/delete" -> {
+                    val id = form(session)["id"].orEmpty()
+                    val removed = RecordingManager.safeFile(context, id)?.delete() == true
+                    json(RecordingManager.status(context).put("ok", removed).put("removed", removed))
+                }
+                session.method == Method.GET && path == "/api/halo/screenshot/status" -> json(ScreenshotManager.status(context).put("ok", true))
+                session.method == Method.POST && path == "/api/halo/screenshot/start" -> json(ScreenshotManager.requestStart(context))
+                session.method == Method.POST && path == "/api/halo/screenshot/cancel" -> json(ScreenshotManager.cancelConsent(context))
+                session.method == Method.GET && path == "/api/halo/screenshot/file" -> screenshotFile(session)
+                session.method == Method.POST && path == "/api/halo/screenshot/delete" -> {
+                    val id = form(session)["id"].orEmpty()
+                    val removed = ScreenshotManager.safeFile(context, id)?.delete() == true
+                    json(ScreenshotManager.status(context).put("ok", removed).put("removed", removed))
+                }
                 session.method == Method.GET && path == "/api/halo/videos" -> json(JSONObject().put("items", JSONArray().apply {
                     Aerials.all(context).forEach { put(JSONObject().put("id", it.id).put("label", it.label).put("category", it.category).put("preview", it.preview).put("url", it.url)) }
                 }))
@@ -338,6 +366,7 @@ class PhoneServer private constructor(private val context: Context, private val 
 
     private fun page(): String = context.assets.open("web/index.html").bufferedReader().use { it.readText() }
         .replace("{{DEVICE}}", Build.MODEL.replace("_", " "))
+        .replace("{{SYSTEM_LANG}}", java.util.Locale.getDefault().toLanguageTag())
 
     private fun state(): JSONObject {
         val list = JSONArray()
@@ -748,6 +777,83 @@ class PhoneServer private constructor(private val context: Context, private val 
         val value = f["value"].orEmpty()
         val (saved, message) = RemoteController.command(context, cmd, value)
         return json(state().put("saved", saved).put("remoteMessage", message))
+    }
+
+    private fun recordingFile(session: IHTTPSession, inline: Boolean): Response {
+        val id = session.parameters["id"]?.firstOrNull().orEmpty()
+        val file = RecordingManager.safeFile(context, id) ?: return text(Response.Status.NOT_FOUND, "recording not found")
+        val size = file.length()
+        val disposition = if (inline) "inline" else "attachment"
+        val range = session.headers["range"]?.trim().orEmpty()
+        if (range.startsWith("bytes=")) {
+            val spec = range.removePrefix("bytes=").substringBefore(',').trim()
+            val left = spec.substringBefore('-').trim()
+            val right = spec.substringAfter('-', "").trim()
+            val startValue: Long
+            val endValue: Long
+            if (left.isEmpty()) {
+                val suffix = right.toLongOrNull()
+                if (suffix == null || suffix <= 0) return rangeError(size)
+                startValue = maxOf(0, size - suffix)
+                endValue = size - 1
+            } else {
+                startValue = left.toLongOrNull() ?: return rangeError(size)
+                endValue = if (right.isEmpty()) size - 1 else right.toLongOrNull() ?: return rangeError(size)
+            }
+            if (size <= 0 || startValue < 0 || startValue >= size || endValue < startValue) return rangeError(size)
+            val end = minOf(endValue, size - 1)
+            val length = end - startValue + 1
+            val stream = FileInputStream(file).apply { channel.position(startValue) }
+            return newFixedLengthResponse(Response.Status.PARTIAL_CONTENT, "video/mp4", stream, length).apply {
+                addHeader("Content-Disposition", "$disposition; filename=\"${file.name}\"")
+                addHeader("Accept-Ranges", "bytes")
+                addHeader("Content-Range", "bytes $startValue-$end/$size")
+                addHeader("Cache-Control", "no-store")
+            }
+        }
+        return newFixedLengthResponse(Response.Status.OK, "video/mp4", FileInputStream(file), size).apply {
+            addHeader("Content-Disposition", "$disposition; filename=\"${file.name}\"")
+            addHeader("Accept-Ranges", "bytes")
+            addHeader("Cache-Control", "no-store")
+        }
+    }
+
+    private fun rangeError(size: Long): Response =
+        newFixedLengthResponse(Response.Status.RANGE_NOT_SATISFIABLE, "text/plain", "range not satisfiable").apply {
+            addHeader("Content-Range", "bytes */$size")
+        }
+
+    private fun screenshotFile(session: IHTTPSession): Response {
+        val id = session.parameters["id"]?.firstOrNull().orEmpty()
+        val file = ScreenshotManager.safeFile(context, id) ?: return text(Response.Status.NOT_FOUND, "screenshot not found")
+        if (session.parameters["thumb"]?.firstOrNull() == "1") {
+            val bytes = runCatching { screenshotThumb(file) }.getOrNull() ?: return text(Response.Status.NOT_FOUND, "thumbnail unavailable")
+            return newFixedLengthResponse(Response.Status.OK, "image/jpeg", ByteArrayInputStream(bytes), bytes.size.toLong()).apply {
+                addHeader("Cache-Control", "no-store")
+            }
+        }
+        val inline = session.parameters["inline"]?.firstOrNull() == "1"
+        val disposition = if (inline) "inline" else "attachment"
+        return newFixedLengthResponse(Response.Status.OK, "image/png", FileInputStream(file), file.length()).apply {
+            addHeader("Content-Disposition", "$disposition; filename=\"${file.name}\"")
+            addHeader("Cache-Control", "no-store")
+        }
+    }
+
+    private fun screenshotThumb(file: File): ByteArray {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(file.absolutePath, bounds)
+        var sample = 1
+        while (bounds.outWidth > 0 && bounds.outWidth / sample > 720) sample *= 2
+        val bitmap = BitmapFactory.decodeFile(file.absolutePath, BitmapFactory.Options().apply { inSampleSize = sample })
+            ?: throw IllegalStateException("decode failed")
+        val scaled = if (bitmap.width > 720) Bitmap.createScaledBitmap(bitmap, 720, bitmap.height * 720 / bitmap.width, true) else bitmap
+        return try {
+            ByteArrayOutputStream().also { out -> scaled.compress(Bitmap.CompressFormat.JPEG, 82, out) }.toByteArray()
+        } finally {
+            if (scaled !== bitmap) scaled.recycle()
+            bitmap.recycle()
+        }
     }
 
     private fun haloState(): JSONObject = JSONObject()

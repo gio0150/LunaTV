@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_clean_protected">正在播放音頻或存在需要保護的網路連接，已跳過清理。</string>
+    <string name="home_clean_failed">系統未允許此次後臺清理，請稍後重試。</string>
+    <string name="home_clean_busy">正在清理，請稍候。</string>
+    <string name="home_clean_limited">已向 %1$d 個應用請求清理；系統隱藏後臺列表，可用記憶體變化 %2$s MB。</string>
+</resources>

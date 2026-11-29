@@ -33,6 +33,7 @@ android {
         buildConfigField("boolean", "HALO_IS_BRIDGE", (!haloIndependent).toString())
         buildConfigField("boolean", "LUNA_BRAND", lunaBrand.toString())
         buildConfigField("String", "UPDATE_REPO", "\"$updateRepo\"")
+        buildConfigField("String", "CURATED_MANIFEST", "\"" + ((findProperty("curatedManifest") as String?) ?: "https://r2tv.820150.xyz/library.json") + "\"")
         buildConfigField("String", "HALO_CERT", "\"" + (if (lunaBrand) lunaCert else if (haloIndependent) "ed28a19770dac5f926e7adf27224f05dd07d1a6dd54af89fc663bbcf102c41dd" else "3ba29454f5977999ccf76bd129b1087d3eea25c2f0a8370441d4fab1ccaa9198") + "\"")
         buildConfigField("String", "HALO_NEW_CERT", "\"" + (if (lunaBrand) lunaCert else "ed28a19770dac5f926e7adf27224f05dd07d1a6dd54af89fc663bbcf102c41dd") + "\"")
         buildConfigField("String", "HALO_TARGET_PACKAGE", "\"app.halotv.launcher\"")

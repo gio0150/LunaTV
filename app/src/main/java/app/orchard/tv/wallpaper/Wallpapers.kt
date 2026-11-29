@@ -47,7 +47,7 @@ internal fun uploadSampleSize(width: Int, height: Int): Int {
     return sample
 }
 
-enum class WallpaperKind { Daily, Builtin, Photo, Auto, Live, Video, Source }
+enum class WallpaperKind { Daily, Builtin, Photo, Auto, Live, Video, Curated, Source }
 
 data class Wallpaper(
     val id: String,
@@ -99,6 +99,7 @@ object Wallpapers {
     const val LIVE = "aerial:live"
     const val VIDEOS = "videos:mine"
     const val VIDEO_PREFIX = "video:"
+    const val CURATED_PREFIX = "curated:"
     const val SOURCE_PREFIX = "source:"
     /** The picture under a TV input's, for the glass and while the input has nothing to show. */
     private const val SOURCE_PICTURE = "hills_night"
@@ -160,11 +161,18 @@ object Wallpapers {
     /** A wallpaper that moves behind Home (aerial films, the owner's videos), with a frame as its picture. */
     fun moves(id: String = selectedId) = id == LIVE || isVideo(id)
 
-    /** The owner's videos, all in turn or one of them. */
-    fun isVideo(id: String = selectedId) = id == VIDEOS || id.startsWith(VIDEO_PREFIX)
+    /** The owner's videos, all in turn or one of them; and the curated film downloaded from R2. */
+    fun isVideo(id: String = selectedId) = id == VIDEOS || id.startsWith(VIDEO_PREFIX) || id.startsWith(CURATED_PREFIX)
 
-    /** The films [id] plays behind Home: all the owner's videos, or the one chosen. Call off the main thread. */
+    /** The film id behind a video or curated wallpaper id. */
+    fun filmIdOf(id: String): String =
+        if (id.startsWith(CURATED_PREFIX)) id.removePrefix(CURATED_PREFIX) else id.removePrefix(VIDEO_PREFIX)
+
+    /** The films [id] plays behind Home: all the owner's videos, the one chosen, or a curated film. */
     fun videoFilms(id: String = selectedId): List<ScreensaverVideo> {
+        if (id.startsWith(CURATED_PREFIX)) {
+            return ScreensaverVideos.curated(app).filter { it.id == id.removePrefix(CURATED_PREFIX) }
+        }
         val all = ScreensaverVideos.all(app)
         return if (id.startsWith(VIDEO_PREFIX)) all.filter { it.id == id.removePrefix(VIDEO_PREFIX) } else all
     }
@@ -172,6 +180,7 @@ object Wallpapers {
     /** Whether the frame the videos last stopped on is one of [id]'s films. */
     private fun videoFrameIsOf(id: String): Boolean {
         if (!videoFrame.exists()) return false
+        if (id.startsWith(CURATED_PREFIX)) return prefs.getString("video_film", null) == id.removePrefix(CURATED_PREFIX)
         if (!id.startsWith(VIDEO_PREFIX)) return true
         return prefs.getString("video_film", null) == id.removePrefix(VIDEO_PREFIX)
     }
@@ -429,6 +438,7 @@ object Wallpapers {
         WallpaperKind.Live -> liveFrame.takeIf { it.exists() }?.let { Images.decodeCover(it, w, h) }
             ?: Gradients.render(Gradients.presets.first(), w, h)
         WallpaperKind.Video -> videoPicture(wp.id, w, h) ?: Gradients.render(Gradients.presets.first(), w, h)
+        WallpaperKind.Curated -> videoPicture(wp.id, w, h) ?: Gradients.render(Gradients.presets.first(), w, h)
         WallpaperKind.Source -> Gradients.byKey(SOURCE_PICTURE)?.let { Gradients.render(it, w, h) }
     }
 
@@ -502,6 +512,7 @@ object Wallpapers {
             WallpaperKind.Live -> aerialPreview?.second ?: picture(wp, 384, 216)
             // Not kept while no frame of the film can be had: the next look tries again (issue #1158).
             WallpaperKind.Video -> videoPicture(id, 384, 216) ?: return Gradients.render(Gradients.presets.first(), 384, 216)
+            WallpaperKind.Curated -> videoPicture(id, 384, 216) ?: return Gradients.render(Gradients.presets.first(), 384, 216)
             else -> picture(wp, 384, 216)
         }
         if (b != null) synchronized(thumbs) { if (version == pictureVersion) thumbs.put(id, b) }
@@ -544,7 +555,7 @@ object Wallpapers {
                 // screen, where the shading is darkest, and would read as a grey slab.
                 val frost = picture?.let(Images::frost)
                 // A film's picture is its frame as it was, as the film is not shaded (HomeBackground).
-                if (wp?.kind == WallpaperKind.Live || wp?.kind == WallpaperKind.Video) picture to frost
+                if (wp?.kind == WallpaperKind.Live || wp?.kind == WallpaperKind.Video || wp?.kind == WallpaperKind.Curated) picture to frost
                 else picture?.let(Images::shadeForHome) to frost
             }
             if (generation != selectionGeneration || id != selectedId || pictureRevision != pictureVersion) return@launch
@@ -578,10 +589,12 @@ object Wallpapers {
             WallpaperKind.Live -> liveFrame.lastModified()
             WallpaperKind.Video -> if (videoFrameIsOf(wp.id)) videoFrame.lastModified()
                 else videoFilms(wp.id).firstOrNull()?.let { posterOf(it).lastModified() } ?: 0L
+            WallpaperKind.Curated -> if (videoFrameIsOf(wp.id)) videoFrame.lastModified()
+                else videoFilms(wp.id).firstOrNull()?.let { posterOf(it).lastModified() } ?: 0L
             else -> 0L
         }
         // "clear": a film's picture baked unshaded, not one kept from when it was shaded.
-        val film = if (wp.kind == WallpaperKind.Live || wp.kind == WallpaperKind.Video) "|clear" else ""
+        val film = if (wp.kind == WallpaperKind.Live || wp.kind == WallpaperKind.Video || wp.kind == WallpaperKind.Curated) "|clear" else ""
         return "${wp.id}|$stamp|${screenW}x$screenH|${BuildConfig.VERSION_CODE}$film"
     }
 
@@ -852,7 +865,7 @@ object Wallpapers {
 
     fun videoSpot(): Pair<String, Long>? {
         leftVideoHere?.let { (film, at) ->
-            if (selectedId == VIDEOS || selectedId == VIDEO_PREFIX + film) return film to at
+            if (selectedId == VIDEOS || selectedId == VIDEO_PREFIX + film || selectedId == CURATED_PREFIX + film) return film to at
         }
         val film = prefs.getString("video_film", null)?.takeIf { it.isNotEmpty() } ?: return null
         return film to prefs.getLong("video_at", 0L)
@@ -871,6 +884,20 @@ object Wallpapers {
         return removed
     }
 
+    /** Removing a downloaded curated film keeps the R2 manifest untouched; it can be downloaded again. */
+    fun deleteCurated(id: String): Boolean {
+        val wallpaper = CURATED_PREFIX + id
+        if (items.none { it.id == wallpaper }) return false
+        if (selectedId == wallpaper) {
+            val fallback = if (items.any { it.kind == WallpaperKind.Video && it.id != VIDEOS }) VIDEOS
+                else if (items.any { it.id == VIDEOS }) VIDEOS else AUTO
+            if (!setSelection(fallback, beforeDeletion = true)) return false
+        }
+        val removed = ScreensaverVideos.delete(app, id)
+        videosChanged()
+        return removed
+    }
+
     fun videosChanged() {
         synchronized(thumbs) { thumbs.snapshot().keys.filter { isVideo(it) }.forEach(thumbs::remove) }
         rebuildList()
@@ -883,10 +910,10 @@ object Wallpapers {
 
     private fun discardMissingVideoFrame() {
         leftVideoHere?.let { (id, _) ->
-            if (items.none { it.id == VIDEO_PREFIX + id }) leftVideoHere = null
+            if (items.none { it.id == VIDEO_PREFIX + id || it.id == CURATED_PREFIX + id }) leftVideoHere = null
         }
         val spot = prefs.getString("video_film", null) ?: return
-        if (items.none { it.id == VIDEO_PREFIX + spot }) {
+        if (items.none { it.id == VIDEO_PREFIX + spot || it.id == CURATED_PREFIX + spot }) {
             videoFrame.delete()
             prefs.edit { remove("video_film").remove("video_at") }
         }
@@ -1058,8 +1085,12 @@ object Wallpapers {
         val videos = if (films.isEmpty()) emptyList() else
             listOf(Wallpaper(VIDEOS, WallpaperKind.Video, if (zh) "我的视频 · 轮播" else "My Videos, In Turn")) +
                 films.map { Wallpaper(VIDEO_PREFIX + it.id, WallpaperKind.Video, it.name.substringBeforeLast('.').ifBlank { it.name }) }
+        // Downloaded curated films stay out of "My videos"; the R2 picker is their home.
+        val curated = ScreensaverVideos.curated(app).map {
+            Wallpaper(CURATED_PREFIX + it.id, WallpaperKind.Curated, it.name, it.credit)
+        }
         val inputs = sources.map { (id, name) -> Wallpaper(SOURCE_PREFIX + id, WallpaperKind.Source, name) }
-        items = listOf(live) + videos + daily + builtins + photos + auto + inputs
+        items = listOf(live) + videos + curated + daily + builtins + photos + auto + inputs
     }
 
     // ---- daily photos ----
@@ -1226,7 +1257,9 @@ object Wallpapers {
 
     internal fun finishBingRequest(request: OnlineWallpaperRequests.Ticket) = bingRequests.finish(request)
     internal fun contentRevision(id: String = selectedId): Long =
-        if (id == BING_ROTATION) prefs.getLong("online_bing_revision", 0) else 0
+        if (id == BING_ROTATION) prefs.getLong("online_bing_revision", 0)
+        else if (id.startsWith(CURATED_PREFIX)) videoFilms(id).firstOrNull()?.file?.lastModified() ?: 0
+        else 0
 
     /** Replaces only our dedicated rotation file, leaving every user-uploaded photo untouched. */
     internal suspend fun storeBingRotation(bytes: ByteArray, credit: String, request: OnlineWallpaperRequests.Ticket, expectedGeneration: Int): Boolean =

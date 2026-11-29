@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="halo_feedback_entry">公告與反饋</string>
+    <string name="halo_feedback_notices">查看公告</string>
+    <string name="halo_feedback_back">返回</string>
+    <string name="halo_feedback_github_scan">掃碼到 GitHub 反饋</string>
+    <string name="halo_feedback_github_hint">請附上電視型號、Android 版本、Luna TV 版本和安裝類型，並說明怎樣復現。</string>
+    <string name="halo_feedback_public_hint">GitHub 問題是公開的。提交截圖或日志前，請檢查並遮掉個人資訊。</string>
+    <string name="halo_feedback_diagnostics_scan">手機與電視同網，掃碼可自動帶上診斷摘要</string>
+</resources>

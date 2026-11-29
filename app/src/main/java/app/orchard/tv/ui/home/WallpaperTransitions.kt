@@ -13,7 +13,7 @@ internal fun saverRetainsWallpaper(mode: ScreensaverMode): Boolean = when (mode)
 internal fun localSaverCarriesWallpaper(wallpaper: String, videos: List<String>, single: Boolean, selected: String?): Boolean {
     if (videos.isEmpty()) return false
     val all = wallpaper == Wallpapers.VIDEOS
-    val id = wallpaper.removePrefix(Wallpapers.VIDEO_PREFIX)
+    val id = Wallpapers.filmIdOf(wallpaper)
     if (!all && id !in videos) return false
     if (!single) return all || videos.size == 1
     // A missing selected saver falls back in the saver's own order. Only a sole item is unambiguous.

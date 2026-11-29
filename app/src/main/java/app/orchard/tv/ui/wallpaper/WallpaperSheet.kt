@@ -62,6 +62,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -92,6 +93,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.viewinterop.AndroidView
 import app.orchard.tv.wallpaper.LocalSaverSelection
 import app.orchard.tv.wallpaper.ScreensaverVideos
+import app.orchard.tv.wallpaper.ScreensaverVideo
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowCompat
@@ -109,6 +111,7 @@ import app.orchard.tv.island.IslandPreferences
 import app.orchard.tv.island.IslandSettings
 import app.orchard.tv.live.LiveSourcesSettings
 import app.orchard.tv.settings.AerialSettings
+import app.orchard.tv.settings.AppLanguage
 import app.orchard.tv.settings.ClockHours
 import app.orchard.tv.settings.Restricted
 import app.orchard.tv.settings.RestrictedKind
@@ -139,6 +142,10 @@ import app.orchard.tv.wallpaper.WallpaperKind
 import app.orchard.tv.wallpaper.Wallpapers
 import app.orchard.tv.wallpaper.OnlineRotation
 import app.orchard.tv.wallpaper.BingRotationStatus
+import app.orchard.tv.wallpaper.CuratedCategory
+import app.orchard.tv.wallpaper.CuratedLibrary
+import app.orchard.tv.wallpaper.CuratedLoad
+import app.orchard.tv.wallpaper.CuratedWallpaper
 import app.orchard.tv.ui.home.customKidsTime
 import app.orchard.tv.weather.Weather
 import kotlinx.coroutines.Dispatchers
@@ -339,6 +346,30 @@ internal fun WallpaperSheet(
                         }
                         if (wallpaperCategory != 2) Spacer(Modifier.height(24.dp))
                     } else {
+                    if (settingsCategory == 11) {
+                    Group { note ->
+                        Choices(
+                            R.string.halo_language,
+                            stringResource(R.string.halo_language_hint),
+                            note,
+                            listOf(
+                                AppLanguage.SYSTEM to stringResource(R.string.halo_language_system),
+                                "zh-CN" to "中文",
+                                "zh-TW" to "繁體中文",
+                                "en" to "English",
+                                "ru" to "Русский",
+                                "uk" to "Українська",
+                                "kk" to "Қазақша",
+                            ),
+                            AppLanguage.selected(context),
+                            { tag ->
+                                AppLanguage.choose(context, tag)
+                                (context as? Activity)?.recreate()
+                            },
+                            first = true,
+                        )
+                    }
+                    }
                     if (settingsCategory == 6) {
                     Group { note ->
                         Choices(R.string.st_effects, stringResource(R.string.st_effects_hint), note,
@@ -756,14 +787,15 @@ internal fun WallpaperCategorySidebar(selected: Int, interactive: Boolean, initi
 }
 
 @Composable
-private fun WallpaperSourceCard(title: String, subtitle: String, imageId: String?, online: Boolean, onClick: () -> Unit) {
+private fun WallpaperSourceCard(title: String, subtitle: String, imageId: String?, online: Boolean, accent: Color? = null, downFocusRequester: FocusRequester? = null, onClick: () -> Unit) {
     val thumbnail by produceState<ImageBitmap?>(initialValue = null, imageId) {
         value = imageId?.let { id -> withContext(Dispatchers.IO) { Wallpapers.thumbnail(id)?.asImageBitmap() } }
     }
-    Pressable(onClick = onClick, focusedScale = 1.015f, modifier = Modifier.fillMaxWidth()) { state ->
+    Pressable(onClick = onClick, focusedScale = 1.015f,
+        modifier = Modifier.fillMaxWidth().focusProperties { if (downFocusRequester != null) down = downFocusRequester }) { state ->
         val shape = RoundedCornerShape(16.dp)
         Box(Modifier.fillMaxWidth().height(114.dp).clip(shape)
-            .background(if (online) Color(0xFF344E80) else Color(0xFF315B54))
+            .background(accent ?: if (online) Color(0xFF344E80) else Color(0xFF315B54))
             .then(if (state.focused) Modifier.border(2.dp, Color.White, shape) else Modifier.border(1.dp, Color.White.copy(alpha = 0.18f), shape))) {
             thumbnail?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
             Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Color(0xD9102039), Color(0x40102039)))))
@@ -786,15 +818,16 @@ internal fun SettingsSidebar(selected: Int, recent: Int, remoteFirstFocus: Focus
     val labels = listOf(R.string.halo_cat_appearance, R.string.halo_cat_apps, R.string.settings_category_clock,
         R.string.home_wallpaper_screensaver, R.string.halo_cat_remote, R.string.halo_cat_family,
         R.string.halo_cat_performance, R.string.halo_cat_cast, R.string.luna_live_sources_tab,
-        R.string.halo_cat_about, R.string.island_title)
-    val glyphs = listOf(Glyph.Home, Glyph.Folder, Glyph.Calendar, Glyph.Photo, Glyph.Switches, Glyph.Kids, Glyph.Performance, Glyph.Cast, Glyph.Play, Glyph.Info, Glyph.Switches)
+        R.string.halo_cat_about, R.string.island_title, R.string.halo_cat_language)
+    val glyphs = listOf(Glyph.Home, Glyph.Folder, Glyph.Calendar, Glyph.Photo, Glyph.Switches, Glyph.Kids, Glyph.Performance, Glyph.Cast, Glyph.Play, Glyph.Info, Glyph.Switches, Glyph.Globe)
     // A category changes only on an explicit click/OK. Focus alone must not change it: when a
     // live-source row is removed after an update or delete, Compose restores focus to a nearby
     // sidebar row, and treating that as a selection sent the tab back to another settings page.
     Column(Modifier.width(200.dp).fillMaxHeight()
-        .clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = 0.06f)).padding(8.dp)) {
+        .clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = 0.06f)).padding(8.dp)
+        .verticalScroll(rememberScrollState())) {
         // Keep category IDs stable for the saved recent entry.
-        listOf(0, 1, 2, 4, 5, 6, 7, 8, 9, 10).forEach { index ->
+        listOf(0, 1, 2, 4, 5, 6, 7, 8, 9, 11, 10).forEach { index ->
             val title = labels[index]
             Pressable(
                 onClick = { onSelect(index) }, focusedScale = 1f,
@@ -806,13 +839,13 @@ internal fun SettingsSidebar(selected: Int, recent: Int, remoteFirstFocus: Focus
             ) { state ->
                 val bg = when { state.focused -> Palette.Focus; selected == index -> Color.White.copy(alpha = 0.18f); else -> Color.Transparent }
                 val fg = if (state.focused) Palette.OnFocus else Palette.Label
-                Row(Modifier.fillMaxWidth().height(40.dp).clip(RoundedCornerShape(12.dp)).background(bg).padding(horizontal = 10.dp),
+                Row(Modifier.fillMaxWidth().height(36.dp).clip(RoundedCornerShape(12.dp)).background(bg).padding(horizontal = 10.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     GlyphIcon(glyphs[index], fg, 18.dp)
                     BasicText(stringResource(title), style = Type.Caption.copy(color = fg), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
-            Spacer(Modifier.height(3.dp))
+            Spacer(Modifier.height(2.dp))
         }
 
     }
@@ -898,8 +931,11 @@ private fun WallpaperRows(
     val selected = Wallpapers.selectedId
     var preview by remember { mutableStateOf<Wallpaper?>(null) }
     var aerialLibrary by remember { mutableStateOf(false) }
+    var curatedLibrary by remember { mutableStateOf(false) }
     var bingLibrary by remember { mutableStateOf(false) }
     var showLocal by remember(videosOnly, sourcesOnly, initiallyShowLocal) { mutableStateOf(initiallyShowLocal) }
+    val localGridIntoView = remember { BringIntoViewRequester() }
+    val localFirst = remember { FocusRequester() }
     val first = remember { FocusRequester() }
     val dailyTitle = stringResource(R.string.wp_daily_latest)
     val rotateTitle = stringResource(R.string.wp_photos_rotate)
@@ -912,6 +948,9 @@ if (sourcesOnly) {
                 val videos = items.filter { it.kind == WallpaperKind.Video && it.id != Wallpapers.VIDEOS }
                 if (videos.size > 1 || selected == Wallpapers.VIDEOS) add(Wallpaper(Wallpapers.VIDEOS, WallpaperKind.Video, videosTitle))
                 addAll(videos)
+                // Downloaded curated films live in this local section too; the curated picker
+                // has a separate "Downloaded" page for managing them.
+                addAll(items.filter { it.kind == WallpaperKind.Curated })
             } else {
                 val photos = items.filter { it.kind == WallpaperKind.Photo && it.id != Wallpapers.BING_ROTATION }
                 if (photos.size > 1) add(Wallpaper(Wallpapers.ROTATE_PHOTOS, WallpaperKind.Photo, rotateTitle))
@@ -919,6 +958,16 @@ if (sourcesOnly) {
                 addAll(items.filter { it.kind == WallpaperKind.Builtin && it.id == selected })
                 addAll(items.filter { it.kind == WallpaperKind.Auto })
             }
+        }
+    }
+    // Opening the local videos expands a grid that starts below the sheet's fold. Without bringing
+    // it into view first, the first Left/Right focus move asks the outer sheet to reveal a card that
+    // is only half on screen and the whole page jumps up or down. Pin the grid first so horizontal
+    // browsing stays put.
+    LaunchedEffect(showLocal) {
+        if (showLocal && list.isNotEmpty()) {
+            withFrameNanos { }
+            runCatching { localGridIntoView.bringIntoView() }
         }
     }
     val takeInitialFocus = initialFocus && sourcesOnly && list.isNotEmpty()
@@ -931,7 +980,6 @@ if (sourcesOnly) {
     var note by remember { mutableStateOf<String?>(null) }
     // Bound the grid inside the settings scroll container so off-screen thumbnails stay lazy.
     // Padding leaves room for the 8% focus scale on every edge.
-    val gridRows = ((list.size + 2) / 3).coerceIn(1, 3)
     if (!sourcesOnly) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().padding(3.dp)) {
             WallpaperSourceCard(
@@ -941,11 +989,20 @@ if (sourcesOnly) {
                 online = true,
                 onClick = { if (videosOnly) aerialLibrary = true else bingLibrary = true },
             )
+            if (videosOnly) WallpaperSourceCard(
+                title = stringResource(R.string.curated_wallpapers),
+                subtitle = stringResource(R.string.curated_wallpapers_note),
+                imageId = Wallpapers.LIVE,
+                online = true,
+                accent = Color(0xFF57477A),
+                onClick = { curatedLibrary = true },
+            )
             WallpaperSourceCard(
                 title = stringResource(if (videosOnly) R.string.wallpaper_local_video else R.string.wallpaper_local_photo),
                 subtitle = stringResource(if (videosOnly) R.string.halo_source_local_video_note else R.string.halo_source_local_photo_note),
                 imageId = list.firstOrNull()?.id,
                 online = false,
+                downFocusRequester = if (videosOnly && !sourcesOnly && showLocal) localFirst else null,
                 onClick = { showLocal = !showLocal },
             )
         }
@@ -957,18 +1014,29 @@ if (sourcesOnly) {
             style = Type.Caption.copy(color = Palette.SecondaryLabel))
     }
 
-    if (list.isNotEmpty()) LazyVerticalGrid(
-        columns = GridCells.Fixed(3),
-        modifier = Modifier.fillMaxWidth().height((gridRows * 128 + 16).dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    if (list.isNotEmpty()) Column(
+        modifier = Modifier.fillMaxWidth().bringIntoViewRequester(localGridIntoView)
+            .padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
-        contentPadding = PaddingValues(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
     ) {
-        items(list, key = { it.id }) { wp ->
-            val hint = wallpaperNote(wp)
-            WallpaperCard(wp, if (takeInitialFocus && wp === list.first()) first else null,
-                onFocused = { note = hint }, onClick = { if (wp.kind == WallpaperKind.Live) aerialLibrary = true else Wallpapers.select(wp.id) },
-                onLongClick = { if (wp.kind == WallpaperKind.Live) aerialLibrary = true else preview = wp })
+        // A LazyVerticalGrid here is a second vertical scroller nested inside the sheet. When a card
+        // gains focus its lazy-grid responder asks to scroll itself, the sheet receives a request in
+        // the grid's coordinate space and jumps to the top or bottom. Lay the cards out directly and
+        // let the sheet's single scroll container own every scroll.
+        list.chunked(3).forEach { row ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                row.forEach { wp ->
+                    val hint = wallpaperNote(wp)
+                    val cardFocus = when {
+                        takeInitialFocus && wp === list.first() -> first
+                        videosOnly && !sourcesOnly && wp === list.firstOrNull() -> localFirst
+                        else -> null
+                    }
+                    WallpaperCard(wp, cardFocus,
+                        onFocused = { note = hint }, onClick = { if (wp.kind == WallpaperKind.Live) aerialLibrary = true else Wallpapers.select(wp.id) },
+                        onLongClick = { if (wp.kind == WallpaperKind.Live) aerialLibrary = true else preview = wp })
+                }
+            }
         }
     }
     }
@@ -976,10 +1044,316 @@ if (sourcesOnly) {
         if (bingLibrary) BingLibrary { bingLibrary = false }
         preview?.let { WallpaperPreview(it) { preview = null } }
         if (videosOnly && !sourcesOnly && aerialLibrary) AerialLibrary { aerialLibrary = false }
+        if (videosOnly && !sourcesOnly && curatedLibrary) CuratedLibraryDialog { curatedLibrary = false }
     }
     Box(Modifier.height(42.dp).padding(start = 4.dp, top = 8.dp)) {
         BasicText(listOfNotNull(note, stringResource(R.string.wallpaper_hold_manage)).joinToString("  ·  "),
             style = Type.Caption.copy(color = Palette.TertiaryLabel), maxLines = 2, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+private const val CURATED_DOWNLOADED_KEY = "__downloaded"
+
+/** Browse LunaTV's curated R2 library, and manage the films already downloaded on this TV. */
+@Composable
+private fun CuratedLibraryDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var load by remember { mutableStateOf<CuratedLoad?>(null) }
+    var loading by remember { mutableStateOf(true) }
+    var retry by remember { mutableIntStateOf(0) }
+    var categoryKey by remember { mutableStateOf<String?>(null) }
+    var chosen by remember { mutableStateOf<CuratedWallpaper?>(null) }
+    var selectedDownload by remember { mutableStateOf<ScreensaverVideo?>(null) }
+    var downloadsVersion by remember { mutableIntStateOf(0) }
+    var installing by remember { mutableStateOf(false) }
+    var progress by remember { mutableIntStateOf(0) }
+    var applyFailed by remember { mutableStateOf(false) }
+    val applyFocus = remember { FocusRequester() }
+    val gridState = rememberLazyGridState()
+    val manifest = load?.manifest
+    val downloads by produceState<List<ScreensaverVideo>>(emptyList(), downloadsVersion) {
+        value = withContext(Dispatchers.IO) { ScreensaverVideos.curated(context) }
+    }
+    val downloadedLabel = stringResource(R.string.curated_downloaded)
+    val categories = remember(manifest, downloadedLabel) {
+        val declared = manifest?.categories?.takeIf { it.isNotEmpty() }
+            ?: manifest?.items?.map { it.category }?.distinctBy { it.key }.orEmpty()
+        listOf(CuratedCategory(CURATED_DOWNLOADED_KEY, downloadedLabel)) + declared
+    }
+    val currentCategory = categories.firstOrNull { it.key == categoryKey } ?: categories.firstOrNull()
+    val showingDownloads = currentCategory?.key == CURATED_DOWNLOADED_KEY
+    val rackItems = remember(manifest, currentCategory?.key) {
+        if (currentCategory?.key == CURATED_DOWNLOADED_KEY) emptyList()
+        else manifest?.items?.filter { it.category.key == currentCategory?.key }.orEmpty()
+    }
+
+    BackHandler(onBack = onDismiss)
+    LaunchedEffect(retry) {
+        loading = true
+        load = CuratedLibrary.load(context, force = retry > 0)
+        loading = false
+        chosen = null
+        selectedDownload = null
+    }
+    LaunchedEffect(currentCategory?.key) {
+        runCatching { gridState.scrollToItem(0) }
+    }
+    LaunchedEffect(chosen?.id, selectedDownload?.id) {
+        if (chosen != null || selectedDownload != null) { withFrameNanos { }; runCatching { applyFocus.requestFocus() } }
+    }
+
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        GalleryImmersive()
+        Column(Modifier.fillMaxSize().settingsFrost(24.dp).padding(horizontal = 26.dp, vertical = 22.dp)) {
+            LibraryHeader(R.string.curated_wallpapers, R.string.curated_wallpapers_note, onDismiss)
+            Spacer(Modifier.height(14.dp))
+            when {
+                loading -> BasicText(stringResource(R.string.curated_loading), style = Type.Body.copy(color = Palette.SecondaryLabel))
+                manifest == null -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    BasicText(
+                        stringResource(if (load?.error == "not_configured") R.string.curated_not_configured else R.string.curated_load_failed),
+                        style = Type.Body.copy(color = Palette.SecondaryLabel),
+                    )
+                    Chip(stringResource(R.string.curated_retry), on = false) { retry++ }
+                }
+                else -> Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Column(Modifier.width(170.dp).fillMaxHeight()) {
+                        categories.forEach { item ->
+                            val label = when (item.key) {
+                                CURATED_DOWNLOADED_KEY -> stringResource(R.string.curated_downloaded)
+                                "live" -> stringResource(R.string.curated_live)
+                                "video" -> stringResource(R.string.curated_video)
+                                else -> item.label.ifBlank { item.key }
+                            }
+                            LibraryCategory(label, currentCategory?.key == item.key) {
+                                categoryKey = item.key
+                                chosen = null
+                                selectedDownload = null
+                            }
+                        }
+                        Spacer(Modifier.height(10.dp))
+                        BasicText(manifest.name, style = Type.Caption.copy(color = Palette.SecondaryLabel), maxLines = 2)
+                        Spacer(Modifier.height(4.dp))
+                        BasicText(
+                            if (showingDownloads) {
+                                stringResource(
+                                    R.string.curated_downloaded_summary,
+                                    downloads.size,
+                                    android.text.format.Formatter.formatFileSize(context, downloads.sumOf { it.file.length() }),
+                                )
+                            } else {
+                                stringResource(R.string.curated_count, rackItems.size) +
+                                    if (manifest.fromCache) "  ·  " + stringResource(R.string.curated_from_cache) else ""
+                            },
+                            style = Type.Caption.copy(color = Palette.TertiaryLabel), maxLines = 2,
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        if (showingDownloads) {
+                            Chip(stringResource(R.string.curated_clear_all), on = false, enabled = downloads.isNotEmpty()) {
+                                android.app.AlertDialog.Builder(context)
+                                    .setTitle(R.string.curated_clear_confirm)
+                                    .setMessage(context.getString(R.string.curated_clear_message, downloads.size))
+                                    .setNegativeButton(android.R.string.cancel, null)
+                                    .setPositiveButton(R.string.wallpaper_delete) { _, _ ->
+                                        downloads.forEach { Wallpapers.deleteCurated(it.id) }
+                                        selectedDownload = null
+                                        downloadsVersion++
+                                    }.show().applySettingsFrost()
+                            }
+                        } else {
+                            Chip(stringResource(R.string.curated_retry), on = false) { retry++ }
+                        }
+                    }
+                    if (showingDownloads) {
+                        if (downloads.isEmpty()) {
+                            BasicText(stringResource(R.string.curated_downloaded_empty),
+                                style = Type.Caption.copy(color = Palette.SecondaryLabel))
+                        } else LazyVerticalGrid(
+                            columns = GridCells.Fixed(3),
+                            state = gridState,
+                            modifier = Modifier.weight(1f).fillMaxHeight(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                            contentPadding = PaddingValues(4.dp),
+                        ) {
+                            items(downloads, key = { it.id }) { video ->
+                                val image by produceState<ImageBitmap?>(null, video.id, downloadsVersion) {
+                                    value = downloadedPoster(video)
+                                }
+                                Pressable(onClick = { selectedDownload = video; chosen = null }, focusedScale = 1.04f) { state ->
+                                    Column(Modifier.width(168.dp)) {
+                                        LibraryThumbnail(image, state.focused, selectedDownload?.id == video.id, video = true)
+                                        Spacer(Modifier.height(5.dp))
+                                        BasicText(video.name, style = Type.Caption.copy(color = if (state.focused) Palette.Label else Palette.SecondaryLabel),
+                                            maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        Spacer(Modifier.height(1.dp))
+                                        BasicText(android.text.format.Formatter.formatFileSize(context, video.file.length()),
+                                            style = Type.Caption.copy(color = Palette.TertiaryLabel))
+                                    }
+                                }
+                            }
+                        }
+                    } else if (rackItems.isEmpty()) {
+                        BasicText(stringResource(R.string.curated_empty), style = Type.Caption.copy(color = Palette.SecondaryLabel))
+                    } else LazyVerticalGrid(
+                        columns = GridCells.Fixed(3),
+                        state = gridState,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        contentPadding = PaddingValues(4.dp),
+                    ) {
+                        items(rackItems, key = { it.id }) { item ->
+                            val image by produceState<ImageBitmap?>(null, item.thumbnailUrl) {
+                                value = curatedThumbnail(context, item.thumbnailUrl)
+                            }
+                            Pressable(onClick = { chosen = item; selectedDownload = null }, focusedScale = 1.04f) { state ->
+                                Column(Modifier.width(168.dp)) {
+                                    LibraryThumbnail(image, state.focused, chosen?.id == item.id, video = true)
+                                    Spacer(Modifier.height(5.dp))
+                                    BasicText(item.title, style = Type.Caption.copy(color = if (state.focused) Palette.Label else Palette.SecondaryLabel),
+                                        maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
+                            }
+                        }
+                    }
+                    Column(Modifier.width(310.dp).fillMaxHeight().clip(RoundedCornerShape(18.dp))
+                        .background(Color(0xFF202E47)).verticalScroll(rememberScrollState()).padding(14.dp)) {
+                        if (showingDownloads) {
+                            val item = selectedDownload
+                            if (item == null) {
+                                BasicText(stringResource(R.string.curated_select), style = Type.Caption.copy(color = Palette.SecondaryLabel))
+                            } else {
+                                Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(12.dp)).background(Color.Black),
+                                    contentAlignment = Alignment.Center) {
+                                    key(item.id) {
+                                        AndroidView(factory = { ctx -> android.widget.VideoView(ctx).apply {
+                                            setVideoPath(item.file.absolutePath)
+                                            setOnPreparedListener { it.isLooping = true; it.setVolume(0f, 0f); start() }
+                                        } }, modifier = Modifier.fillMaxSize(), onRelease = { it.stopPlayback() })
+                                    }
+                                }
+                                Spacer(Modifier.height(9.dp))
+                                BasicText(item.name, style = Type.Headline, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                BasicText(item.credit ?: stringResource(R.string.curated_credit),
+                                    style = Type.Caption.copy(color = Palette.SecondaryLabel), maxLines = 2)
+                                BasicText(android.text.format.Formatter.formatFileSize(context, item.file.length()),
+                                    style = Type.Caption.copy(color = Palette.TertiaryLabel))
+                                Spacer(Modifier.height(10.dp))
+                                LibraryAction(stringResource(R.string.wallpaper_apply), applyFocus) {
+                                    Wallpapers.select(Wallpapers.CURATED_PREFIX + item.id)
+                                    onDismiss()
+                                }
+                                Spacer(Modifier.height(7.dp))
+                                LibraryAction(stringResource(R.string.wallpaper_delete), null) {
+                                    android.app.AlertDialog.Builder(context)
+                                        .setTitle(R.string.curated_delete_confirm)
+                                        .setMessage(item.name)
+                                        .setNegativeButton(android.R.string.cancel, null)
+                                        .setPositiveButton(R.string.wallpaper_delete) { _, _ ->
+                                            Wallpapers.deleteCurated(item.id)
+                                            selectedDownload = null
+                                            downloadsVersion++
+                                        }.show().applySettingsFrost()
+                                }
+                                Spacer(Modifier.height(7.dp))
+                                BasicText(stringResource(R.string.curated_downloaded_note),
+                                    style = Type.Caption.copy(color = Palette.SecondaryLabel))
+                            }
+                        } else {
+                            val item = chosen
+                            if (item == null) {
+                                BasicText(stringResource(R.string.curated_select), style = Type.Caption.copy(color = Palette.SecondaryLabel))
+                            } else {
+                                Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(12.dp)).background(Color.Black),
+                                    contentAlignment = Alignment.Center) {
+                                    AndroidView(factory = { ctx -> android.widget.VideoView(ctx).apply {
+                                        setVideoPath(item.videoUrl)
+                                        setOnPreparedListener { it.isLooping = true; it.setVolume(0f, 0f); start() }
+                                    } }, modifier = Modifier.fillMaxSize(), onRelease = { it.stopPlayback() })
+                                }
+                                Spacer(Modifier.height(9.dp))
+                                BasicText(item.title, style = Type.Headline, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                BasicText(item.credit ?: stringResource(R.string.curated_credit), style = Type.Caption.copy(color = Palette.SecondaryLabel), maxLines = 2)
+                                Spacer(Modifier.height(8.dp))
+                                if (installing) BasicText(stringResource(R.string.curated_downloading, progress), style = Type.Caption)
+                                if (applyFailed) BasicText(stringResource(R.string.curated_failed), style = Type.Caption.copy(color = Color(0xFFFF8A80)))
+                                Spacer(Modifier.height(8.dp))
+                                LibraryAction(
+                                    stringResource(if (installing) R.string.curated_applying else R.string.curated_apply),
+                                    applyFocus,
+                                    enabled = !installing,
+                                ) {
+                                    if (!installing) {
+                                        installing = true; applyFailed = false; progress = 0
+                                        scope.launch {
+                                            val result = CuratedLibrary.install(context, item) { p ->
+                                                scope.launch(Dispatchers.Main) { progress = p }
+                                            }
+                                            installing = false
+                                            val id = result.id
+                                            if (id == null) applyFailed = true else {
+                                                Wallpapers.videosChanged()
+                                                Wallpapers.select(Wallpapers.CURATED_PREFIX + id)
+                                                onDismiss()
+                                            }
+                                        }
+                                    }
+                                }
+                                Spacer(Modifier.height(7.dp))
+                                if (downloads.any { it.remoteId == item.id }) {
+                                    BasicText(stringResource(R.string.curated_already_downloaded),
+                                        style = Type.Caption.copy(color = Palette.SecondaryLabel))
+                                } else {
+                                    BasicText(stringResource(R.string.curated_cache_note), style = Type.Caption.copy(color = Palette.SecondaryLabel))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private suspend fun downloadedPoster(video: ScreensaverVideo): ImageBitmap? = withContext(Dispatchers.IO) {
+    val poster = java.io.File(video.file.parentFile, "poster.jpg")
+    if (!poster.isFile) return@withContext null
+    runCatching {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(poster.absolutePath, bounds)
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return@runCatching null
+        var sample = 1
+        while (bounds.outWidth / sample > 640 || bounds.outHeight / sample > 400) sample *= 2
+        BitmapFactory.decodeFile(poster.absolutePath, BitmapFactory.Options().apply {
+            inSampleSize = sample
+            inPreferredConfig = android.graphics.Bitmap.Config.RGB_565
+        })?.asImageBitmap()
+    }.getOrNull()
+}
+
+private suspend fun curatedThumbnail(context: android.content.Context, url: String?): ImageBitmap? {
+    if (url.isNullOrBlank()) return null
+    return withContext(Dispatchers.IO) {
+        var connection: java.net.HttpURLConnection? = null
+        runCatching {
+            app.orchard.tv.system.CompatibleHttp.init(context)
+            connection = app.orchard.tv.system.CompatibleHttp.open(url)
+            val c = connection!!
+            c.connectTimeout = 8_000; c.readTimeout = 12_000
+            c.setRequestProperty("User-Agent", "LunaTV/${BuildConfig.VERSION_NAME}")
+            check(c.responseCode == 200)
+            val bytes = c.inputStream.use { input ->
+                val out = java.io.ByteArrayOutputStream(); val buffer = ByteArray(16_384)
+                while (true) {
+                    val n = input.read(buffer); if (n < 0) break
+                    require(out.size() + n <= 8_000_000); out.write(buffer, 0, n)
+                }
+                out.toByteArray()
+            }
+            decodeLibraryThumbnail(bytes)?.asImageBitmap()
+        }.getOrNull().also { runCatching { connection?.disconnect() } }
     }
 }
 
@@ -1236,6 +1610,7 @@ private fun wallpaperNote(wp: Wallpaper): String? = when {
     wp.kind == WallpaperKind.Live -> stringResource(R.string.wp_live)
     wp.id == Wallpapers.VIDEOS -> stringResource(R.string.wp_videos_note)
     wp.kind == WallpaperKind.Video -> stringResource(R.string.wp_video_note)
+    wp.kind == WallpaperKind.Curated -> stringResource(R.string.curated_credit)
     wp.kind == WallpaperKind.Source -> stringResource(R.string.wp_source_note)
     wp.id == Wallpapers.LATEST_DAILY -> stringResource(R.string.wp_daily_note)
     wp.id == Wallpapers.ROTATE_PHOTOS -> stringResource(R.string.wp_photos_rotate_note)
@@ -1248,7 +1623,7 @@ private fun wallpaperNote(wp: Wallpaper): String? = when {
 @Composable
 private fun WallpaperCard(wp: Wallpaper, focusRequester: FocusRequester?, onFocused: () -> Unit, onClick: () -> Unit, onLongClick: () -> Unit) {
     val selected = Wallpapers.selectedId == wp.id
-    val previewVersion = if (wp.id == Wallpapers.BING_ROTATION || wp.kind == WallpaperKind.Live || wp.kind == WallpaperKind.Video) Wallpapers.pictureVersion else 0
+    val previewVersion = if (wp.id == Wallpapers.BING_ROTATION || wp.kind == WallpaperKind.Live || wp.kind == WallpaperKind.Video || wp.kind == WallpaperKind.Curated) Wallpapers.pictureVersion else 0
     val thumb by produceState<ImageBitmap?>(null, wp.id, Wallpapers.items, previewVersion) {
         value = withContext(Dispatchers.Default) { Wallpapers.thumbnail(wp.id)?.asImageBitmap() }
     }
@@ -1282,7 +1657,7 @@ private fun WallpaperCard(wp: Wallpaper, focusRequester: FocusRequester?, onFocu
                     ) { GlyphIcon(Glyph.Check, Palette.OnFocus, 13.dp) }
                 }
                 // The aerial wallpaper moves; its card shows the last frame it stopped on.
-                if (wp.kind == WallpaperKind.Live || wp.kind == WallpaperKind.Video) {
+                if (wp.kind == WallpaperKind.Live || wp.kind == WallpaperKind.Video || wp.kind == WallpaperKind.Curated) {
                     GlyphIcon(Glyph.Play, Color.White, 22.dp, Modifier.align(Alignment.BottomStart).padding(7.dp))
                 }
                 // An input's picture cannot be copied for a card: its mark over the dark picture.
@@ -1304,12 +1679,13 @@ private fun WallpaperPreview(wp: Wallpaper, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val selected = Wallpapers.selectedId == wp.id
     val deletable = wp.kind == WallpaperKind.Photo && wp.id.startsWith("photo:") ||
-        wp.kind == WallpaperKind.Video && wp.id.startsWith(Wallpapers.VIDEO_PREFIX)
+        wp.kind == WallpaperKind.Video && wp.id.startsWith(Wallpapers.VIDEO_PREFIX) ||
+        wp.kind == WallpaperKind.Curated && wp.id.startsWith(Wallpapers.CURATED_PREFIX)
     val picture by produceState<ImageBitmap?>(null, wp.id) {
         value = withContext(Dispatchers.IO) { Wallpapers.previewPicture(wp.id)?.asImageBitmap() }
     }
     val video by produceState<String?>(null, wp.id) {
-        if (wp.id.startsWith(Wallpapers.VIDEO_PREFIX))
+        if (wp.id.startsWith(Wallpapers.VIDEO_PREFIX) || wp.id.startsWith(Wallpapers.CURATED_PREFIX))
             value = withContext(Dispatchers.IO) { Wallpapers.videoFilms(wp.id).firstOrNull()?.file?.absolutePath }
     }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
@@ -1336,6 +1712,7 @@ private fun WallpaperPreview(wp: Wallpaper, onDismiss: () -> Unit) {
                         .setMessage(wp.title).setNegativeButton(android.R.string.cancel, null)
                         .setPositiveButton(R.string.wallpaper_delete) { _, _ ->
                             if (wp.kind == WallpaperKind.Photo) Wallpapers.deletePhoto(wp.id)
+                            else if (wp.kind == WallpaperKind.Curated) Wallpapers.deleteCurated(wp.id.removePrefix(Wallpapers.CURATED_PREFIX))
                             else Wallpapers.deleteVideo(wp.id.removePrefix(Wallpapers.VIDEO_PREFIX))
                             onDismiss()
                         }.show().applySettingsFrost()
