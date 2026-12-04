@@ -387,7 +387,10 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
                 val wait = at - SystemClock.elapsedRealtime()
                 if (wait <= 0) continue
                 delay(wait)
-                val again = AppCatalog.load(context)
+                // A listing that fails says nothing about the apps: keep the ones Home shows.
+                val again = runCatching { AppCatalog.load(context) }
+                    .onFailure { DiagLog.e("app list could not be read again", it) }
+                    .getOrNull() ?: continue
                 if (again.map { it.key }.toSet() == all.map { it.key }.toSet()) continue
                 DiagLog.i("${again.size - all.size} more apps a while into the boot")
                 all = again

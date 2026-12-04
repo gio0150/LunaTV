@@ -204,7 +204,7 @@ internal fun WallpaperSheet(
         snapshotFlow {
             listOf(AerialSettings.oneRowHome, AerialSettings.homeColumns, AerialSettings.peekNextRow,
                 AerialSettings.plateStyle, AerialSettings.compactDockCorners, AerialSettings.dockSize, AerialSettings.appNameStyle, AerialSettings.settingsIconPosition,
-                AerialSettings.settingsIconVisibility, AerialSettings.focusStyle, AerialSettings.clockTextColor,
+                AerialSettings.settingsIconVisibility, AerialSettings.liveIconVisibility, AerialSettings.focusStyle, AerialSettings.clockTextColor,
                 AerialSettings.clockPosition, AerialSettings.clockSizeMode, AerialSettings.clockHours, AerialSettings.showHomeGreeting, AerialSettings.showHomeTime, AerialSettings.showHomeDate, AerialSettings.showLunarDate,
                 AerialSettings.showWeather, AerialSettings.showDeviceCapacity, AerialSettings.uiSounds, AerialSettings.effects)
         }.drop(1).collect {
@@ -223,7 +223,7 @@ internal fun WallpaperSheet(
                     ActionChip(stringResource(R.string.halo_reset_cancel), Glyph.ChevronLeft) { confirmReset = false }
                     ActionChip(stringResource(R.string.halo_reset_action), Glyph.Check) {
                         when (settingsCategory) {
-                            0 -> { AerialSettings.chooseClockTextColor(0); AerialSettings.chooseSettingsIconPosition(1); AerialSettings.chooseSettingsIconVisibility(1) }
+                            0 -> { AerialSettings.chooseClockTextColor(0); AerialSettings.chooseSettingsIconPosition(1); AerialSettings.chooseSettingsIconVisibility(1); AerialSettings.chooseLiveIconVisibility(1) }
                             1 -> { AerialSettings.chooseOneRowHome(true); AerialSettings.choosePlateStyle(1); AerialSettings.choosePeekNextRow(false); AerialSettings.chooseHomeColumns(5); AerialSettings.chooseCompactDockCorners(false); AerialSettings.chooseDockSize(1); AerialSettings.chooseShowAllNames(false) }
                             2 -> { AerialSettings.chooseClockPosition(0); AerialSettings.chooseClockSizeMode(0); AerialSettings.chooseClock24Hour(true); AerialSettings.chooseShowHomeGreeting(true); AerialSettings.chooseShowHomeTime(true); AerialSettings.chooseShowHomeDate(true); AerialSettings.chooseShowLunarDate(true); AerialSettings.chooseShowWeather(true); AerialSettings.chooseShowDeviceCapacity(true) }
                             4 -> { AerialSettings.chooseFocusStyle(FocusStyle.ClassicGlassSlide); AerialSettings.chooseUiSounds(UiSounds.Soft); Sounds.prepare() }
@@ -436,6 +436,11 @@ internal fun WallpaperSheet(
                             R.string.settings_icon_visibility, stringResource(R.string.settings_icon_fade_hint), note,
                             listOf(0 to R.string.settings_icon_always, 1 to R.string.settings_icon_fade, 2 to R.string.settings_icon_hidden),
                             AerialSettings.settingsIconVisibility, AerialSettings::chooseSettingsIconVisibility,
+                        )
+                        if (settingsCategory == 0) Choices(
+                            R.string.live_icon_visibility, stringResource(R.string.live_icon_fade_hint), note,
+                            listOf(0 to R.string.settings_icon_always, 1 to R.string.settings_icon_fade, 2 to R.string.settings_icon_hidden),
+                            AerialSettings.liveIconVisibility, AerialSettings::chooseLiveIconVisibility,
                         )
                         if (settingsCategory == 1) Choices(
                             R.string.st_home_lock, null, note,

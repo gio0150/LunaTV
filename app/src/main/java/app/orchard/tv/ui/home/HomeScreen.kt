@@ -322,6 +322,7 @@ fun HomeScreen(
     fun requester(key: String) = requesters.getOrPut(key) { FocusRequester() }
     val networkRequester = remember { FocusRequester() }
     val settingsRequester = remember { FocusRequester() }
+    val liveRequester = remember { FocusRequester() }
     val wallpaperRequester = remember { FocusRequester() }
     var lastHeaderFocus by remember { mutableStateOf("settings") }
     val appContext = LocalContext.current
@@ -521,6 +522,7 @@ fun HomeScreen(
     }
 
     var iconAwake by remember { mutableStateOf(true) }
+    var liveIconAwake by remember { mutableStateOf(AerialSettings.liveIconVisibility != 2) }
     var iconWakeSequence by remember { mutableStateOf(0) }
 
     BackHandler(enabled = overlay == Overlay.None && moving == null) {
@@ -624,11 +626,14 @@ fun HomeScreen(
                 iconAwake = false
             }
         }
-        val iconIdleAlpha by animateFloatAsState(
-            targetValue = if (AerialSettings.settingsIconVisibility == 0 || iconAwake) 1f else 0f,
-            animationSpec = if (reduced || AerialSettings.settingsIconVisibility == 2) snap() else tween(if (iconAwake) 180 else 1200, easing = Motion.EaseOut),
-            label = "settings-icon-idle",
-        )
+        LaunchedEffect(AerialSettings.liveIconVisibility, iconWakeSequence, vm.resumed) {
+            val mode = AerialSettings.liveIconVisibility
+            liveIconAwake = mode != 2 || iconWakeSequence > 0
+            if (vm.resumed && mode != 0) {
+                if (liveIconAwake) delay(5_000)
+                liveIconAwake = false
+            }
+        }
         val clockRightNow = AerialSettings.clockRight
         val dockSize = AerialSettings.dockSize
         val metrics = remember(maxWidth, maxHeight, columns, oneRow, plateNames, peek, hasPlate, largeClock, clockRightNow, dockSize) {
@@ -1054,7 +1059,7 @@ fun HomeScreen(
         val returnTile = apps.getOrNull(lastFocusedIndex.coerceIn(0, (dockIconCount - 1).coerceAtLeast(0)))
             ?.let { requester(it.key) } ?: FocusRequester.Default
         Row(
-            positionModifier.graphicsLayer { alpha = statusPillsAlpha * if (settingsFocused) 1f else iconIdleAlpha },
+            positionModifier.graphicsLayer { alpha = statusPillsAlpha },
             verticalAlignment = Alignment.CenterVertically,
         ) {
             StatusPills(
@@ -1062,7 +1067,10 @@ fun HomeScreen(
                 enabled = gridEnabled && moving == null && focusedRow == 0,
                 networkFocusRequester = networkRequester,
                 settingsFocusRequester = settingsRequester,
+                liveFocusRequester = liveRequester,
                 wallpaperFocusRequester = wallpaperRequester,
+                iconAwake = iconAwake,
+                liveIconAwake = liveIconAwake,
                 modifier = Modifier.graphicsLayer {
                     alpha = 1f - (toSaver.value * 2f).coerceIn(0f, 1f)
                     // No offscreen buffer: it would cut the focused pill's 8% growth to a box.
@@ -1097,6 +1105,11 @@ fun HomeScreen(
                     pillFocused = true
                     vm.overlay = Overlay.ControlCenter()
                 },
+                onLiveClick = {
+                    lastHeaderFocus = "live"
+                    pillFocused = true
+                    vm.overlay = Overlay.Live
+                },
                 onWallpaperClick = {
                     lastHeaderFocus = "wallpaper"
                     pillFocused = true
@@ -1118,6 +1131,7 @@ fun HomeScreen(
                     val previous = when (lastHeaderFocus) {
                         "network" -> networkRequester
                         "wallpaper" -> wallpaperRequester
+                        "live" -> liveRequester
                         else -> settingsRequester
                     }
                     if (!runCatching { previous.requestFocus() }.getOrDefault(false)) focusApp(lastFocusedIndex)

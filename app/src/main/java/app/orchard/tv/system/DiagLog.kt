@@ -28,9 +28,17 @@ object DiagLog {
 
     private val lines = ArrayDeque<String>()
     // Made on the first line written to the file, so a release build without diag has no thread.
+    // Queued writes are bounded: a slow or full card must drop lines rather than grow the heap.
     private val writer by lazy {
-        Executors.newSingleThreadExecutor { Thread(it, "AerialDiag").apply { isDaemon = true } }
+        java.util.concurrent.ThreadPoolExecutor(
+            1, 1, 0L, java.util.concurrent.TimeUnit.SECONDS,
+            java.util.concurrent.ArrayBlockingQueue<Runnable>(128),
+            { r -> Thread(r, "AerialDiag").apply { isDaemon = true } },
+            java.util.concurrent.ThreadPoolExecutor.DiscardPolicy(),
+        )
     }
+    /** A stack trace or a long server line is cut here so one line cannot fill the queue. */
+    private const val MESSAGE_LIMIT = 8 * 1024
     private val stamp = SimpleDateFormat("MM-dd HH:mm:ss.SSS", Locale.US)
     @Volatile private var file: File? = null
 
@@ -76,10 +84,11 @@ object DiagLog {
     }
 
     fun i(message: String) {
-        Log.i(TAG, message)
+        val text = if (message.length > MESSAGE_LIMIT) message.take(MESSAGE_LIMIT) + "…" else message
+        Log.i(TAG, text)
         // SimpleDateFormat is not thread-safe; lines come from the main thread and the player's.
         val line = synchronized(lines) {
-            "${stamp.format(Date())} +${SystemClock.uptimeMillis()} $message".also {
+            "${stamp.format(Date())} +${SystemClock.uptimeMillis()} $text".also {
                 lines.addLast(it)
                 while (lines.size > KEEP) lines.removeFirst()
             }

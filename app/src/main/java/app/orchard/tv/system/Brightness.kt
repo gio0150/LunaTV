@@ -88,7 +88,12 @@ object Brightness {
      * set, seeded once per process from the panel itself when it has none.
      */
     private var mitvLevel: Int? = null
-    private var writeFailed = false
+    private var writeFailedAt = 0L
+
+    /** A refused write holds the slider off for a moment, not for the rest of the process. */
+    private fun failed() = writeFailedAt != 0L && android.os.SystemClock.elapsedRealtime() - writeFailedAt < 3_000L
+
+    private fun markFailed() { writeFailedAt = android.os.SystemClock.elapsedRealtime() }
 
     private const val PREFS = "aerial"
     private const val KEY_MITV_LEVEL = "mitv_backlight"
@@ -105,7 +110,7 @@ object Brightness {
     fun level(context: Context): Float? = level(context, probeSkyworth = true)
 
     private fun level(context: Context, probeSkyworth: Boolean): Float? {
-        if (writeFailed) return null
+        if (failed()) return null
         // FengOS projectors: never read or write it (SystemProbe.hidesBrightness, issue #1668).
         if (SystemProbe.hidesBrightness(context)) return null
         // Hisense laser: the light source's own level, which screen_brightness does not touch.
@@ -211,7 +216,7 @@ object Brightness {
                 context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                     .edit().putInt(KEY_MITV_LEVEL, next).apply()
             }.isSuccess
-            if (!applied) { writeFailed = true; return null }
+            if (!applied) { markFailed(); return null }
             // Return what was asked for rather than reading it back: the MiTV middleware animates
             // the panel and its getter reports the transient level, which made the slider jump.
             return next / 100f
@@ -240,7 +245,7 @@ object Brightness {
                 Settings.System.putInt(r, Settings.System.SCREEN_BRIGHTNESS_MODE, Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL)
                 check(Settings.System.putInt(r, Settings.System.SCREEN_BRIGHTNESS, (next * 255 / 100).coerceAtLeast(1)))
             }
-        }.onFailure { writeFailed = true }
+        }.onFailure { markFailed() }
         return level(context, probeSkyworth = false)
     }
 }

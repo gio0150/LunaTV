@@ -56,6 +56,15 @@ object Sounds {
             streams.forEach { if (it != 0) pool?.stop(it) }
             streams.fill(0)
             preparedKind = kind
+            // Sounds off: the samples are not wanted at all until one is chosen again.
+            if (kind == UiSounds.Off) pool?.let { previous ->
+                pool = null
+                previous.setOnLoadCompleteListener(null)
+                previous.release()
+                loaded.clear()
+                move = 0; select = 0; back = 0; limit = 0
+                softIds.fill(0); crystalIds.fill(0)
+            }
         }
         if (kind != UiSounds.Tv && kind != UiSounds.Off) ownPool()
     }

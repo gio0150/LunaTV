@@ -366,6 +366,9 @@
     <string name="settings_icon_right">Right</string>
     <string name="settings_icon_upper_right">Upper right</string>
     <string name="settings_icon_visibility">Settings icon</string>
+    <string name="live_icon_visibility">Live TV icon</string>
+    <string name="live_icon_fade_hint">Fades after inactivity; press Up or Menu to show it again. Hidden removes this shortcut from the top row.</string>
+    <string name="home_live">Live TV</string>
     <string name="settings_icon_always">Always visible</string>
     <string name="settings_icon_fade">Fade out</string>
     <string name="settings_icon_fade_hint">Fades after inactivity; press Up or Menu to show it again. Hidden remains invisible but can still be selected.</string>

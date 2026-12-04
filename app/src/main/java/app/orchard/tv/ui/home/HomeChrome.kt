@@ -1114,72 +1114,96 @@ internal val HomeSettingsButtonWidth = 49.dp
 internal val HomeSettingsButtonHeight = 40.dp
 internal val HomeSettingsFocusSize = 28.dp
 
-/** Three shortcuts share a single capsule; the label never changes its measured width. */
+/** The Settings gear, with an optional live-TV shortcut immediately to its left. */
 @Composable
 fun StatusPills(
     network: NetworkStatus,
     enabled: Boolean,
     networkFocusRequester: FocusRequester,
     settingsFocusRequester: FocusRequester,
+    liveFocusRequester: FocusRequester,
     wallpaperFocusRequester: FocusRequester,
+    iconAwake: Boolean,
+    liveIconAwake: Boolean,
     onFocused: (Boolean) -> Unit,
     onNetworkClick: () -> Unit,
     onSettingsClick: () -> Unit,
+    onLiveClick: () -> Unit,
     onWallpaperClick: () -> Unit,
     modifier: Modifier = Modifier,
     islandUp: () -> FocusRequester = { FocusRequester.Default },
     islandDown: () -> FocusRequester = { FocusRequester.Default },
 ) {
     var selected by remember { mutableStateOf<Int?>(null) }
-    val guard = true
-    val labels = if (guard) listOf(stringResource(R.string.cc_settings)) else listOf(stringResource(R.string.home_wallpaper_screensaver), stringResource(R.string.home_network_settings), stringResource(R.string.cc_settings))
-    val requesters = if (guard) listOf(settingsFocusRequester) else listOf(wallpaperFocusRequester, networkFocusRequester, settingsFocusRequester)
-    val actions = if (guard) listOf(onSettingsClick) else listOf(onWallpaperClick, onNetworkClick, onSettingsClick)
-    val width = if (guard) HomeSettingsButtonWidth else 130.dp
+    val showLive = AerialSettings.liveIconVisibility != 2
+    val labels = buildList {
+        if (showLive) add(stringResource(R.string.home_live))
+        add(stringResource(R.string.cc_settings))
+    }
+    val requesters = buildList {
+        if (showLive) add(liveFocusRequester)
+        add(settingsFocusRequester)
+    }
+    val actions = buildList {
+        if (showLive) add(onLiveClick)
+        add(onSettingsClick)
+    }
+    val visibility = buildList {
+        if (showLive) add(AerialSettings.liveIconVisibility)
+        add(AerialSettings.settingsIconVisibility)
+    }
+    val width = HomeSettingsButtonWidth + if (showLive) 40.dp else 0.dp
+    val reduced = LocalReducedMotion.current
     Column(modifier.width(width)) {
         Box(Modifier.width(width).height(HomeSettingsButtonHeight)) {
-        if (!guard) Box(Modifier.matchParentSize().graphicsLayer { alpha = if (AerialSettings.plateStyle == 0) 0.85f else 0.48f }.liquidGlass(20.dp))
-        Row(
-            Modifier.fillMaxSize().padding(horizontal = 5.dp, vertical = 3.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            requesters.forEachIndexed { index, requester ->
-                if (index > 0) Box(Modifier.width(1.dp).height(16.dp).background(Color.White.copy(alpha = 0.26f)))
-                Pressable(
-                    onClick = actions[index],
-                    enabled = enabled,
-                    focusRequester = requester,
-                    focusedScale = 1f,
-                    modifier = Modifier.width(39.dp).height(34.dp)
-                        .focusProperties {
-                            left = requesters.getOrNull(index - 1) ?: FocusRequester.Cancel
-                            right = requesters.getOrNull(index + 1) ?: FocusRequester.Cancel
-                            if (requester == settingsFocusRequester) {
-                                up = islandUp()
-                                down = islandDown()
-                            }
-                        }
-                        .semantics { contentDescription = labels[index] },
-                ) { state ->
-                    LaunchedEffect(state.focused) {
-                        if (state.focused) selected = index else if (selected == index) selected = null
-                        onFocused(state.focused)
-                    }
-                    val background by animateColorAsState(
-                        if (state.focused) Color.White.copy(alpha = 0.92f) else Color.Transparent,
-                        tween(150, easing = Motion.EaseOut), label = "capsule-focus",
+            Row(
+                Modifier.fillMaxSize().padding(horizontal = 5.dp, vertical = 3.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                requesters.forEachIndexed { index, requester ->
+                    if (index > 0) Box(Modifier.width(1.dp).height(16.dp).background(Color.White.copy(alpha = 0.26f)))
+                    val awakeNow = visibility[index] == 0 || (if (requester == liveFocusRequester) liveIconAwake else iconAwake) || selected == index
+                    val itemAlpha by animateFloatAsState(
+                        targetValue = if (awakeNow) 1f else 0f,
+                        animationSpec = if (reduced || visibility[index] == 2) snap() else tween(if (awakeNow) 180 else 1200, easing = Motion.EaseOut),
+                        label = if (requester == liveFocusRequester) "live-icon-idle" else "settings-icon-idle",
                     )
-                    Box(Modifier.align(Alignment.Center).size(HomeSettingsFocusSize).clip(CircleShape).background(background), contentAlignment = Alignment.Center) {
-                        GlyphIcon(if (guard) Glyph.Gear else when (index) {
-                            0 -> Glyph.Photo
-                            1 -> when (network.kind) { NetKind.Wifi -> Glyph.Wifi; NetKind.Ethernet -> Glyph.Ethernet; NetKind.Offline -> Glyph.Offline }
-                            2 -> Glyph.Gear
-                            else -> Glyph.Trash
-                        }, if (state.focused) Color(0xFF17202D) else Color.White.copy(alpha = 0.94f), 18.dp, level = network.level)
+                    Pressable(
+                        onClick = actions[index],
+                        enabled = enabled,
+                        focusRequester = requester,
+                        focusedScale = 1f,
+                        modifier = Modifier.width(39.dp).height(34.dp)
+                            .graphicsLayer { alpha = itemAlpha }
+                            .focusProperties {
+                                left = requesters.getOrNull(index - 1) ?: FocusRequester.Cancel
+                                right = requesters.getOrNull(index + 1) ?: FocusRequester.Cancel
+                                if (requester == settingsFocusRequester || requester == liveFocusRequester) {
+                                    up = islandUp()
+                                    down = islandDown()
+                                }
+                            }
+                            .semantics { contentDescription = labels[index] },
+                    ) { state ->
+                        LaunchedEffect(state.focused) {
+                            if (state.focused) selected = index else if (selected == index) selected = null
+                            onFocused(state.focused)
+                        }
+                        val background by animateColorAsState(
+                            if (state.focused) Color.White.copy(alpha = 0.92f) else Color.Transparent,
+                            tween(150, easing = Motion.EaseOut), label = "capsule-focus",
+                        )
+                        Box(Modifier.align(Alignment.Center).size(HomeSettingsFocusSize).clip(CircleShape).background(background), contentAlignment = Alignment.Center) {
+                            GlyphIcon(
+                                if (requester == liveFocusRequester) Glyph.Screen else Glyph.Gear,
+                                if (state.focused) Color(0xFF17202D) else Color.White.copy(alpha = 0.94f),
+                                18.dp,
+                                level = network.level,
+                            )
+                        }
                     }
                 }
             }
-        }
         }
     }
 }

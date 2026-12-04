@@ -369,6 +369,9 @@ Aerial 原项目及其名称、代码和许可归原作者及各自权利人所�
     <string name="settings_icon_right">右边</string>
     <string name="settings_icon_upper_right">右上角</string>
     <string name="settings_icon_visibility">设置图标显示</string>
+    <string name="live_icon_visibility">观看电视图标显示</string>
+    <string name="live_icon_fade_hint">淡出后仅按上键或菜单键重新显示；隐藏时不显示该入口。</string>
+    <string name="home_live">观看电视</string>
     <string name="settings_icon_always">常驻</string>
     <string name="settings_icon_fade">淡出</string>
     <string name="settings_icon_fade_hint">淡出后仅按上键或菜单键重新显示；隐藏时仍可盲选。</string>

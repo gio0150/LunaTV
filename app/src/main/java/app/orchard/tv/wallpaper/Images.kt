@@ -178,19 +178,31 @@ object Images {
     fun dither(b: Bitmap) {
         val w = b.width
         val h = b.height
-        val row = IntArray(w)
+        // Band by band, one buffer and one round trip per band: a row at a time made the copy in and
+        // out the cost of a 1080p wallpaper, and the noise repeated every 16 rows either way.
+        val band = 16
+        val px = IntArray(w * band.coerceAtMost(h))
+        // kotlin.random.Random, not java.util.Random: nextInt(from, until) on the JDK class only
+        // exists from API 34 and threw NoSuchMethodError on an Android 9 TV.
         val rnd = Random(7)
-        for (y in 0 until h) {
-            b.getPixels(row, 0, w, 0, y, w, 1)
-            for (x in 0 until w) {
-                val c = row[x]
-                val n = rnd.nextInt(-2, 3)
-                val r = ((c shr 16) and 0xFF) + n
-                val g = ((c shr 8) and 0xFF) + n
-                val bl = (c and 0xFF) + n
-                row[x] = (c and 0xFF000000.toInt()) or (r.coerceIn(0, 255) shl 16) or (g.coerceIn(0, 255) shl 8) or bl.coerceIn(0, 255)
+        var y = 0
+        while (y < h) {
+            val rows = band.coerceAtMost(h - y)
+            b.getPixels(px, 0, w, 0, y, w, rows)
+            val end = w * rows
+            for (i in 0 until end step w) {
+                // One offset per pixel column of the band, as the per-row version had.
+                for (x in 0 until w) {
+                    val c = px[i + x]
+                    val n = rnd.nextInt(-2, 3)
+                    val r = ((c shr 16) and 0xFF) + n
+                    val g = ((c shr 8) and 0xFF) + n
+                    val bl = (c and 0xFF) + n
+                    px[i + x] = (c and 0xFF000000.toInt()) or (r.coerceIn(0, 255) shl 16) or (g.coerceIn(0, 255) shl 8) or bl.coerceIn(0, 255)
+                }
             }
-            b.setPixels(row, 0, w, 0, y, w, 1)
+            b.setPixels(px, 0, w, 0, y, w, rows)
+            y += rows
         }
     }
 

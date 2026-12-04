@@ -69,7 +69,25 @@ import java.security.SecureRandom
  */
 class PhoneServer private constructor(private val context: Context, private val token: String, port: Int) : NanoHTTPD(port) {
 
+    private val serving = java.util.concurrent.atomic.AtomicInteger()
+
+    /**
+     * At most [MAX_CONCURRENT] requests at once: NanoHTTPD gives each its own thread, and a phone
+     * that opens the page in several tabs or a stuck upload must not multiply Home's threads.
+     */
     override fun serve(session: IHTTPSession): Response {
+        if (serving.incrementAndGet() > MAX_CONCURRENT) {
+            serving.decrementAndGet()
+            return text(Response.Status.SERVICE_UNAVAILABLE, "Busy")
+        }
+        try {
+            return route(session)
+        } finally {
+            serving.decrementAndGet()
+        }
+    }
+
+    private fun route(session: IHTTPSession): Response {
         val prefix = "/$token"
         val uri = session.uri
         if (uri != prefix && !uri.startsWith("$prefix/")) return text(Response.Status.NOT_FOUND, "Not found")
@@ -950,6 +968,8 @@ class PhoneServer private constructor(private val context: Context, private val 
         private const val TAG = "AerialPhone"
         /** Enough for a batch of phone photos at full size. */
         private const val MAX_UPLOAD = 200L * 1024 * 1024
+        /** Requests in flight; the page asks for its state and pictures in a few at a time. */
+        private const val MAX_CONCURRENT = 8
         /** As for an input's name: Home's caption has room for about this much. */
         private const val FOLDER_NAME_MAX = 24
 

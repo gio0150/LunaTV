@@ -205,6 +205,8 @@ object AerialSettings {
     /** 0: beside the greeting, 1: Home's usual right position, 2: upper-right corner. */
     var settingsIconPosition by mutableStateOf(1); private set
     var settingsIconVisibility by mutableIntStateOf(0); private set
+    /** 0: always, 1: fade after inactivity, 2: hidden; the live-TV shortcut left of Settings. */
+    var liveIconVisibility by mutableIntStateOf(1); private set
 
     /** The date and weather over a big clock above the top row, instead of one small line in the corner. */
     var largeClock by mutableStateOf(true); private set
@@ -333,6 +335,7 @@ object AerialSettings {
         clockTextColor = prefs.getInt("clock_text_color", 0).coerceIn(0, 2)
         settingsIconPosition = prefs.getInt("settings_icon_position", 1).coerceIn(0, 2)
         settingsIconVisibility = prefs.getInt("settings_icon_visibility", if (prefs.getBoolean("settings_icon_auto_fade", true)) 1 else 0).coerceIn(0, 2)
+        liveIconVisibility = prefs.getInt("live_icon_visibility", 1).coerceIn(0, 2)
         clockHours = if (prefs.contains("clock_hours")) ClockHours.of(prefs.getString("clock_hours", null))
             else if (clock24Hour) ClockHours.H24 else ClockHours.H12
         homeLocked = prefs.getBoolean("home_locked", false)
@@ -455,6 +458,11 @@ object AerialSettings {
     fun chooseSettingsIconVisibility(value: Int) {
         settingsIconVisibility = value.coerceIn(0, 2)
         app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit { putInt("settings_icon_visibility", settingsIconVisibility) }
+    }
+
+    fun chooseLiveIconVisibility(value: Int) {
+        liveIconVisibility = value.coerceIn(0, 2)
+        app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit { putInt("live_icon_visibility", liveIconVisibility) }
     }
 
     fun chooseClockTextColor(value: Int) {
